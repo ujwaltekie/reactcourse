@@ -2,11 +2,13 @@
    Every picture on the site is listed HERE, in one place.
    To swap a picture, change only its "src". If a link ever breaks,
    the page shows a friendly placeholder (emoji + caption) instead.
-   Logos: devicon via jsDelivr (open-source icon set).
-   Photos: LoremFlickr serves free Creative-Commons Flickr photos by keyword
-   ("lock" makes the same photo appear every time). */
+   Logos:         devicon (open-source icon set) via jsDelivr.
+   Illustrations: FreeSVG / OpenClipart (public domain, CC0) - FS(id) below.
+   Avatars:       DiceBear (free avatar API) - avatar(seed) below. */
 const DEVICON = "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/";
-const photo = (kw, lock) => `https://loremflickr.com/640/480/${kw}?lock=${lock}`;
+const FS = id => `https://freesvg.org/converts/${id}/2400`;
+const avatar = seed => `https://api.dicebear.com/9.x/adventurer/svg?seed=${encodeURIComponent(seed)}&backgroundColor=b6e3f4,c0aede,d1d4f9,ffd5dc,ffdfbf`;
+window.avatar = avatar;
 
 window.IMAGES = {
   // logos
@@ -22,23 +24,22 @@ window.IMAGES = {
   vscode:  {src: DEVICON+"vscode/vscode-original.svg",     alt:"VS Code logo", emoji:"📝"},
   nextjs:  {src: DEVICON+"nextjs/nextjs-original.svg",     alt:"Next.js logo", emoji:"▲"},
   angular: {src: DEVICON+"angularjs/angularjs-original.svg", alt:"Angular logo", emoji:"🅰️"},
-  // photos (keyword based)
-  ecommerce:{src: photo("online,shopping",11), alt:"Online shopping on a phone", emoji:"🛒"},
-  lego:    {src: photo("lego,bricks",12),      alt:"Colourful LEGO bricks", emoji:"🧱"},
-  pizza:   {src: photo("pizza",13),            alt:"A fresh pizza", emoji:"🍕"},
-  recipe:  {src: photo("recipe,cooking",14),   alt:"A recipe and cooking", emoji:"📖"},
-  familytree:{src: photo("family,tree",15),    alt:"A tree with branches", emoji:"🌳"},
-  furniture:{src: photo("furniture,chair",16), alt:"A chair in a furniture store", emoji:"🪑"},
-  apartment:{src: photo("apartment,building",17),alt:"An apartment building", emoji:"🏢"},
-  coding:  {src: photo("laptop,coding",18),    alt:"A student coding on a laptop", emoji:"💻"},
-  counter: {src: photo("tally,counter",19),    alt:"A hand tally counter", emoji:"🔢"},
-  appstore:{src: photo("smartphone,apps",20),  alt:"Apps on a smartphone", emoji:"📱"},
-  students:{src: photo("students,classroom",21),alt:"Students in a classroom", emoji:"🎓"},
-  blueprint:{src: photo("blueprint,architecture",22),alt:"An architect's blueprint", emoji:"📐"},
-  draft:   {src: photo("pencil,eraser",23),    alt:"A pencil and an eraser", emoji:"✏️"},
-  website: {src: photo("website,design",24),   alt:"A website on a screen", emoji:"🌐"},
-  toolbox: {src: photo("toolbox,tools",25),    alt:"A toolbox", emoji:"🧰"},
-  rocket:  {src: photo("rocket,launch",26),    alt:"A rocket launching", emoji:"🚀"}
+  // illustrations (FreeSVG, public domain)
+  ecommerce:{src: FS(43946),  alt:"Cartoon of a woman shopping online", emoji:"🛒"},
+  lego:     {src: FS(29845),  alt:"Cartoon stackable building blocks", emoji:"🧱"},
+  pizza:    {src: FS(169692), alt:"Cartoon pizza", emoji:"🍕"},
+  recipe:   {src: FS(161153), alt:"Cartoon chef with a recipe book", emoji:"📖"},
+  familytree:{src: FS(33728), alt:"Cartoon family tree", emoji:"🌳"},
+  furniture:{src: "https://freesvg.org/converts/2134/2400", alt:"Cartoon store front", emoji:"🏪"},
+  apartment:{src: FS(201936), alt:"Cartoon apartment building", emoji:"🏢"},
+  coding:   {src: FS(6829),   alt:"Cartoon character with a laptop", emoji:"💻"},
+  counter:  {src: FS(10890),  alt:"Cartoon touchscreen phone", emoji:"📱"},
+  draft:    {src: FS(105711), alt:"Cartoon pencil with an eraser", emoji:"✏️"},
+  rocket:   {src: FS(27167),  alt:"Cartoon rocket", emoji:"🚀"},
+  // avatars (DiceBear)
+  av1:{src: avatar("Alex"),  alt:"Avatar of Alex", emoji:"🧑"},
+  av2:{src: avatar("John"),  alt:"Avatar of John", emoji:"🧑"},
+  av3:{src: avatar("Maya"),  alt:"Avatar of Maya", emoji:"🧑"}
 };
 
 /* Fill every <img data-img="key"> and add a graceful fallback. */

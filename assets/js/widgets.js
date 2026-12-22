@@ -58,7 +58,7 @@ function propsWidget(){
   const root = $("#w-props"); if(!root) return;
   const f = {name:$("#pp-name"), age:$("#pp-age"), grade:$("#pp-grade"), subject:$("#pp-subject"), color:$("#pp-color")};
   const card = d => `<div style="background:${d.color};color:#15181B;border-radius:22px;padding:14px 18px;margin:8px 0">
-    <h3 style="margin:0">🎓 ${esc(d.name||"…")}</h3><div>Age: ${esc(d.age)} · Grade: ${esc(d.grade)}</div><div>❤️ ${esc(d.subject)}</div></div>`;
+    <div style="display:flex;gap:14px;align-items:center"><img src="${window.avatar(d.name||"student")}" width="64" height="64" alt="" style="border-radius:50%;background:#fff" onerror="this.remove()"><div><h3 style="margin:0">${esc(d.name||"…")}</h3><div>Age: ${esc(d.age)} · Grade: ${esc(d.grade)}</div><div>❤️ ${esc(d.subject)}</div></div></div></div>`;
   const upd = () => {
     const d = {name:f.name.value, age:f.age.value, grade:f.grade.value, subject:f.subject.value, color:f.color.value};
     const other = {name:"John", age:"15", grade:"9", subject:"Maths", color:"#FBD9F0"};
