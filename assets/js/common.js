@@ -24,6 +24,13 @@
       bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%";
     }, {passive:true});
 
+    document.querySelectorAll("pre[data-lang]").forEach(pre => {
+      const t = document.createElement("span");
+      t.className = "lang"; t.textContent = pre.dataset.lang;
+      const k = pre.dataset.lang.toLowerCase();
+      t.dataset.k = k.includes("javascript") ? "js" : k.includes("jsx")||k.includes("react") ? "react" : k.includes("html") ? "html" : "plain";
+      pre.prepend(t);
+    });
     document.querySelectorAll("pre").forEach(pre => {
       if (pre.dataset.nocopy !== undefined) return;
       const b = document.createElement("button");

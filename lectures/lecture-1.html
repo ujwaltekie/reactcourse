@@ -22,7 +22,6 @@
     <div class="row">
       <div>
         <p>React is a tool that helps us build the screens people see and tap on — websites and apps. In this lecture you will learn <b>what</b> React is, <b>why</b> it exists, and then you'll build your very first React app.</p>
-        <p>Look out for: <span class="pill mint">🧪 Try it</span> boxes you can click and play with, <span class="pill" style="background:var(--butter)">💡 Analogy</span> boxes, and <span class="pill" style="background:var(--peach)">🛠 Assignments</span> after each part.</p>
       </div>
       <figure class="pic logo"><img data-img="react" alt=""></figure>
     </div>
@@ -129,7 +128,7 @@
       </div>
       <figure class="pic"><img data-img="counter" alt=""><figcaption>A counter: press → number goes up</figcaption></figure>
     </div>
-<pre><code>&lt;h1 id="count"&gt;0&lt;/h1&gt;
+<pre data-lang="HTML + JavaScript"><code>&lt;h1 id="count"&gt;0&lt;/h1&gt;
 &lt;button onclick="increase()"&gt;Increase&lt;/button&gt;
 &lt;button onclick="decrease()"&gt;Decrease&lt;/button&gt;
 
@@ -249,7 +248,7 @@
     </div>
 
     <h3>A page is a tree of components</h3>
-<pre><code>App
+<pre data-lang="Component tree"><code>App
  ├── Header
  ├── Navbar
  ├── MainContent
@@ -268,7 +267,7 @@
         <div class="grid2">
           <div class="mock"><div class="mock-title">Your page</div><div id="lego-stage"></div>
             <label>Change the corner roundness of <b>every</b> piece at once</label><input type="range" id="lego-round" min="0" max="24" value="12"></div>
-          <div class="mock"><div class="mock-title">The code React sees</div><pre data-nocopy style="margin:0"><code id="lego-tree"></code></pre>
+          <div class="mock"><div class="mock-title">The code React sees</div><pre data-lang="React (JSX)" data-nocopy style="margin:0"><code id="lego-tree"></code></pre>
             <p id="lego-note" style="font-size:.85rem;margin:10px 0 0"></p></div>
         </div>
         <p style="font-size:.85rem;color:var(--muted);margin:10px 0 0">👉 Add 3 Cards, then move the slider: one change, every card updates. That's the power of components.</p>
@@ -314,7 +313,7 @@
       <figure class="pic logo"><div class="logos"><img data-img="node" alt=""><img data-img="vscode" alt=""></div></figure>
     </div>
     <p>Check it worked — open a terminal and run:</p>
-<pre><code>node -v
+<pre data-lang="Terminal"><code>node -v
 npm -v</code></pre>
 
     <div class="row flip">
@@ -327,7 +326,7 @@ npm -v</code></pre>
     </div>
 
     <h3>Create your first React app with Vite</h3>
-<pre><code># 1. create the project
+<pre data-lang="Terminal"><code># 1. create the project
 npm create vite@latest my-react-app -- --template react
 
 # 2. go inside the folder
@@ -342,7 +341,7 @@ npm run dev</code></pre>
     <div class="note warn"><b>If Vite asks questions</b> (framework, variant), choose <b>React</b> and <b>JavaScript</b>. If you see a Node version error, install a newer LTS Node.</div>
 
     <h3>What's inside the project?</h3>
-<pre><code>my-react-app/
+<pre data-lang="Folder structure"><code>my-react-app/
  ├── node_modules/   ← downloaded packages (never edit!)
  ├── public/         ← files served as-is (e.g. icons)
  ├── src/            ← YOUR code lives here
@@ -355,7 +354,7 @@ npm run dev</code></pre>
 
     <h3>Your first component</h3>
     <p>Open <code>src/App.jsx</code>, delete everything and type:</p>
-<pre><code>function App() {
+<pre data-lang="React (JSX)"><code>function App() {
   return (
     &lt;div&gt;
       &lt;h1&gt;My First React Application&lt;/h1&gt;
@@ -375,7 +374,7 @@ export default App;</code></pre>
     <p>Save the file — the browser updates by itself (hot reload) ⚡.</p>
 
     <h3>Making and using a component</h3>
-<pre><code>function Welcome() {
+<pre data-lang="React (JSX)"><code>function Welcome() {
   return &lt;h1&gt;Welcome to React!&lt;/h1&gt;;
 }
 
@@ -416,7 +415,7 @@ function App() {
     </div>
 
     <h3>Using JavaScript inside JSX with { }</h3>
-<pre><code>function App() {
+<pre data-lang="React (JSX)"><code>function App() {
   let name = "Alex";
   let age = 14;
   return (
@@ -431,16 +430,16 @@ function App() {
 
     <h3>The 5 JSX rules</h3>
     <div class="grid2">
-      <div class="card mint"><b>1. One parent only</b><pre style="font-size:.75rem">&lt;div&gt;
+      <div class="card mint"><b>1. One parent only</b><pre data-lang="JSX" style="font-size:.75rem">&lt;div&gt;
   &lt;h1&gt;Hi&lt;/h1&gt;
   &lt;p&gt;Yo&lt;/p&gt;
 &lt;/div&gt;
 // or &lt;&gt; ... &lt;/&gt; (Fragment)</pre></div>
-      <div class="card peach"><b>2. className, not class</b><pre style="font-size:.75rem">&lt;h1 className="title"&gt;</pre><small>(<code>class</code> is already a JavaScript word)</small></div>
-      <div class="card pink"><b>3. Close every tag</b><pre style="font-size:.75rem">&lt;img src="a.jpg" /&gt;
+      <div class="card peach"><b>2. className, not class</b><pre data-lang="JSX" style="font-size:.75rem">&lt;h1 className="title"&gt;</pre><small>(<code>class</code> is already a JavaScript word)</small></div>
+      <div class="card pink"><b>3. Close every tag</b><pre data-lang="JSX" style="font-size:.75rem">&lt;img src="a.jpg" /&gt;
 &lt;br /&gt;</pre></div>
-      <div class="card sky"><b>4. { } for JavaScript</b><pre style="font-size:.75rem">&lt;h1&gt;Hello {name}&lt;/h1&gt;</pre></div>
-      <div class="card butter" style="grid-column:1/-1"><b>5. camelCase events</b><pre style="font-size:.75rem">HTML:  onclick="show()"
+      <div class="card sky"><b>4. { } for JavaScript</b><pre data-lang="JSX" style="font-size:.75rem">&lt;h1&gt;Hello {name}&lt;/h1&gt;</pre></div>
+      <div class="card butter" style="grid-column:1/-1"><b>5. camelCase events</b><pre data-lang="HTML vs JSX" style="font-size:.75rem">HTML:  onclick="show()"
 JSX:   onClick={show}</pre></div>
     </div>
 
@@ -449,7 +448,7 @@ JSX:   onClick={show}</pre></div>
         <p style="font-size:.9rem;margin-top:0">Edit the HTML on the left. See the JSX version and which rules were applied. Try adding <code>for="x"</code> or an HTML comment.</p>
         <div class="grid2">
           <div><label>HTML</label><textarea id="jx-in" spellcheck="false"></textarea></div>
-          <div><label>JSX</label><pre data-nocopy style="margin:0;min-height:140px"><code id="jx-out"></code></pre></div>
+          <div><label>JSX</label><pre data-lang="JSX" data-nocopy style="margin:0;min-height:140px"><code id="jx-out"></code></pre></div>
         </div>
         <h3 style="font-size:1rem;margin-top:14px">Rules applied</h3><ul id="jx-rules"></ul></div>
     </div>
@@ -467,7 +466,7 @@ JSX:   onClick={show}</pre></div>
       <h3>🛠 Assignments — Section 6 <span class="level">Vite app</span></h3>
       <details><summary>A6.1 · Fix the broken code <span class="level">Easy</span></summary>
         <p>Paste this into <code>App.jsx</code>. It has 3 bugs. Fix them so it works.</p>
-<pre><code>function App() {
+<pre data-lang="React (JSX)"><code>function App() {
   return (
     &lt;h1 class="title"&gt;Fix me&lt;/h1&gt;
     &lt;img src="cat.jpg"&gt;
@@ -496,7 +495,7 @@ export default App;</code></pre>
       <figure class="pic"><img data-img="pizza" alt=""><figcaption>Same recipe, different toppings</figcaption></figure>
     </div>
 
-<pre><code>function Student(props) {
+<pre data-lang="React (JSX)"><code>function Student(props) {
   return (
     &lt;div&gt;
       &lt;h2&gt;{props.name}&lt;/h2&gt;
@@ -532,7 +531,7 @@ function App() {
             <label style="display:flex;gap:8px;align-items:center"><input id="pp-two" type="checkbox" style="width:auto" checked> Reuse the component a second time</label>
           </div>
           <div><div class="mock"><div class="mock-title">What the user sees</div><div id="pp-out"></div></div>
-          <pre data-nocopy style="margin-top:10px"><code id="pp-code"></code></pre></div>
+          <pre data-lang="React (JSX)" data-nocopy style="margin-top:10px"><code id="pp-code"></code></pre></div>
         </div>
       </div>
     </div>
@@ -561,7 +560,7 @@ function App() {
       <figure class="pic"><img data-img="familytree" alt=""><figcaption>Branches inside branches — just like HTML tags</figcaption></figure>
     </div>
 
-<pre><code>&lt;html&gt;
+<pre data-lang="HTML"><code>&lt;html&gt;
   &lt;body&gt;
     &lt;div&gt;
       &lt;h1&gt;Hello World&lt;/h1&gt;
@@ -585,7 +584,7 @@ function App() {
     </div>
 
     <p>JavaScript can reach into this tree and change it:</p>
-<pre><code>document.getElementById("heading").innerText = "Welcome to React";</code></pre>
+<pre data-lang="JavaScript"><code>document.getElementById("heading").innerText = "Welcome to React";</code></pre>
     <p>That works well for a few elements. But in a big app, with hundreds of elements changing, doing this by hand gets complicated — and slow if we redraw too much. This is where React helps.</p>
 
     <div class="assign">
@@ -684,7 +683,7 @@ function App() {
         <li><b>Task 7:</b> Put everything together inside <code>App</code>.</li>
       </ol>
       <details><summary>💡 Starter structure (try on your own first!)</summary>
-<pre><code>src/
+<pre data-lang="Folder structure"><code>src/
  ├── components/
  │    ├── Header.jsx
  │    ├── StudentCard.jsx
