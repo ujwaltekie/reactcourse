@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lecture 1 – Introduction to React</title>
+<link rel="stylesheet" href="../assets/css/theme.css">
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/images.js"></script>
+<script src="../assets/js/widgets.js"></script>
+</head>
+<body>
+<div id="progress"></div>
+<div class="wrap">
+  <div class="topbar">
+    <a class="round" href="../index.html" aria-label="Back to all lectures">←</a>
+    <button class="round" data-toggle-theme aria-label="Toggle dark mode">🌙</button>
+  </div>
+
+  <header class="hero">
+    <span class="tag">Lecture 1 · Prerequisite: basic HTML, CSS &amp; JavaScript</span>
+    <h1>Introduction to <span class="hand" style="color:var(--mint-2)">React</span></h1>
+    <div class="row">
+      <div>
+        <p>React is a tool that helps us build the screens people see and tap on — websites and apps. In this lecture you will learn <b>what</b> React is, <b>why</b> it exists, and then you'll build your very first React app.</p>
+        <p>Look out for: <span class="pill mint">🧪 Try it</span> boxes you can click and play with, <span class="pill" style="background:var(--butter)">💡 Analogy</span> boxes, and <span class="pill" style="background:var(--peach)">🛠 Assignments</span> after each part.</p>
+      </div>
+      <figure class="pic logo"><img data-img="react" alt=""></figure>
+    </div>
+    <div class="objectives">
+      <h3>🎯 By the end you can…</h3>
+      <ol>
+        <li>Explain what React is and why it is used</li>
+        <li>Tell a library from a framework</li>
+        <li>Explain components and reusability</li>
+        <li>Read and write basic JSX</li>
+        <li>Create functional components</li>
+        <li>Pass information using props</li>
+        <li>Explain the DOM, Virtual DOM and reconciliation</li>
+        <li>Set up and run a React app with Vite</li>
+      </ol>
+    </div>
+  </header>
+
+  <nav class="chips" aria-label="Sections">
+    <a class="pill" href="#s1">1 What &amp; Why</a><a class="pill" href="#s2">2 JS vs React</a><a class="pill" href="#s3">3 Library vs Framework</a>
+    <a class="pill" href="#s4">4 Components</a><a class="pill" href="#s5">5 Setup</a><a class="pill" href="#s6">6 JSX</a>
+    <a class="pill" href="#s7">7 Props</a><a class="pill" href="#s8">8 DOM</a><a class="pill" href="#s9">9 Virtual DOM</a>
+    <a class="pill" href="#s10">10 Project</a><a class="pill" href="#s11">11 Revision &amp; Quiz</a>
+  </nav>
+
+  <!-- ============ 0. Warm-up ============ -->
+  <section class="lesson" id="s0">
+    <h2>Warm-up: what is a webpage made of?</h2>
+    <div class="row">
+      <div>
+        <p>Every website you visit is built from three things:</p>
+        <div class="card mint" style="padding:16px 20px"><b>HTML</b> = the <b>skeleton</b> (headings, buttons, images)</div>
+        <div class="card peach" style="padding:16px 20px"><b>CSS</b> = the <b>clothes</b> (colours, fonts, spacing)</div>
+        <div class="card pink" style="padding:16px 20px"><b>JavaScript</b> = the <b>brain</b> (what happens when you click)</div>
+      </div>
+      <figure class="pic logo"><div class="logos"><img data-img="html" alt=""><img data-img="css" alt=""><img data-img="js" alt=""></div></figure>
+    </div>
+    <p>React is built on top of JavaScript. It does not replace HTML, CSS or JS — it gives us a smarter way to <b>organise</b> them.</p>
+  </section>
+
+  <!-- ============ 1. Intro ============ -->
+  <section class="lesson" id="s1">
+    <span class="num">1</span>
+    <h2>What is React and why do we need it?</h2>
+
+    <div class="row">
+      <div>
+        <p>React is a <b>JavaScript library for building user interfaces (UI)</b>.</p>
+        <p>A <b>User Interface</b> is everything you <i>see and touch</i> in an app: buttons, menus, search bars, pictures.</p>
+        <p>React was created at <b>Facebook (now Meta)</b>, and it powers parts of Facebook and Instagram.</p>
+      </div>
+      <figure class="pic logo"><div class="logos"><img data-img="react" alt=""><img data-img="meta" alt=""><img data-img="insta" alt=""></div><figcaption>React was created at Facebook (Meta)</figcaption></figure>
+    </div>
+
+    <div class="row flip">
+      <div>
+        <h3>A shopping website is full of UI pieces</h3>
+        <p>Look at any online shop. You will find a navigation bar, a search bar, product cards, a cart, a login form and a footer. All of these together are the <b>UI</b>.</p>
+        <p>React lets us build each piece separately and join them together — like LEGO.</p>
+      </div>
+      <figure class="pic"><img data-img="ecommerce" alt=""><figcaption>Online shopping: lots of small UI pieces</figcaption></figure>
+    </div>
+
+    <h3>Why not just HTML + CSS + JavaScript?</h3>
+    <p>You can! For small pages it works great. But think about what happens in a shop when a customer:</p>
+    <ol>
+      <li>searches for a product → the list changes</li>
+      <li>adds to cart → the cart number changes</li>
+      <li>the total price changes</li>
+      <li>applies a coupon → the price changes again</li>
+    </ol>
+    <p>Every change means you must find the right part of the page and update it by hand. With hundreds of pieces, this becomes messy — like keeping track of 100 sticky notes.</p>
+
+    <h3>React solves 3 big problems</h3>
+    <div class="grid3">
+      <div class="card mint"><h3>🧠 State</h3><p>Remembers changing data (items in cart, logged-in user) and updates the screen for you.</p></div>
+      <div class="card peach"><h3>🧱 Reusable components</h3><p>Write one Product Card, use it 50 times.</p></div>
+      <div class="card pink"><h3>🗺️ Routing</h3><p>Moving between pages (Home, Cart, Login) using the URL. Done with a helper called <i>React Router</i>.</p></div>
+    </div>
+
+    <div class="analogy"><span class="em">💡</span><div><b>Analogy: a school timetable board</b>If you change one period, you don't repaint the whole board — you just swap one card. React helps you swap just the card.</div></div>
+
+    <div class="assign">
+      <h3>🛠 Assignments — Section 1 <span class="level">no coding setup needed</span></h3>
+      <details><summary>A1.1 · Spot the UI pieces <span class="level">Easy</span></summary>
+        <p>Open any website you like (Flipkart, YouTube, your school site). Take a screenshot and draw boxes around at least <b>6 UI pieces</b> (navbar, search bar, card, button…). Name each one.</p>
+        <p class="meta">✅ Done when: your screenshot has 6 labelled boxes.</p></details>
+      <details><summary>A1.2 · Find the repeated piece <span class="level">Easy</span></summary>
+        <p>On the same website, circle <b>one thing that repeats</b> (e.g. a video card). Count how many times it appears on one screen. Write: "If I wrote this by hand every time, I would write the same code ___ times."</p></details>
+      <details><summary>A1.3 · Sketch your own app <span class="level">Medium</span></summary>
+        <p>Sketch a "School Canteen Menu" app on paper. Split it into components (e.g. Header, FoodCard, Cart, Footer) and draw a tree showing which component sits inside which.</p>
+        <p class="meta">💡 Hint: a tree looks like <code>App → Header, Menu → FoodCard, FoodCard, Footer</code></p></details>
+    </div>
+  </section>
+
+  <!-- ============ 2. JS vs React ============ -->
+  <section class="lesson" id="s2">
+    <span class="num">2</span>
+    <h2>JavaScript vs React: the counter</h2>
+    <div class="row">
+      <div>
+        <p>Let's build the simplest app ever: a <b>counter</b> with an Increase button and a Decrease button. First the plain JavaScript way.</p>
+        <p>Notice how, after changing the number, <b>we</b> have to go find the heading and rewrite its text.</p>
+      </div>
+      <figure class="pic"><img data-img="counter" alt=""><figcaption>A counter: press → number goes up</figcaption></figure>
+    </div>
+<pre><code>&lt;h1 id="count"&gt;0&lt;/h1&gt;
+&lt;button onclick="increase()"&gt;Increase&lt;/button&gt;
+&lt;button onclick="decrease()"&gt;Decrease&lt;/button&gt;
+
+&lt;script&gt;
+  let count = 0;
+  function increase() {
+    count++;
+    document.getElementById("count").innerText = count; // we update by hand
+  }
+  function decrease() {
+    count--;
+    document.getElementById("count").innerText = count; // again by hand
+  }
+&lt;/script&gt;</code></pre>
+
+    <div class="note"><b>React's big idea:</b> You don't say <i>"go find that heading and change it"</i>. You only keep the <b>data</b> (called <b>state</b>) and describe <b>what the screen should look like</b>. When the data changes, React updates the screen. (We'll learn the real <code>useState</code> in Lecture 2.)</div>
+
+    <div class="widget"><span class="wtag">🧪 Try it</span>
+      <div id="w-counter">
+        <h3>Two ways to build the same counter</h3>
+        <div class="grid2">
+          <div class="mock"><div class="mock-title">Plain JavaScript — you do the work</div>
+            <div class="count-big" id="plain-count">0</div>
+            <div style="text-align:center"><button class="btn ghost" id="plain-down">− Decrease</button> <button class="btn" id="plain-up">+ Increase</button></div>
+            <div class="log" id="plain-log">Click a button…</div></div>
+          <div class="mock"><div class="mock-title">React way — React does the work</div>
+            <div class="count-big" id="react-count">0</div>
+            <div style="text-align:center"><button class="btn ghost" id="react-down">− Decrease</button> <button class="btn mint" id="react-up">+ Increase</button></div>
+            <div class="log" id="react-log">Click a button…</div></div>
+        </div>
+        <p class="meta" style="font-size:.85rem;color:var(--muted);margin-top:10px">Both look the same. The difference is <i>who</i> is responsible for updating the screen. With React, that's no longer your job.</p>
+      </div>
+    </div>
+
+    <table>
+      <tr><th>Traditional JavaScript</th><th>React</th></tr>
+      <tr><td>You manually find &amp; update HTML elements (DOM manipulation)</td><td>You manage data; React updates the screen from it</td></tr>
+    </table>
+
+    <div class="assign">
+      <h3>🛠 Assignments — Section 2 <span class="level">plain HTML file</span></h3>
+      <details><summary>A2.1 · Build the plain-JS counter <span class="level">Easy</span></summary>
+        <p>Create <code>counter.html</code> in VS Code and type the code above. Open it in your browser and test both buttons.</p></details>
+      <details><summary>A2.2 · Add a Reset button <span class="level">Easy</span></summary>
+        <p>Add a third button, <b>Reset</b>, that sets the count back to 0. Notice how many lines you had to write just to update the screen.</p></details>
+      <details><summary>A2.3 · Make it "step by 5" <span class="level">Medium</span></summary>
+        <p>Add an <code>&lt;input&gt;</code> where the user types a number, and make Increase/Decrease change the count by that number. Make the number turn <span style="color:#d6453d">red</span> when it goes below 0.</p>
+        <p class="meta">💡 Hint: use <code>document.getElementById("step").value</code> and <code>element.style.color</code>. Count how many places you had to touch the page by hand.</p></details>
+    </div>
+  </section>
+
+  <!-- ============ 3. Library vs Framework ============ -->
+  <section class="lesson" id="s3">
+    <span class="num">3</span>
+    <h2>Library vs Framework</h2>
+    <p>Both give you ready-made code so you don't start from zero. The difference is <b>who is in charge</b>.</p>
+
+    <div class="row">
+      <div>
+        <h3>📚 Library = you are in charge</h3>
+        <p>A library is a collection of ready-made code for a specific job. <b>You decide</b> when and where to use it.</p>
+        <div class="analogy"><span class="em">🪑</span><div><b>Analogy: buying a chair from IKEA</b>You pick the chair, you decide which room it goes in, you arrange your home. The shop just supplies furniture.</div></div>
+        <p>Examples: <b>React</b> (building UI), <b>Axios</b> (fetching data), <b>React Router</b> (navigation).</p>
+      </div>
+      <figure class="pic"><img data-img="furniture" alt=""><figcaption>You choose and arrange your own furniture</figcaption></figure>
+    </div>
+
+    <div class="row flip">
+      <div>
+        <h3>🏗️ Framework = it gives the structure</h3>
+        <p>A framework gives you a <b>ready-made structure</b> and rules for how to build.</p>
+        <div class="analogy"><span class="em">🏢</span><div><b>Analogy: buying an apartment</b>Rooms, walls, doors and plumbing already exist. You can decorate, but the layout is decided.</div></div>
+        <p>Examples: <b>Next.js</b> (built on React), <b>Angular</b>.</p>
+      </div>
+      <figure class="pic"><img data-img="apartment" alt=""><figcaption>The structure is already built for you</figcaption></figure>
+    </div>
+
+    <div class="logos card" style="justify-content:space-around"><div style="text-align:center"><img data-img="react" alt=""><br><small>React (library)</small></div><div style="text-align:center"><img data-img="nextjs" alt=""><br><small>Next.js (framework)</small></div><div style="text-align:center"><img data-img="angular" alt=""><br><small>Angular (framework)</small></div></div>
+
+    <table>
+      <tr><th>Library</th><th>Framework</th></tr>
+      <tr><td>Does one specific job</td><td>Gives the whole application structure</td></tr>
+      <tr><td>You control when to use it</td><td>It controls more of the flow</td></tr>
+      <tr><td>Easy to add to an existing project</td><td>Comes with set rules &amp; conventions</td></tr>
+      <tr><td>You choose extra tools freely</td><td>Many tools are built in</td></tr>
+    </table>
+
+    <h3>React is "unopinionated"</h3>
+    <p>That's a big word that simply means: <b>React doesn't force you to use one particular tool for everything.</b> It only handles the UI. You pick the rest, like a build-your-own-pizza menu:</p>
+    <table>
+      <tr><th>You need</th><th>You can pick</th></tr>
+      <tr><td>User interface</td><td>React</td></tr><tr><td>Navigation</td><td>React Router</td></tr>
+      <tr><td>Managing lots of data</td><td>Redux / MobX</td></tr><tr><td>Fetching from the internet</td><td>Axios</td></tr>
+    </table>
+
+    <div class="assign">
+      <h3>🛠 Assignments — Section 3 <span class="level">hands-on sorting</span></h3>
+      <details><summary>A3.1 · Library or framework? <span class="level">Easy</span></summary>
+        <p>Make a 2-column table in a notebook or a text file. Sort these: <i>React, Angular, Axios, Next.js, React Router</i>. Write one reason for each.</p></details>
+      <details><summary>A3.2 · Find them on npm <span class="level">Easy</span></summary>
+        <p>Visit <b>npmjs.com</b>, search for <code>react</code>, <code>axios</code> and <code>next</code>. Write down the number of weekly downloads for each, and which one you think is the most popular.</p></details>
+      <details><summary>A3.3 · Your own analogy <span class="level">Medium</span></summary>
+        <p>Invent a <b>new</b> real-life analogy (not chair/apartment) for library vs framework — for example cooking vs meal-kit, or Lego vs a finished toy. Draw it as a small poster.</p></details>
+    </div>
+  </section>
+
+  <!-- ============ 4. Components ============ -->
+  <section class="lesson" id="s4">
+    <span class="num">4</span>
+    <h2>Components: the building blocks</h2>
+    <div class="row">
+      <div>
+        <p>A <b>component</b> is an independent, reusable piece of the screen.</p>
+        <div class="analogy"><span class="em">🧱</span><div><b>Analogy: LEGO bricks</b>You don't make a LEGO castle from one giant block. You snap together small bricks — and the same brick can be used again and again.</div></div>
+      </div>
+      <figure class="pic"><img data-img="lego" alt=""><figcaption>Small pieces, combined into something big</figcaption></figure>
+    </div>
+
+    <h3>A page is a tree of components</h3>
+<pre><code>App
+ ├── Header
+ ├── Navbar
+ ├── MainContent
+ │     ├── ProductCard
+ │     └── ProductCard      ← same component, used again!
+ └── Footer</code></pre>
+
+    <div class="widget"><span class="wtag">🧪 Try it</span>
+      <div id="w-lego">
+        <h3>Build a page with component bricks</h3>
+        <div class="lego">
+          <button class="btn mint" data-add="Navbar">+ Navbar</button><button class="btn mint" data-add="Header">+ Header</button>
+          <button class="btn mint" data-add="Card">+ Card</button><button class="btn mint" data-add="Button">+ Button</button>
+          <button class="btn mint" data-add="Footer">+ Footer</button><button class="btn ghost" id="lego-clear">Clear</button>
+        </div>
+        <div class="grid2">
+          <div class="mock"><div class="mock-title">Your page</div><div id="lego-stage"></div>
+            <label>Change the corner roundness of <b>every</b> piece at once</label><input type="range" id="lego-round" min="0" max="24" value="12"></div>
+          <div class="mock"><div class="mock-title">The code React sees</div><pre data-nocopy style="margin:0"><code id="lego-tree"></code></pre>
+            <p id="lego-note" style="font-size:.85rem;margin:10px 0 0"></p></div>
+        </div>
+        <p style="font-size:.85rem;color:var(--muted);margin:10px 0 0">👉 Add 3 Cards, then move the slider: one change, every card updates. That's the power of components.</p>
+      </div>
+    </div>
+
+    <h3>Why are components useful?</h3>
+    <div class="grid2">
+      <div class="card mint"><b>♻️ Reusability</b><br>Write once, use many times.</div>
+      <div class="card peach"><b>🔧 Maintainability</b><br>Fix one component, fixed everywhere.</div>
+      <div class="card pink"><b>🗂️ Organisation</b><br>Big apps stay tidy.</div>
+      <div class="card sky"><b>🎨 Consistency</b><br>All buttons look &amp; behave the same.</div>
+    </div>
+
+    <div class="assign">
+      <h3>🛠 Assignments — Section 4 <span class="level">in your Vite app (set up in Section 5) — or on paper now</span></h3>
+      <details><summary>A4.1 · Break a page into components <span class="level">Easy</span></summary>
+        <p>Pick your favourite app screen (Instagram home, WhatsApp chat list…). Draw it and write the <b>component tree</b> for it. Minimum: 5 components, with at least one used more than once.</p></details>
+      <details><summary>A4.2 · Greeting component <span class="level">Easy</span></summary>
+        <p>(After Section 5.) Create a <code>Greeting</code> component that shows <i>"Hello, welcome to my app!"</i>, then use it <b>3 times</b> inside <code>App</code>.</p>
+        <p class="meta">✅ Done when: the message appears 3 times on the page.</p></details>
+      <details><summary>A4.3 · Mini Navbar <span class="level">Medium</span></summary>
+        <p>Create three small components: <code>Logo</code>, <code>MenuItem</code>, <code>SearchBox</code>. Then create <code>Navbar</code> that uses them (use <code>MenuItem</code> 3 times: Home, About, Contact). Put <code>Navbar</code> in <code>App</code>.</p></details>
+    </div>
+  </section>
+
+  <!-- ============ 5. Setup ============ -->
+  <section class="lesson" id="s5">
+    <span class="num">5</span>
+    <h2>Set up your workspace (and run your first app)</h2>
+    <p>Two ways to code along. Pick <b>one</b>:</p>
+    <div class="grid2">
+      <div class="card mint"><h3>☁️ Option A: Online (zero install)</h3><p>Open <b>CodeSandbox</b> or <b>StackBlitz</b>, create a new <b>React (Vite)</b> project. Great for school computers.</p></div>
+      <div class="card peach"><h3>💻 Option B: On your computer</h3><p>Install <b>Node.js</b> and <b>VS Code</b>, then follow the steps below.</p></div>
+    </div>
+
+    <div class="row">
+      <div>
+        <h3>Node.js</h3>
+        <p><b>Node.js</b> lets JavaScript run <i>outside</i> the browser — on your own computer. React's tools use it behind the scenes.</p>
+        <p>Download the <b>LTS</b> version from <b>nodejs.org</b>. Vite needs a fairly recent one: <b>Node 20.19+ or 22.12+</b>.</p>
+      </div>
+      <figure class="pic logo"><div class="logos"><img data-img="node" alt=""><img data-img="vscode" alt=""></div></figure>
+    </div>
+    <p>Check it worked — open a terminal and run:</p>
+<pre><code>node -v
+npm -v</code></pre>
+
+    <div class="row flip">
+      <div>
+        <h3>npm &amp; dependencies</h3>
+        <div class="analogy"><span class="em">📱</span><div><b>Analogy: an app store for code</b><b>npm</b> (Node Package Manager) lets you download ready-made packages, just like installing apps on a phone.</div></div>
+        <p>A <b>dependency</b> is a package your project needs to work (React and React DOM are two). They are listed in <code>package.json</code>.</p>
+      </div>
+      <figure class="pic logo"><div class="logos"><img data-img="npm" alt=""><img data-img="vite" alt=""></div><figcaption>npm installs packages · Vite runs your app fast</figcaption></figure>
+    </div>
+
+    <h3>Create your first React app with Vite</h3>
+<pre><code># 1. create the project
+npm create vite@latest my-react-app -- --template react
+
+# 2. go inside the folder
+cd my-react-app
+
+# 3. install the dependencies
+npm install
+
+# 4. start the app
+npm run dev</code></pre>
+    <p>Open the link shown in the terminal (usually <code>http://localhost:5173</code>). 🎉 You have a running React app!</p>
+    <div class="note warn"><b>If Vite asks questions</b> (framework, variant), choose <b>React</b> and <b>JavaScript</b>. If you see a Node version error, install a newer LTS Node.</div>
+
+    <h3>What's inside the project?</h3>
+<pre><code>my-react-app/
+ ├── node_modules/   ← downloaded packages (never edit!)
+ ├── public/         ← files served as-is (e.g. icons)
+ ├── src/            ← YOUR code lives here
+ │    ├── App.jsx    ← main component
+ │    ├── App.css
+ │    └── main.jsx   ← starts the app
+ ├── index.html
+ ├── package.json        ← project info + dependency list
+ └── package-lock.json   ← exact versions installed</code></pre>
+
+    <h3>Your first component</h3>
+    <p>Open <code>src/App.jsx</code>, delete everything and type:</p>
+<pre><code>function App() {
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;My First React Application&lt;/h1&gt;
+      &lt;p&gt;I am learning React!&lt;/p&gt;
+      &lt;button&gt;Click Me&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default App;</code></pre>
+    <ul>
+      <li><code>function App()</code> – creates a component named App</li>
+      <li><code>return (...)</code> – what the component shows</li>
+      <li>the tags inside – the JSX that describes the screen</li>
+      <li><code>export default App</code> – lets other files use it</li>
+    </ul>
+    <p>Save the file — the browser updates by itself (hot reload) ⚡.</p>
+
+    <h3>Making and using a component</h3>
+<pre><code>function Welcome() {
+  return &lt;h1&gt;Welcome to React!&lt;/h1&gt;;
+}
+
+function App() {
+  return (
+    &lt;div&gt;
+      &lt;Welcome /&gt;
+      &lt;Welcome /&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+    <div class="note"><b>Rules:</b> 1) Component names start with a <b>Capital letter</b>. 2) They return valid JSX. 3) You use them like an HTML tag: <code>&lt;Welcome /&gt;</code>.</div>
+
+    <div class="assign">
+      <h3>🛠 Assignments — Section 5 <span class="level">Vite app</span></h3>
+      <details><summary>A5.1 · Check your tools <span class="level">Easy</span></summary>
+        <p>Run <code>node -v</code> and <code>npm -v</code>. Take a screenshot of both versions. (Using an online IDE? Screenshot the running preview instead.)</p></details>
+      <details><summary>A5.2 · Launch your app <span class="level">Easy</span></summary>
+        <p>Create <code>my-react-app</code> with Vite and run it. Then in <code>App.jsx</code> change the heading to <b>your name</b> and save. Watch the browser update without refreshing.</p>
+        <p class="meta">✅ Done when: your name appears in the browser.</p></details>
+      <details><summary>A5.3 · Explore the folders <span class="level">Medium</span></summary>
+        <p>Open <code>package.json</code> and find: the project <code>name</code>, the <code>react</code> dependency version, and the script that starts the app. Write all three in a comment at the top of <code>App.jsx</code>.</p></details>
+      <details><summary>A5.4 · Clean the starter <span class="level">Medium</span></summary>
+        <p>Delete the default content in <code>App.jsx</code> and write a <code>Welcome</code> component (as above) that you show twice. Delete the content of <code>App.css</code> too and style the heading with your own colour.</p></details>
+    </div>
+  </section>
+
+  <!-- ============ 6. JSX ============ -->
+  <section class="lesson" id="s6">
+    <span class="num">6</span>
+    <h2>JSX: HTML inside JavaScript</h2>
+    <div class="row">
+      <div>
+        <p><b>JSX</b> (JavaScript XML) lets us write HTML-looking code <i>inside</i> JavaScript.</p>
+        <div class="analogy"><span class="em">📖</span><div><b>Analogy: a recipe card</b>A recipe card looks like plain writing, but it's actually exact instructions. JSX looks like HTML, but it is turned into JavaScript instructions React understands.</div></div>
+      </div>
+      <figure class="pic"><img data-img="recipe" alt=""><figcaption>Looks simple — but it's precise instructions</figcaption></figure>
+    </div>
+
+    <h3>Using JavaScript inside JSX with { }</h3>
+<pre><code>function App() {
+  let name = "Alex";
+  let age = 14;
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Hello {name}&lt;/h1&gt;
+      &lt;p&gt;My age is {age}&lt;/p&gt;
+      &lt;p&gt;Next year I'll be {age + 1}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+    <p>Curly braces are a <b>window into JavaScript</b>: anything inside <code>{ }</code> is calculated, then shown.</p>
+
+    <h3>The 5 JSX rules</h3>
+    <div class="grid2">
+      <div class="card mint"><b>1. One parent only</b><pre style="font-size:.75rem">&lt;div&gt;
+  &lt;h1&gt;Hi&lt;/h1&gt;
+  &lt;p&gt;Yo&lt;/p&gt;
+&lt;/div&gt;
+// or &lt;&gt; ... &lt;/&gt; (Fragment)</pre></div>
+      <div class="card peach"><b>2. className, not class</b><pre style="font-size:.75rem">&lt;h1 className="title"&gt;</pre><small>(<code>class</code> is already a JavaScript word)</small></div>
+      <div class="card pink"><b>3. Close every tag</b><pre style="font-size:.75rem">&lt;img src="a.jpg" /&gt;
+&lt;br /&gt;</pre></div>
+      <div class="card sky"><b>4. { } for JavaScript</b><pre style="font-size:.75rem">&lt;h1&gt;Hello {name}&lt;/h1&gt;</pre></div>
+      <div class="card butter" style="grid-column:1/-1"><b>5. camelCase events</b><pre style="font-size:.75rem">HTML:  onclick="show()"
+JSX:   onClick={show}</pre></div>
+    </div>
+
+    <div class="widget"><span class="wtag">🧪 Try it</span>
+      <div id="w-jsx"><h3>HTML → JSX translator</h3>
+        <p style="font-size:.9rem;margin-top:0">Edit the HTML on the left. See the JSX version and which rules were applied. Try adding <code>for="x"</code> or an HTML comment.</p>
+        <div class="grid2">
+          <div><label>HTML</label><textarea id="jx-in" spellcheck="false"></textarea></div>
+          <div><label>JSX</label><pre data-nocopy style="margin:0;min-height:140px"><code id="jx-out"></code></pre></div>
+        </div>
+        <h3 style="font-size:1rem;margin-top:14px">Rules applied</h3><ul id="jx-rules"></ul></div>
+    </div>
+
+    <h3>Common mistakes &amp; how to fix them</h3>
+    <table>
+      <tr><th>Error / problem</th><th>Why</th><th>Fix</th></tr>
+      <tr><td>"Adjacent JSX elements must be wrapped"</td><td>Two tags side by side</td><td>Wrap in a <code>&lt;div&gt;</code> or <code>&lt;&gt;…&lt;/&gt;</code></td></tr>
+      <tr><td>My component shows as a plain tag / nothing</td><td>Lowercase name <code>&lt;welcome /&gt;</code></td><td>Use a capital: <code>&lt;Welcome /&gt;</code></td></tr>
+      <tr><td>"Unexpected token" at an image tag</td><td>Tag not closed</td><td><code>&lt;img /&gt;</code></td></tr>
+      <tr><td>Text shows <code>{name}</code> literally</td><td>Used quotes instead of braces</td><td>Remove quotes: <code>{name}</code></td></tr>
+    </table>
+
+    <div class="assign">
+      <h3>🛠 Assignments — Section 6 <span class="level">Vite app</span></h3>
+      <details><summary>A6.1 · Fix the broken code <span class="level">Easy</span></summary>
+        <p>Paste this into <code>App.jsx</code>. It has 3 bugs. Fix them so it works.</p>
+<pre><code>function App() {
+  return (
+    &lt;h1 class="title"&gt;Fix me&lt;/h1&gt;
+    &lt;img src="cat.jpg"&gt;
+    &lt;button onclick="hello()"&gt;Hi&lt;/button&gt;
+  );
+}
+export default App;</code></pre>
+        <p class="meta">💡 Hint: parent element · className · closing tag · onClick</p></details>
+      <details><summary>A6.2 · About me <span class="level">Easy</span></summary>
+        <p>Create variables <code>name</code>, <code>age</code>, <code>city</code> and show them in an <code>&lt;h1&gt;</code> and two <code>&lt;p&gt;</code> tags. Also show "Years until I'm 18" using a calculation inside <code>{ }</code>.</p></details>
+      <details><summary>A6.3 · Mini profile page <span class="level">Medium</span></summary>
+        <p>Build a profile page with a photo (<code>&lt;img /&gt;</code>), your name, three hobbies in a list (<code>&lt;ul&gt;</code>) and a "Contact me" button. Add a CSS class with <code>className</code> and style it in <code>App.css</code>.</p></details>
+    </div>
+  </section>
+
+  <!-- ============ 7. Props ============ -->
+  <section class="lesson" id="s7">
+    <span class="num">7</span>
+    <h2>Props: customising components</h2>
+    <div class="row">
+      <div>
+        <p>A component is like a pizza <i>base</i>. <b>Props</b> (short for <i>properties</i>) are the <b>toppings you choose</b> — same pizza maker, different pizza each time.</p>
+        <div class="analogy"><span class="em">🍕</span><div><b>Analogy: ordering a pizza</b>The shop (component) always works the same way. Your order (props): size, crust, toppings. A different order → a different pizza.</div></div>
+        <p>Props travel from the <b>parent</b> component to the <b>child</b> component.</p>
+      </div>
+      <figure class="pic"><img data-img="pizza" alt=""><figcaption>Same recipe, different toppings</figcaption></figure>
+    </div>
+
+<pre><code>function Student(props) {
+  return (
+    &lt;div&gt;
+      &lt;h2&gt;{props.name}&lt;/h2&gt;
+      &lt;p&gt;Age: {props.age}&lt;/p&gt;
+      &lt;p&gt;Grade: {props.grade}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+function App() {
+  return (
+    &lt;div&gt;
+      &lt;Student name="Alex" age={14} grade="9" /&gt;
+      &lt;Student name="John" age={15} grade="9" /&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+    <ul>
+      <li><code>props</code> is an <b>object</b> holding everything passed in.</li>
+      <li>Text goes in quotes <code>name="Alex"</code>; numbers &amp; JS values go in braces <code>age={14}</code>.</li>
+      <li>Props are <b>read-only</b>: a child must not change them.</li>
+    </ul>
+
+    <div class="widget"><span class="wtag">🧪 Try it</span>
+      <div id="w-props"><h3>Props playground</h3>
+        <div class="grid2">
+          <div>
+            <label>name</label><input id="pp-name" value="Alex Johnson">
+            <label>age</label><input id="pp-age" type="number" value="14">
+            <label>grade</label><input id="pp-grade" value="9">
+            <label>subject</label><input id="pp-subject" value="Computer Science">
+            <label>colour</label><input id="pp-color" type="color" value="#D9F0C8" style="padding:2px;height:40px">
+            <label style="display:flex;gap:8px;align-items:center"><input id="pp-two" type="checkbox" style="width:auto" checked> Reuse the component a second time</label>
+          </div>
+          <div><div class="mock"><div class="mock-title">What the user sees</div><div id="pp-out"></div></div>
+          <pre data-nocopy style="margin-top:10px"><code id="pp-code"></code></pre></div>
+        </div>
+      </div>
+    </div>
+    <div class="note"><b>Remember:</b> Components let us <i>reuse</i> a structure. Props let us <i>customise</i> it.</div>
+
+    <div class="assign">
+      <h3>🛠 Assignments — Section 7 <span class="level">Vite app</span></h3>
+      <details><summary>A7.1 · PizzaCard <span class="level">Easy</span></summary>
+        <p>Create <code>PizzaCard</code> with props <code>name</code>, <code>size</code>, <code>price</code>. Show 3 different pizzas from <code>App</code>.</p></details>
+      <details><summary>A7.2 · Friends list <span class="level">Easy</span></summary>
+        <p>Create a <code>Friend</code> component with props <code>name</code> and <code>hobby</code>. Show 4 of your friends. Add a <code>colour</code> prop that changes the background (use <code>style={{ background: props.colour }}</code>).</p></details>
+      <details><summary>A7.3 · Add one more — with no new component <span class="level">Challenge</span></summary>
+        <p>Using your <code>Student</code> component, add a 3rd student. You are <b>only allowed to change the props</b> in <code>App</code>, not write a new component.</p></details>
+    </div>
+  </section>
+
+  <!-- ============ 8. DOM ============ -->
+  <section class="lesson" id="s8">
+    <span class="num">8</span>
+    <h2>The DOM: a family tree of your page</h2>
+    <div class="row">
+      <div>
+        <p><b>DOM</b> = <b>D</b>ocument <b>O</b>bject <b>M</b>odel. When the browser loads your HTML it builds a <b>tree</b> out of it. Each tag becomes a <b>node</b> (a branch or leaf).</p>
+        <div class="analogy"><span class="em">🌳</span><div><b>Analogy: a family tree</b><code>html</code> is the great-grandparent, <code>body</code> its child, <code>div</code> the grandchild, and <code>h1</code>/<code>p</code> are siblings.</div></div>
+      </div>
+      <figure class="pic"><img data-img="familytree" alt=""><figcaption>Branches inside branches — just like HTML tags</figcaption></figure>
+    </div>
+
+<pre><code>&lt;html&gt;
+  &lt;body&gt;
+    &lt;div&gt;
+      &lt;h1&gt;Hello World&lt;/h1&gt;
+      &lt;p&gt;Welcome to React&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+    <div class="widget"><span class="wtag">🧪 Try it</span>
+      <div id="w-dom"><h3>DOM tree explorer</h3>
+        <p style="font-size:.9rem;margin-top:0">Click a node in the tree <i>or</i> click a part of the page. They are the same thing!</p>
+        <div class="grid2">
+          <div class="mock"><div class="mock-title">The DOM tree</div><div class="tree" id="dom-tree"></div></div>
+          <div class="mock"><div class="mock-title">The page</div>
+            <div id="dom-page"><div class="sample" data-id="div"><div class="sample" data-id="h1"><b style="font-size:1.2rem">Hello World</b></div>
+              <div class="sample" data-id="p">Welcome to React</div><div class="sample" data-id="btn"><button class="btn mint" style="pointer-events:none">Click me</button></div></div></div>
+            <button class="btn pink" id="dom-change" style="margin-top:10px">Change the heading with JavaScript</button>
+            <p id="dom-info" style="font-size:.88rem;margin:10px 0 0"></p></div>
+        </div>
+      </div>
+    </div>
+
+    <p>JavaScript can reach into this tree and change it:</p>
+<pre><code>document.getElementById("heading").innerText = "Welcome to React";</code></pre>
+    <p>That works well for a few elements. But in a big app, with hundreds of elements changing, doing this by hand gets complicated — and slow if we redraw too much. This is where React helps.</p>
+
+    <div class="assign">
+      <h3>🛠 Assignments — Section 8 <span class="level">browser + plain HTML</span></h3>
+      <details><summary>A8.1 · Inspect a real DOM <span class="level">Easy</span></summary>
+        <p>Open any website, right-click an element → <b>Inspect</b>. Find an <code>&lt;h1&gt;</code> or <code>&lt;p&gt;</code>, then <b>double-click its text in the Elements panel</b> and edit it. You just edited the DOM live!</p></details>
+      <details><summary>A8.2 · Draw the tree <span class="level">Easy</span></summary>
+        <p>Draw the DOM tree for a page with a <code>div</code> containing an <code>h2</code>, a <code>ul</code> with three <code>li</code>, and a <code>footer</code>.</p></details>
+      <details><summary>A8.3 · Change the page with JS <span class="level">Medium</span></summary>
+        <p>Make <code>dom.html</code> with an <code>h1</code> and a button. When the button is clicked, change the heading text <i>and</i> its colour using <code>getElementById</code>. Then try it again by <code>document.querySelector</code>.</p></details>
+    </div>
+  </section>
+
+  <!-- ============ 9. Virtual DOM ============ -->
+  <section class="lesson" id="s9">
+    <span class="num">9</span>
+    <h2>Virtual DOM &amp; reconciliation</h2>
+    <div class="row">
+      <div>
+        <p>Imagine a shop page with a navbar, heading, products, a cart and a footer. You click "Add to cart". Only the <b>cart count</b> must change: 2 → 3. Redrawing the whole page would be a waste.</p>
+        <div class="analogy"><span class="em">✏️</span><div><b>Analogy: a rough draft</b>Before changing your final notebook, you write a quick draft, compare it to what's already there, and then erase and rewrite <i>only</i> the words that differ.</div></div>
+      </div>
+      <figure class="pic"><img data-img="draft" alt=""><figcaption>Compare first, change only what's needed</figcaption></figure>
+    </div>
+
+    <h3>Three simple steps</h3>
+    <div class="grid3">
+      <div class="card mint"><h3>1️⃣ Render</h3><p>When data changes, React builds a new lightweight copy of the UI in memory — the <b>Virtual DOM</b>.</p></div>
+      <div class="card peach"><h3>2️⃣ Compare</h3><p>React compares the <i>old</i> copy with the <i>new</i> one. This is called <b>reconciliation</b>.</p></div>
+      <div class="card pink"><h3>3️⃣ Update</h3><p>React changes <i>only</i> the differences in the real DOM.</p></div>
+    </div>
+
+    <div class="widget"><span class="wtag">🧪 Try it</span>
+      <div id="w-vdom"><h3>Everything redraws vs. only what changed</h3>
+        <p style="font-size:.9rem;margin-top:0">Press the buttons. Yellow flashes show which parts of the page were touched. Watch the counters!</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+          <button class="btn mint" id="vd-add">🛒 Add to cart</button><button class="btn pink" id="vd-title">✏️ Change heading</button><button class="btn ghost" id="vd-reset">Reset</button>
+        </div>
+        <div class="grid2">
+          <div class="mock"><div class="mock-title">Without Virtual DOM (redraw all)</div><div id="vd-a"></div><p style="margin:8px 0 0">Parts touched: <span class="stat" id="vd-ops-a">0</span></p></div>
+          <div class="mock"><div class="mock-title">With React (only changes)</div><div id="vd-b"></div><p style="margin:8px 0 0">Parts touched: <span class="stat" id="vd-ops-b">0</span></p>
+            <div class="log" id="vd-log">Click a button to see the steps.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <h3>The flow to remember</h3>
+    <p style="font-size:1.1rem;text-align:center" class="card mint"><b>State change → New render → Reconciliation → Only needed DOM updates</b></p>
+    <table>
+      <tr><th>Term</th><th>Simple meaning</th></tr>
+      <tr><td>DOM</td><td>The real page structure held by the browser</td></tr>
+      <tr><td>Virtual DOM</td><td>React's lightweight copy in memory</td></tr>
+      <tr><td>State change</td><td>Data changed → may trigger a new render</td></tr>
+      <tr><td>Reconciliation</td><td>Comparing the old and new copy</td></tr>
+      <tr><td>DOM update</td><td>Applying just the differences</td></tr>
+    </table>
+    <p class="meta" style="color:var(--muted)">We'll learn how state really works in Lecture 2.</p>
+
+    <div class="assign">
+      <h3>🛠 Assignments — Section 9 <span class="level">hands-on observation</span></h3>
+      <details><summary>A9.1 · Watch the DOM flash <span class="level">Easy</span></summary>
+        <p>In the plain-JS counter from A2.1, open DevTools → Elements. Click Increase and watch which node flashes purple. Take a screenshot.</p></details>
+      <details><summary>A9.2 · Predict the changes <span class="level">Easy</span></summary>
+        <p>A page has: logo, title, 5 products and a cart count. A user adds a product. Write which parts need to be updated and which don't. Then check in the simulator above.</p></details>
+      <details><summary>A9.3 · Spot the difference <span class="level">Medium</span></summary>
+        <p>Write two small DOM trees (old and new) where only 1 node differs. Circle the difference and write the 3 steps (render → compare → update) in your own words.</p></details>
+    </div>
+  </section>
+
+  <!-- ============ 10. Project ============ -->
+  <section class="lesson" id="s10">
+    <span class="num">10</span>
+    <h2>Project: Student Profile Cards</h2>
+    <div class="row">
+      <div>
+        <p>Time to combine everything: <b>components + JSX + props</b>. You'll build a "Student Management System" page that shows two student cards, a header and a footer.</p>
+        <p>Break it into steps — one small win at a time.</p>
+      </div>
+      <figure class="pic"><img data-img="students" alt=""><figcaption>Build a mini student directory</figcaption></figure>
+    </div>
+
+    <div class="card">
+      <h3>Expected output</h3>
+      <p style="margin:0">Header: <b>Student Management System</b><br>Card 1: Alex Johnson · Age 14 · Grade 9 · Computer Science<br>Card 2: John · (use your own details)<br>Footer: <b>© 2026 Student Management System</b></p>
+    </div>
+
+    <div class="assign">
+      <h3>🛠 Final assignment — build it step by step <span class="level">Vite app</span></h3>
+      <ol>
+        <li><b>Task 1:</b> Create a new Vite React app.</li>
+        <li><b>Task 2:</b> Create a <code>Header</code> component showing "Student Management System".</li>
+        <li><b>Task 3:</b> Create a <code>StudentCard</code> component that shows name, age, grade and favourite subject.</li>
+        <li><b>Task 4:</b> Create a <code>Footer</code> component showing "© 2026 Student Management System".</li>
+        <li><b>Task 5:</b> Pass the student details through <b>props</b>.</li>
+        <li><b>Task 6:</b> Reuse <code>StudentCard</code> for 2 different students.</li>
+        <li><b>Task 7:</b> Put everything together inside <code>App</code>.</li>
+      </ol>
+      <details><summary>💡 Starter structure (try on your own first!)</summary>
+<pre><code>src/
+ ├── components/
+ │    ├── Header.jsx
+ │    ├── StudentCard.jsx
+ │    └── Footer.jsx
+ └── App.jsx
+
+// In App.jsx
+import Header from "./components/Header";
+// remember: export default in every component file!</code></pre></details>
+      <details><summary>🏆 Challenge</summary><p>Add a 3rd student <b>without</b> creating another StudentCard component — only change the props. Bonus: add a <code>colour</code> prop that gives each card a different background.</p></details>
+    </div>
+  </section>
+
+  <!-- ============ 11. Revision ============ -->
+  <section class="lesson" id="s11">
+    <span class="num">11</span>
+    <h2>Quick revision, glossary &amp; quiz</h2>
+    <div class="row">
+      <div>
+        <table>
+          <tr><th>Word</th><th>In simple words</th></tr>
+          <tr><td>React</td><td>JavaScript library to build UI</td></tr><tr><td>Component</td><td>Reusable piece of UI</td></tr>
+          <tr><td>JSX</td><td>HTML-like code inside JavaScript</td></tr><tr><td>Props</td><td>Info passed from parent to child</td></tr>
+          <tr><td>Library / Framework</td><td>You're in charge / It gives the structure</td></tr><tr><td>DOM</td><td>Page's tree held by the browser</td></tr>
+          <tr><td>Virtual DOM</td><td>React's in-memory copy</td></tr><tr><td>Reconciliation</td><td>Comparing old &amp; new copy</td></tr>
+          <tr><td>Node.js</td><td>Runs JavaScript outside the browser</td></tr><tr><td>npm</td><td>Package manager (app store for code)</td></tr>
+          <tr><td>Dependency</td><td>A package your project needs</td></tr><tr><td>package.json</td><td>Project info &amp; dependency list</td></tr>
+          <tr><td>node_modules</td><td>Folder with installed packages</td></tr>
+        </table>
+      </div>
+      <figure class="pic"><img data-img="rocket" alt=""><figcaption>You're ready for lift-off 🚀</figcaption></figure>
+    </div>
+
+    <div class="widget"><span class="wtag">🧪 Quiz</span><h3>Check yourself</h3><div id="quiz"></div><p id="quiz-score" style="font-weight:700">Score: 0 / 8</p></div>
+
+    <div class="card peach"><h3>🧠 Think &amp; write (self-test)</h3>
+      <ol style="margin:0;padding-left:1.2em">
+        <li>What are the three problems React helps manage?</li><li>Why is React called "unopinionated"?</li>
+        <li>Give four JSX rules.</li><li>What is the difference between the DOM and the Virtual DOM?</li>
+        <li>What is the purpose of <code>package.json</code> and <code>node_modules</code>?</li>
+      </ol></div>
+    <div class="card mint"><b>Next lecture:</b> State &amp; events using the <code>useState</code> hook — making your app remember things!</div>
+  </section>
+</div>
+
+<footer>Lecture 1 complete 🎉 · <a href="../index.html">Back to all lectures</a></footer>
+
+<div class="dock">
+  <a class="round" href="../index.html" title="All lectures">🏠</a>
+  <button class="round" data-toggle-theme title="Dark / light">🌙</button>
+  <a class="round" href="#s1" title="Start of lesson">☰</a>
+  <a class="round" href="#" title="Back to top">↑</a>
+</div>
+
+<script>
+window.QUIZ = [
+ {q:"What is React?", o:["A database","A JavaScript library for building user interfaces","A web browser","A programming language"], a:1, why:"React is a JavaScript library focused on building UIs."},
+ {q:"Which is a framework (not a library)?", o:["Axios","React","Angular","React Router"], a:2, why:"Angular gives a full application structure, so it is a framework."},
+ {q:"A component name must start with…", o:["a number","a lowercase letter","a Capital letter","an underscore"], a:2, why:"<Welcome /> works; <welcome /> is treated as a normal HTML tag."},
+ {q:"Which is correct JSX?", o:["<h1 class=\"a\">","<h1 className=\"a\">","<h1 Class=\"a\">","<h1 classname=\"a\">"], a:1, why:"JSX uses className because class is a JavaScript keyword."},
+ {q:"What do props do?", o:["Pass information from parent to child","Store data inside the browser","Delete components","Install packages"], a:0, why:"Props flow from parent components down to child components."},
+ {q:"The DOM is best described as…", o:["A CSS file","A tree of the page's elements","A React hook","A server"], a:1, why:"The browser turns your HTML into a tree: the Document Object Model."},
+ {q:"In which order does React update the screen?", o:["Update DOM → Compare → Render","Compare → Update DOM → Render","Render → Compare (reconcile) → Update only what changed","Render → Delete everything → Redraw"], a:2, why:"State change → new render → reconciliation → minimal DOM updates."},
+ {q:"Which command starts your Vite app?", o:["npm run dev","node start","npm create","npm -v"], a:0, why:"npm run dev starts the Vite development server."}
+];
+</script>
+</body>
+</html>
