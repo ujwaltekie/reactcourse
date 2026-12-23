@@ -158,7 +158,7 @@ function quizWidget(){
   let score = 0, done = 0;
   window.QUIZ.forEach((q,qi) => {
     const d = document.createElement("div"); d.className = "q";
-    d.innerHTML = `<p>${qi+1}. ${q.q}</p>` + q.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join("") + `<div class="why" hidden></div>`;
+    d.innerHTML = `<p>${qi+1}. ${q.q}</p>` + q.o.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join("") + `<div class="why" hidden></div>`;
     $$(".opt", d).forEach(b => b.onclick = () => {
       if(d.dataset.done) return; d.dataset.done = 1; done++;
       const ok = +b.dataset.i === q.a; if(ok) score++;
