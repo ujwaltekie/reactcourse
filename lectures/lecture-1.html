@@ -7,6 +7,7 @@
 <script src="../assets/js/common.js"></script>
 <script src="../assets/js/images.js"></script>
 <script src="../assets/js/widgets.js"></script>
+<script src="../assets/js/assignments.js"></script>
 </head>
 <body>
 <div id="progress"></div>
@@ -44,7 +45,7 @@
     <a class="pill" href="#s1">1 What &amp; Why</a><a class="pill" href="#s2">2 JS vs React</a><a class="pill" href="#s3">3 Library vs Framework</a>
     <a class="pill" href="#s4">4 Components</a><a class="pill" href="#s5">5 Setup</a><a class="pill" href="#s6">6 JSX</a>
     <a class="pill" href="#s7">7 Props</a><a class="pill" href="#s8">8 DOM</a><a class="pill" href="#s9">9 Virtual DOM</a>
-    <a class="pill" href="#s10">10 Project</a><a class="pill" href="#s11">11 Revision &amp; Quiz</a>
+    <a class="pill" href="#s10">10 Assignment</a><a class="pill" href="#s11">11 Revision &amp; Quiz</a>
   </nav>
 
   <!-- ============ 0. Warm-up ============ -->
@@ -104,17 +105,6 @@
 
     <div class="analogy"><span class="em">💡</span><div><b>Analogy: a school timetable board</b>If you change one period, you don't repaint the whole board — you just swap one card. React helps you swap just the card.</div></div>
 
-    <div class="assign">
-      <h3>🛠 Assignments — Section 1 <span class="level">no coding setup needed</span></h3>
-      <details><summary>A1.1 · Spot the UI pieces <span class="level">Easy</span></summary>
-        <p>Open any website you like (Flipkart, YouTube, your school site). Take a screenshot and draw boxes around at least <b>6 UI pieces</b> (navbar, search bar, card, button…). Name each one.</p>
-        <p class="meta">✅ Done when: your screenshot has 6 labelled boxes.</p></details>
-      <details><summary>A1.2 · Find the repeated piece <span class="level">Easy</span></summary>
-        <p>On the same website, circle <b>one thing that repeats</b> (e.g. a video card). Count how many times it appears on one screen. Write: "If I wrote this by hand every time, I would write the same code ___ times."</p></details>
-      <details><summary>A1.3 · Sketch your own app <span class="level">Medium</span></summary>
-        <p>Sketch a "School Canteen Menu" app on paper. Split it into components (e.g. Header, FoodCard, Cart, Footer) and draw a tree showing which component sits inside which.</p>
-        <p class="meta">💡 Hint: a tree looks like <code>App → Header, Menu → FoodCard, FoodCard, Footer</code></p></details>
-    </div>
   </section>
 
   <!-- ============ 2. JS vs React ============ -->
@@ -168,16 +158,6 @@
       <tr><td>You manually find &amp; update HTML elements (DOM manipulation)</td><td>You manage data; React updates the screen from it</td></tr>
     </table>
 
-    <div class="assign">
-      <h3>🛠 Assignments — Section 2 <span class="level">plain HTML file</span></h3>
-      <details><summary>A2.1 · Build the plain-JS counter <span class="level">Easy</span></summary>
-        <p>Create <code>counter.html</code> in VS Code and type the code above. Open it in your browser and test both buttons.</p></details>
-      <details><summary>A2.2 · Add a Reset button <span class="level">Easy</span></summary>
-        <p>Add a third button, <b>Reset</b>, that sets the count back to 0. Notice how many lines you had to write just to update the screen.</p></details>
-      <details><summary>A2.3 · Make it "step by 5" <span class="level">Medium</span></summary>
-        <p>Add an <code>&lt;input&gt;</code> where the user types a number, and make Increase/Decrease change the count by that number. Make the number turn <span style="color:#d6453d">red</span> when it goes below 0.</p>
-        <p class="meta">💡 Hint: use <code>document.getElementById("step").value</code> and <code>element.style.color</code>. Count how many places you had to touch the page by hand.</p></details>
-    </div>
   </section>
 
   <!-- ============ 3. Library vs Framework ============ -->
@@ -224,15 +204,6 @@
       <tr><td>Managing lots of data</td><td>Redux / MobX</td></tr><tr><td>Fetching from the internet</td><td>Axios</td></tr>
     </table>
 
-    <div class="assign">
-      <h3>🛠 Assignments — Section 3 <span class="level">hands-on sorting</span></h3>
-      <details><summary>A3.1 · Library or framework? <span class="level">Easy</span></summary>
-        <p>Make a 2-column table in a notebook or a text file. Sort these: <i>React, Angular, Axios, Next.js, React Router</i>. Write one reason for each.</p></details>
-      <details><summary>A3.2 · Find them on npm <span class="level">Easy</span></summary>
-        <p>Visit <b>npmjs.com</b>, search for <code>react</code>, <code>axios</code> and <code>next</code>. Write down the number of weekly downloads for each, and which one you think is the most popular.</p></details>
-      <details><summary>A3.3 · Your own analogy <span class="level">Medium</span></summary>
-        <p>Invent a <b>new</b> real-life analogy (not chair/apartment) for library vs framework — for example cooking vs meal-kit, or Lego vs a finished toy. Draw it as a small poster.</p></details>
-    </div>
   </section>
 
   <!-- ============ 4. Components ============ -->
@@ -282,16 +253,6 @@
       <div class="card sky"><b>🎨 Consistency</b><br>All buttons look &amp; behave the same.</div>
     </div>
 
-    <div class="assign">
-      <h3>🛠 Assignments — Section 4 <span class="level">in your Vite app (set up in Section 5) — or on paper now</span></h3>
-      <details><summary>A4.1 · Break a page into components <span class="level">Easy</span></summary>
-        <p>Pick your favourite app screen (Instagram home, WhatsApp chat list…). Draw it and write the <b>component tree</b> for it. Minimum: 5 components, with at least one used more than once.</p></details>
-      <details><summary>A4.2 · Greeting component <span class="level">Easy</span></summary>
-        <p>(After Section 5.) Create a <code>Greeting</code> component that shows <i>"Hello, welcome to my app!"</i>, then use it <b>3 times</b> inside <code>App</code>.</p>
-        <p class="meta">✅ Done when: the message appears 3 times on the page.</p></details>
-      <details><summary>A4.3 · Mini Navbar <span class="level">Medium</span></summary>
-        <p>Create three small components: <code>Logo</code>, <code>MenuItem</code>, <code>SearchBox</code>. Then create <code>Navbar</code> that uses them (use <code>MenuItem</code> 3 times: Home, About, Contact). Put <code>Navbar</code> in <code>App</code>.</p></details>
-    </div>
   </section>
 
   <!-- ============ 5. Setup ============ -->
@@ -389,16 +350,16 @@ function App() {
     <div class="note"><b>Rules:</b> 1) Component names start with a <b>Capital letter</b>. 2) They return valid JSX. 3) You use them like an HTML tag: <code>&lt;Welcome /&gt;</code>.</div>
 
     <div class="assign">
-      <h3>🛠 Assignments — Section 5 <span class="level">Vite app</span></h3>
-      <details><summary>A5.1 · Check your tools <span class="level">Easy</span></summary>
-        <p>Run <code>node -v</code> and <code>npm -v</code>. Take a screenshot of both versions. (Using an online IDE? Screenshot the running preview instead.)</p></details>
-      <details><summary>A5.2 · Launch your app <span class="level">Easy</span></summary>
-        <p>Create <code>my-react-app</code> with Vite and run it. Then in <code>App.jsx</code> change the heading to <b>your name</b> and save. Watch the browser update without refreshing.</p>
-        <p class="meta">✅ Done when: your name appears in the browser.</p></details>
-      <details><summary>A5.3 · Explore the folders <span class="level">Medium</span></summary>
-        <p>Open <code>package.json</code> and find: the project <code>name</code>, the <code>react</code> dependency version, and the script that starts the app. Write all three in a comment at the top of <code>App.jsx</code>.</p></details>
-      <details><summary>A5.4 · Clean the starter <span class="level">Medium</span></summary>
-        <p>Delete the default content in <code>App.jsx</code> and write a <code>Welcome</code> component (as above) that you show twice. Delete the content of <code>App.css</code> too and style the heading with your own colour.</p></details>
+      <h3>🛠 Assignment — Launch your first React app</h3>
+      <p>Set up your workspace and make your first component appear on screen.</p>
+      <ol>
+        <li>Run <code>node -v</code> and <code>npm -v</code> and note the versions. (Using an online IDE? Just start a React + Vite project.)</li>
+        <li>Create <code>my-react-app</code> with Vite, install the dependencies and run it with <code>npm run dev</code>.</li>
+        <li>Open <code>src/App.jsx</code>, delete the starter code and show a heading with <b>your name</b>.</li>
+        <li>Open <code>package.json</code> and find the project <code>name</code>, the <code>react</code> version and the script that starts the app. Write all three in a comment at the top of <code>App.jsx</code>.</li>
+        <li>Write a <code>Welcome</code> component and show it <b>twice</b> inside <code>App</code>.</li>
+      </ol>
+      <p class="meta"><b>✅ Done when:</b> your name and two Welcome messages appear in the browser and update as soon as you save.</p>
     </div>
   </section>
 
@@ -463,9 +424,8 @@ JSX:   onClick={show}</pre></div>
     </table>
 
     <div class="assign">
-      <h3>🛠 Assignments — Section 6 <span class="level">Vite app</span></h3>
-      <details><summary>A6.1 · Fix the broken code <span class="level">Easy</span></summary>
-        <p>Paste this into <code>App.jsx</code>. It has 3 bugs. Fix them so it works.</p>
+      <h3>🛠 Assignment — Fix it, then build a profile page</h3>
+      <p>Part 1 — Paste this into <code>App.jsx</code>. It has 3 bugs. Fix them so it works.</p>
 <pre data-lang="React (JSX)"><code>function App() {
   return (
     &lt;h1 class="title"&gt;Fix me&lt;/h1&gt;
@@ -474,11 +434,15 @@ JSX:   onClick={show}</pre></div>
   );
 }
 export default App;</code></pre>
-        <p class="meta">💡 Hint: parent element · className · closing tag · onClick</p></details>
-      <details><summary>A6.2 · About me <span class="level">Easy</span></summary>
-        <p>Create variables <code>name</code>, <code>age</code>, <code>city</code> and show them in an <code>&lt;h1&gt;</code> and two <code>&lt;p&gt;</code> tags. Also show "Years until I'm 18" using a calculation inside <code>{ }</code>.</p></details>
-      <details><summary>A6.3 · Mini profile page <span class="level">Medium</span></summary>
-        <p>Build a profile page with a photo (<code>&lt;img /&gt;</code>), your name, three hobbies in a list (<code>&lt;ul&gt;</code>) and a "Contact me" button. Add a CSS class with <code>className</code> and style it in <code>App.css</code>.</p></details>
+      <p class="meta">💡 Hint: one parent element · className · closing tag · onClick</p>
+      <p>Part 2 — Replace it with a profile page that uses JSX:</p>
+      <ol>
+        <li>Create variables <code>name</code>, <code>age</code> and <code>city</code> and show them with <code>{ }</code>.</li>
+        <li>Show "Years until I'm 18" using a calculation inside <code>{ }</code>.</li>
+        <li>Add a photo (<code>&lt;img /&gt;</code>), a list of three hobbies (<code>&lt;ul&gt;</code>) and a "Contact me" button.</li>
+        <li>Give the page a <code>className</code> and style it in <code>App.css</code>.</li>
+      </ol>
+      <p class="meta"><b>✅ Done when:</b> there are no errors in the browser console and your profile page shows your details.</p>
     </div>
   </section>
 
@@ -538,13 +502,14 @@ function App() {
     <div class="note"><b>Remember:</b> Components let us <i>reuse</i> a structure. Props let us <i>customise</i> it.</div>
 
     <div class="assign">
-      <h3>🛠 Assignments — Section 7 <span class="level">Vite app</span></h3>
-      <details><summary>A7.1 · PizzaCard <span class="level">Easy</span></summary>
-        <p>Create <code>PizzaCard</code> with props <code>name</code>, <code>size</code>, <code>price</code>. Show 3 different pizzas from <code>App</code>.</p></details>
-      <details><summary>A7.2 · Friends list <span class="level">Easy</span></summary>
-        <p>Create a <code>Friend</code> component with props <code>name</code> and <code>hobby</code>. Show 4 of your friends. Add a <code>colour</code> prop that changes the background (use <code>style={{ background: props.colour }}</code>).</p></details>
-      <details><summary>A7.3 · Add one more — with no new component <span class="level">Challenge</span></summary>
-        <p>Using your <code>Student</code> component, add a 3rd student. You are <b>only allowed to change the props</b> in <code>App</code>, not write a new component.</p></details>
+      <h3>🛠 Assignment — Pizza cards with props</h3>
+      <ol>
+        <li>Create a <code>PizzaCard</code> component that shows a pizza's <code>name</code>, <code>size</code> and <code>price</code> using props.</li>
+        <li>Show <b>3 different pizzas</b> from <code>App</code> by reusing the same component.</li>
+        <li>Add a <code>colour</code> prop that changes each card's background (use <code>style={{ background: props.colour }}</code>).</li>
+        <li><b>Challenge:</b> add a 4th pizza by changing <b>only the props</b> in <code>App</code> — no new component.</li>
+      </ol>
+      <p class="meta"><b>✅ Done when:</b> four coloured pizza cards appear and you wrote <code>PizzaCard</code> only once.</p>
     </div>
   </section>
 
@@ -587,15 +552,6 @@ function App() {
 <pre data-lang="JavaScript"><code>document.getElementById("heading").innerText = "Welcome to React";</code></pre>
     <p>That works well for a few elements. But in a big app, with hundreds of elements changing, doing this by hand gets complicated — and slow if we redraw too much. This is where React helps.</p>
 
-    <div class="assign">
-      <h3>🛠 Assignments — Section 8 <span class="level">browser + plain HTML</span></h3>
-      <details><summary>A8.1 · Inspect a real DOM <span class="level">Easy</span></summary>
-        <p>Open any website, right-click an element → <b>Inspect</b>. Find an <code>&lt;h1&gt;</code> or <code>&lt;p&gt;</code>, then <b>double-click its text in the Elements panel</b> and edit it. You just edited the DOM live!</p></details>
-      <details><summary>A8.2 · Draw the tree <span class="level">Easy</span></summary>
-        <p>Draw the DOM tree for a page with a <code>div</code> containing an <code>h2</code>, a <code>ul</code> with three <code>li</code>, and a <code>footer</code>.</p></details>
-      <details><summary>A8.3 · Change the page with JS <span class="level">Medium</span></summary>
-        <p>Make <code>dom.html</code> with an <code>h1</code> and a button. When the button is clicked, change the heading text <i>and</i> its colour using <code>getElementById</code>. Then try it again by <code>document.querySelector</code>.</p></details>
-    </div>
   </section>
 
   <!-- ============ 9. Virtual DOM ============ -->
@@ -643,58 +599,14 @@ function App() {
     </table>
     <p class="meta" style="color:var(--muted)">We'll learn how state really works in Lecture 2.</p>
 
-    <div class="assign">
-      <h3>🛠 Assignments — Section 9 <span class="level">hands-on observation</span></h3>
-      <details><summary>A9.1 · Watch the DOM flash <span class="level">Easy</span></summary>
-        <p>In the plain-JS counter from A2.1, open DevTools → Elements. Click Increase and watch which node flashes purple. Take a screenshot.</p></details>
-      <details><summary>A9.2 · Predict the changes <span class="level">Easy</span></summary>
-        <p>A page has: logo, title, 5 products and a cart count. A user adds a product. Write which parts need to be updated and which don't. Then check in the simulator above.</p></details>
-      <details><summary>A9.3 · Spot the difference <span class="level">Medium</span></summary>
-        <p>Write two small DOM trees (old and new) where only 1 node differs. Circle the difference and write the 3 steps (render → compare → update) in your own words.</p></details>
-    </div>
   </section>
 
   <!-- ============ 10. Project ============ -->
   <section class="lesson" id="s10">
     <span class="num">10</span>
-    <h2>Project: Student Profile Cards</h2>
-    <div class="row">
-      <div>
-        <p>Time to combine everything: <b>components + JSX + props</b>. You'll build a "Student Management System" page that shows two student cards, a header and a footer.</p>
-        <p>Break it into steps — one small win at a time.</p>
-      </div>
-      <figure class="pic avatars"><img data-img="av1" alt=""><img data-img="av2" alt=""><img data-img="av3" alt=""></figure>
-    </div>
-
-    <div class="card">
-      <h3>Expected output</h3>
-      <p style="margin:0">Header: <b>Student Management System</b><br>Card 1: Alex Johnson · Age 14 · Grade 9 · Computer Science<br>Card 2: John · (use your own details)<br>Footer: <b>© 2026 Student Management System</b></p>
-    </div>
-
-    <div class="assign">
-      <h3>🛠 Final assignment — build it step by step <span class="level">Vite app</span></h3>
-      <ol>
-        <li><b>Task 1:</b> Create a new Vite React app.</li>
-        <li><b>Task 2:</b> Create a <code>Header</code> component showing "Student Management System".</li>
-        <li><b>Task 3:</b> Create a <code>StudentCard</code> component that shows name, age, grade and favourite subject.</li>
-        <li><b>Task 4:</b> Create a <code>Footer</code> component showing "© 2026 Student Management System".</li>
-        <li><b>Task 5:</b> Pass the student details through <b>props</b>.</li>
-        <li><b>Task 6:</b> Reuse <code>StudentCard</code> for 2 different students.</li>
-        <li><b>Task 7:</b> Put everything together inside <code>App</code>.</li>
-      </ol>
-      <details><summary>💡 Starter structure (try on your own first!)</summary>
-<pre data-lang="Folder structure"><code>src/
- ├── components/
- │    ├── Header.jsx
- │    ├── StudentCard.jsx
- │    └── Footer.jsx
- └── App.jsx
-
-// In App.jsx
-import Header from "./components/Header";
-// remember: export default in every component file!</code></pre></details>
-      <details><summary>🏆 Challenge</summary><p>Add a 3rd student <b>without</b> creating another StudentCard component — only change the props. Bonus: add a <code>colour</code> prop that gives each card a different background.</p></details>
-    </div>
+    <h2>Final assignment</h2>
+    <p>Time to combine <b>components + JSX + props</b> in one project. Open the assignment page for the steps and the expected output.</p>
+    <div data-assignments data-lecture="1" data-base="../"></div>
   </section>
 
   <!-- ============ 11. Revision ============ -->
