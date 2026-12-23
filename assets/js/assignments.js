@@ -19,10 +19,13 @@ function renderAssignments(box, list, base) {
   box.className = "cards";
   box.innerHTML = list.map(a => `
     <a class="lcard acard" href="${base}${a.href}">
-      <img class="bgimg" data-img="${a.img || 'av1'}" alt="">
-      <span class="hand" style="font-size:1.3rem">Lecture ${a.lecture} · ${a.level}</span>
+      <div class="atop">
+        <span class="abadge">Assignment</span>
+        <img class="bgimg" data-img="${a.img || 'av1'}" alt="">
+      </div>
+      <span class="hand alabel">Lecture ${a.lecture} · ${a.level}</span>
       <h3>${a.title}</h3>
-      <p style="margin:0 0 12px;max-width:80%">${a.summary}</p>
+      <p style="margin:0 0 12px">${a.summary}</p>
       <div class="tags">${a.topics.map(t => `<span>${t}</span>`).join("")}</div>
       <span class="go">↗</span>
     </a>`).join("");
