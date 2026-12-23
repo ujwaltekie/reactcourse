@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Counter Application – Lecture 2 Assignment</title>
-<link rel="stylesheet" href="../assets/css/theme.css?v=20261223d">
-<script src="../assets/js/common.js?v=20261223d"></script>
-<script src="../assets/js/images.js?v=20261223d"></script>
+<link rel="stylesheet" href="../assets/css/theme.css?v=20261223e">
+<script src="../assets/js/common.js?v=20261223e"></script>
+<script src="../assets/js/images.js?v=20261223e"></script>
 </head>
 <body>
 <div id="progress"></div>
@@ -116,25 +116,8 @@ npm run dev</code></pre>
     <div class="step"><div class="n">7</div><div>
       <h3>Test and tidy up</h3>
       <p>Click every button several times. Check the browser console for errors and make sure <code>export default App;</code> is at the bottom.</p>
-      <details><summary>✅ Check your answer</summary>
-<pre data-lang="React (JSX)"><code>import { useState } from 'react';
-
-function App() {
-  const [count, setCount] = useState(0);
-
-  return (
-    &lt;div&gt;
-      &lt;h1&gt;Counter App&lt;/h1&gt;
-      &lt;h2&gt;{count}&lt;/h2&gt;
-
-      &lt;button onClick={() =&gt; setCount(count - 1)}&gt;Decrease&lt;/button&gt;
-      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;Increase&lt;/button&gt;
-      &lt;button onClick={() =&gt; setCount(0)}&gt;Reset&lt;/button&gt;
-    &lt;/div&gt;
-  );
-}
-
-export default App;</code></pre></details>
+      <details><summary>💡 Hint</summary>
+        <p>If a button does nothing, check three things: the arrow function <code>() =&gt;</code> is there, you used <code>setCount</code> (not <code>count = …</code>), and every tag is closed. Compare your code with the examples in the <a href="../lectures/lecture-2.html#s10">Counter lesson</a> if you get stuck.</p></details>
       <label class="chk"><input type="checkbox"> My counter matches the expected output</label>
     </div></div>
   </section>

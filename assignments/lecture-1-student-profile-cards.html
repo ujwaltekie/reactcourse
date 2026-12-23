@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Student Profile Cards – Lecture 1 Assignment</title>
-<link rel="stylesheet" href="../assets/css/theme.css?v=20261223d">
-<script src="../assets/js/common.js?v=20261223d"></script>
-<script src="../assets/js/images.js?v=20261223d"></script>
+<link rel="stylesheet" href="../assets/css/theme.css?v=20261223e">
+<script src="../assets/js/common.js?v=20261223e"></script>
+<script src="../assets/js/images.js?v=20261223e"></script>
 </head>
 <body>
 <div id="progress"></div>
@@ -123,16 +123,14 @@ export default Header;</code></pre></details>
       <p>Import <code>Header</code>, <code>StudentCard</code> and <code>Footer</code> into <code>src/App.jsx</code> and show them in order. Remember <code>export default</code> in every component file.</p>
       <details><summary>💡 Hint</summary>
 <pre data-lang="React (JSX)"><code>import Header from "./components/Header";
-import StudentCard from "./components/StudentCard";
-import Footer from "./components/Footer";
+// ...import the other two components the same way
 
 function App() {
   return (
     &lt;div&gt;
-      &lt;Header /&gt;
-      &lt;StudentCard name="Alex Johnson" age={14} grade="9" subject="Computer Science" /&gt;
-      &lt;StudentCard name="John" age={15} grade="9" subject="Maths" /&gt;
-      &lt;Footer /&gt;
+      {/* Header */}
+      {/* two StudentCards, each with its own props */}
+      {/* Footer */}
     &lt;/div&gt;
   );
 }
