@@ -242,3 +242,13 @@ pre[data-lang]{padding-top:44px}
 .acard .go{border:3px solid var(--ink)}
 .assign::after,.acard .abadge{background:#FBD9F0;color:#15181B}
 :root[data-theme="dark"] .assign::after,:root[data-theme="dark"] .acard .abadge{border-color:#F2F5F0;box-shadow:3px 3px 0 #F2F5F0}
+
+/* assignments: violet accent (distinct from the green explanation cards) */
+:root{--stripe-b:#7C5CFF;--hard:#C9BBFF;--lav:#E6DEFF}
+:root[data-theme="dark"]{--stripe-b:#7C5CFF;--hard:#5338C9;--lav:#3a2f73}
+.assign::after,.acard .abadge{background:#FFE27A;color:#15181B}
+.assign details{border-color:var(--hard)}
+.acard .tags span,:root[data-theme="dark"] .acard .tags span{background:var(--lav);color:var(--ink)}
+.acard .bgimg{background:var(--lav)}
+.acard .go,:root[data-theme="dark"] .acard .go{background:#FFE27A;color:#15181B}
+.assign code,.acard code{background:var(--lav)}.assign pre code{background:none}
