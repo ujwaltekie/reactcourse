@@ -252,3 +252,14 @@ pre[data-lang]{padding-top:44px}
 .acard .bgimg{background:var(--lav)}
 .acard .go,:root[data-theme="dark"] .acard .go{background:#FFE27A;color:#15181B}
 .assign code,.acard code{background:var(--lav)}.assign pre code{background:none}
+
+/* lecture 2 widgets */
+.mono-lines{font-family:'JetBrains Mono',monospace;font-size:.78rem;background:var(--code-bg);border-radius:20px;padding:12px;overflow:auto}
+.mono-lines .ln{display:block;width:100%;text-align:left;background:none;border:0;border-radius:10px;color:var(--code-ink);font:inherit;padding:3px 8px;cursor:pointer;white-space:pre}
+.mono-lines .ln:hover{background:rgba(255,255,255,.1)}
+.mono-lines .ln.on{background:#e86bd0;color:#15181B}
+.part{font:inherit;border:0;border-radius:10px;padding:2px 8px;cursor:pointer;background:var(--mint);color:#15181B;font-weight:700}
+.part[data-p="setCount"]{background:var(--pink)}.part[data-p="useState"]{background:var(--butter)}.part[data-p="init"]{background:var(--sky)}
+.part.on{outline:3px solid var(--ink)}
+.tok{color:var(--muted)}
+[data-l].run{background:#ffd54a;color:#15181B;border-radius:6px;padding:0 4px}

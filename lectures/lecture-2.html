@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lecture 2 – How React Works</title>
+<link rel="stylesheet" href="../assets/css/theme.css?v=20261223d">
+<script src="../assets/js/common.js?v=20261223d"></script>
+<script src="../assets/js/images.js?v=20261223d"></script>
+<script src="../assets/js/widgets.js?v=20261223d"></script>
+<script src="../assets/js/widgets2.js?v=20261223d"></script>
+<script src="../assets/js/assignments.js?v=20261223d"></script>
+</head>
+<body>
+<div id="progress"></div>
+<div class="wrap">
+  <div class="topbar">
+    <a class="round" href="../index.html" aria-label="Back to all lectures">←</a>
+    <button class="round" data-toggle-theme aria-label="Toggle dark mode">🌙</button>
+  </div>
+
+  <header class="hero">
+    <span class="tag">Lecture 2 · Prerequisite: Lecture 1</span>
+    <h1>How <span class="hand" style="color:var(--mint-2)">React</span> Works</h1>
+    <div class="row">
+      <div>
+        <p>In Lecture 1 you built components. Now we look <b>behind the curtain</b>: how does a React app start, how do your components reach the browser, and how can a page <i>change</i> when you click a button?</p>
+        <p>By the end you will build your first <b>interactive</b> app — a counter.</p>
+      </div>
+      <figure class="pic"><img data-img="stage" alt=""><figcaption>Think of React as a theatre: you'll meet the stage, the stage manager and the show</figcaption></figure>
+    </div>
+    <div class="objectives">
+      <h3>🎯 By the end you can…</h3>
+      <ol>
+        <li>Describe the structure of a React project</li>
+        <li>Explain what <code>index.html</code>, <code>main.jsx</code> and <code>App.jsx</code> do</li>
+        <li>Explain how React DOM connects React to the browser</li>
+        <li>Describe how a React app starts and shows components</li>
+        <li>Explain the DOM, Virtual DOM and reconciliation</li>
+        <li>Use state with the <code>useState()</code> hook</li>
+        <li>Handle button clicks with <code>onClick</code></li>
+      </ol>
+    </div>
+  </header>
+
+  <nav class="chips" aria-label="Sections">
+    <a class="pill" href="#s1">1 Revision</a><a class="pill" href="#s2">2 Project structure</a><a class="pill" href="#s3">3 index.html</a>
+    <a class="pill" href="#s4">4 main.jsx</a><a class="pill" href="#s5">5 App.jsx</a><a class="pill" href="#s6">6 How an app starts</a>
+    <a class="pill" href="#s7">7 DOM &amp; Virtual DOM</a><a class="pill" href="#s8">8 State</a><a class="pill" href="#s9">9 Events</a>
+    <a class="pill" href="#s10">10 Counter app</a><a class="pill" href="#s11">11 Revision &amp; Quiz</a><a class="pill" href="#s12">12 Assignment</a>
+  </nav>
+
+  <!-- ============ 1. Revision ============ -->
+  <section class="lesson" id="s1">
+    <span class="num">1</span>
+    <h2>Quick revision of Lecture 1</h2>
+    <div class="row">
+      <div>
+        <p>Before we go further, let's check that the basics are fresh.</p>
+        <div class="grid2">
+          <div class="card mint" style="margin:8px 0"><b>⚛️ React</b><br>A JavaScript library for building UI.</div>
+          <div class="card peach" style="margin:8px 0"><b>🧱 Components</b><br>Reusable UI building blocks.</div>
+          <div class="card pink" style="margin:8px 0"><b>📝 JSX</b><br>HTML-like code inside JavaScript.</div>
+          <div class="card sky" style="margin:8px 0"><b>📦 Props</b><br>Information passed from parent to child.</div>
+        </div>
+      </div>
+      <figure class="pic"><img data-img="classroom" alt=""><figcaption>Let's recap before we move on</figcaption></figure>
+    </div>
+
+<pre data-lang="React (JSX)"><code>function StudentCard(props) {
+  return &lt;h2&gt;Hello, {props.name}!&lt;/h2&gt;;
+}
+
+function App() {
+  return &lt;StudentCard name="Alex" /&gt;;   // Output: Hello, Alex!
+}</code></pre>
+    <div class="note"><b>Remember:</b> components reuse UI · JSX describes UI · props pass information between components. Now: how do these components actually reach the browser? 👇</div>
+  </section>
+
+  <!-- ============ 2. Project structure ============ -->
+  <section class="lesson" id="s2">
+    <span class="num">2</span>
+    <h2>The React project structure</h2>
+    <div class="row">
+      <div>
+        <p>When you create a project with Vite you get lots of files. Don't worry — for now only <b>three</b> matter: <code>index.html</code>, <code>main.jsx</code> and <code>App.jsx</code>.</p>
+        <div class="analogy"><span class="em">🏢</span><div><b>Analogy: a building</b>A building has a main gate, a reception desk and rooms. A React project has a main page, an entry file and components. You need to know where the gate and reception are before you wander through the rooms.</div></div>
+      </div>
+      <figure class="pic"><img data-img="apartment" alt=""><figcaption>A project is organised like a building</figcaption></figure>
+    </div>
+
+<pre data-lang="Folder structure"><code>my-react-app/
+│
+├── index.html        ← the page the browser loads
+├── package.json      ← project info, dependencies, scripts
+├── node_modules/     ← installed packages
+│
+└── src/
+    ├── main.jsx      ← starts the React app
+    ├── App.jsx       ← the main component
+    ├── index.css     ← global styles
+    └── assets/       ← images and other files</code></pre>
+
+    <table>
+      <tr><th>File</th><th>Purpose</th></tr>
+      <tr><td><code>index.html</code></td><td>The main HTML page loaded by the browser</td></tr>
+      <tr><td><code>main.jsx</code></td><td>The entry point that starts the React app</td></tr>
+      <tr><td><code>App.jsx</code></td><td>Contains the main <code>App</code> component</td></tr>
+      <tr><td><code>index.css</code></td><td>Global CSS styles</td></tr>
+      <tr><td><code>package.json</code></td><td>Project information, dependencies and scripts</td></tr>
+      <tr><td><code>node_modules</code></td><td>The installed packages and libraries</td></tr>
+    </table>
+  </section>
+
+  <!-- ============ 3. index.html ============ -->
+  <section class="lesson" id="s3">
+    <span class="num">3</span>
+    <h2>index.html: the empty stage</h2>
+    <div class="row">
+      <div>
+        <div class="analogy"><span class="em">🎭</span><div><b>Analogy: a theatre</b><code>index.html</code> is the <b>empty stage</b>. Nothing is happening yet. React is the show that will be performed on it — but first somebody has to open the curtain (that's <code>main.jsx</code>).</div></div>
+        <p>The browser loads <code>index.html</code> just like any other website.</p>
+      </div>
+      <figure class="pic"><img data-img="stage" alt=""><figcaption>An empty stage, waiting for the show</figcaption></figure>
+    </div>
+
+<pre data-lang="HTML"><code>&lt;!doctype html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;My React App&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div id="root"&gt;&lt;/div&gt;   &lt;!-- the empty stage --&gt;
+
+    &lt;script type="module" src="/src/main.jsx"&gt;&lt;/script&gt;   &lt;!-- tells the browser to load main.jsx --&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+    <div class="grid2">
+      <div class="card mint"><h3>1. The root element</h3><p><code>&lt;div id="root"&gt;&lt;/div&gt;</code> is an <b>empty container</b>. React will place our whole webpage inside it.</p></div>
+      <div class="card peach"><h3>2. The script tag</h3><p>It tells the browser to load <code>main.jsx</code>. <code>type="module"</code> allows <code>import</code> and <code>export</code>.</p></div>
+    </div>
+    <div class="note warn"><b>Important:</b> the browser does <i>not</i> show your components straight from this HTML file. It loads the JavaScript entry file, and that starts React.</div>
+  </section>
+
+  <!-- ============ 4. main.jsx ============ -->
+  <section class="lesson" id="s4">
+    <span class="num">4</span>
+    <h2>main.jsx: the stage manager</h2>
+    <div class="row">
+      <div>
+        <p>This is one of the most important files in a React app. It <b>connects React to the HTML page</b>.</p>
+        <div class="analogy"><span class="em">🔌</span><div><b>Analogy: plug and socket</b>The <code>root</code> div is the wall socket. <code>createRoot()</code> is the plug that connects React to it. Once plugged in, power (your App) can flow.</div></div>
+      </div>
+      <figure class="pic"><img data-img="plug" alt=""><figcaption>createRoot() plugs React into the root element</figcaption></figure>
+    </div>
+
+<pre data-lang="React (JSX)"><code>import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import App from './App.jsx';
+import './index.css';
+
+createRoot(document.getElementById('root')).render(
+  &lt;StrictMode&gt;
+    &lt;App /&gt;
+  &lt;/StrictMode&gt;
+);</code></pre>
+
+    <div class="widget"><span class="wtag">🧪 Try it</span>
+      <div id="w-main"><h3>main.jsx explainer</h3>
+        <p style="font-size:.9rem;margin-top:0">Click any line of code to see what it does.</p>
+        <div class="grid2">
+          <div id="mj-code" class="mono-lines"></div>
+          <div class="mock"><div class="mock-title">What this line does</div><div id="mj-info" style="font-size:.95rem"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <h3>What is React DOM?</h3>
+    <div class="grid2">
+      <div class="card sky"><b>React</b><br>The core library: creates components and <i>describes</i> the UI.</div>
+      <div class="card butter"><b>React DOM</b><br>The browser part: <i>displays</i> those components inside the browser's DOM.</div>
+    </div>
+
+    <h3>The key line, in 3 small steps</h3>
+<pre data-lang="React (JSX)"><code>createRoot(document.getElementById('root')).render(&lt;App /&gt;);</code></pre>
+    <div class="grid3">
+      <div class="card mint"><b>Step A</b><br><code>document.getElementById('root')</code><br>Normal JavaScript: find the HTML element with id <code>root</code>.</div>
+      <div class="card peach"><b>Step B</b><br><code>createRoot(...)</code><br>Create a React root connected to that element.</div>
+      <div class="card pink"><b>Step C</b><br><code>.render(&lt;App /&gt;)</code><br>Tell React to display the App component inside it.</div>
+    </div>
+    <p><b>StrictMode</b> is an optional development helper. It helps spot possible problems in your code and shows nothing on screen.</p>
+  </section>
+
+  <!-- ============ 5. App.jsx ============ -->
+  <section class="lesson" id="s5">
+    <span class="num">5</span>
+    <h2>App.jsx: the main show</h2>
+    <div class="row">
+      <div>
+        <p><code>App</code> is the <b>main component</b>. It is the top of your component tree: everything else lives inside it.</p>
+        <div class="analogy"><span class="em">🎬</span><div><b>Analogy: the play</b>Back to the theatre: <code>index.html</code> is the stage, <code>main.jsx</code> opens the curtain, and <code>App.jsx</code> is the <b>play itself</b> with all its actors (child components).</div></div>
+      </div>
+      <figure class="pic"><img data-img="familytree" alt=""><figcaption>App is the top of the component "family tree"</figcaption></figure>
+    </div>
+
+<pre data-lang="React (JSX)"><code>function App() {
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Welcome to My Website&lt;/h1&gt;
+      &lt;p&gt;This is my first React application.&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default App;</code></pre>
+
+    <h3>export and import</h3>
+    <div class="analogy"><span class="em">📤</span><div><b>Analogy: lending a book</b><code>export default</code> puts a book on the <i>shelf</i> so others may borrow it. <code>import</code> is the other student borrowing it.</div></div>
+    <div class="grid2">
+      <div><label>App.jsx (shares it)</label>
+<pre data-lang="React (JSX)"><code>export default App;</code></pre></div>
+      <div><label>main.jsx (uses it)</label>
+<pre data-lang="React (JSX)"><code>import App from './App.jsx';</code></pre></div>
+    </div>
+    <ul><li><code>export default</code> makes something available outside the file.</li><li><code>import</code> lets another file use it.</li></ul>
+  </section>
+
+  <!-- ============ 6. How an app starts ============ -->
+  <section class="lesson" id="s6">
+    <span class="num">6</span>
+    <h2>How a React app starts</h2>
+    <div class="row">
+      <div>
+        <p>Let's connect everything. You type the website address and press Enter. What happens behind the scenes? Step through it yourself 👇</p>
+      </div>
+      <figure class="pic"><img data-img="tv" alt=""><figcaption>From a blank screen to your finished page</figcaption></figure>
+    </div>
+
+    <div class="widget"><span class="wtag">🧪 Try it</span>
+      <div id="w-boot"><h3>The React start-up sequence</h3>
+        <div id="boot-steps" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px"></div>
+        <div class="grid2">
+          <div class="mock"><div class="mock-title">What the browser shows</div>
+            <div id="boot-screen" style="min-height:150px"></div></div>
+          <div class="mock"><div class="mock-title" id="boot-title">Step 1</div>
+            <div id="boot-text" style="font-size:.95rem"></div>
+            <pre data-nocopy style="margin:10px 0 0;font-size:.78rem"><code id="boot-code"></code></pre></div>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn ghost" id="boot-prev">← Back</button><button class="btn" id="boot-next">Next step →</button><button class="btn pink" id="boot-play">▶ Play all</button>
+        </div>
+      </div>
+    </div>
+
+    <h3>Example: how does React draw this?</h3>
+<pre data-lang="React (JSX)"><code>function Header()      { return &lt;h1&gt;My Website&lt;/h1&gt;; }
+function StudentCard() { return &lt;h2&gt;Welcome, Alex!&lt;/h2&gt;; }
+function Footer()      { return &lt;p&gt;Thank you for visiting!&lt;/p&gt;; }
+
+function App() {
+  return (
+    &lt;div&gt;
+      &lt;Header /&gt;
+      &lt;StudentCard /&gt;
+      &lt;Footer /&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default App;</code></pre>
+    <ol>
+      <li><code>main.jsx</code> imports <code>App</code> and asks React to render <code>&lt;App /&gt;</code>.</li>
+      <li>React runs <code>App</code>, which returns JSX containing Header, StudentCard and Footer.</li>
+      <li>React renders each of those child components.</li>
+      <li>The result appears in the browser.</li>
+    </ol>
+    <div class="note"><b>Important:</b> we never call component functions ourselves (<code>Header()</code>). We <i>use</i> them in JSX (<code>&lt;Header /&gt;</code>) and React takes care of rendering.</div>
+
+    <div class="assign">
+      <h3>🛠 Assignment — Explore and (safely) break your project</h3>
+      <p>Use the Vite app from Lecture 1 (or create a new one).</p>
+      <ol>
+        <li>Open <code>index.html</code>, <code>src/main.jsx</code> and <code>src/App.jsx</code>. In a comment in <code>App.jsx</code>, write which line connects to the <code>root</code> div.</li>
+        <li>Create three small components in <code>App.jsx</code>: <code>Header</code>, <code>StudentCard</code> and <code>Footer</code>. Use all three inside <code>App</code>.</li>
+        <li>Add <code>console.log("Header rendered")</code> (and similar) inside each component, open the browser console, and note the <b>order</b> in which they run.</li>
+        <li>Now break it on purpose: change <code>id="root"</code> in <code>index.html</code> to <code>id="rooot"</code>. Read the error, then fix it.</li>
+      </ol>
+      <p class="meta"><b>✅ Done when:</b> three components show on screen, you've seen the render order in the console, and you've fixed the broken <code>root</code> id.</p>
+    </div>
+  </section>
+
+  <!-- ============ 7. DOM & Virtual DOM ============ -->
+  <section class="lesson" id="s7">
+    <span class="num">7</span>
+    <h2>DOM, Virtual DOM and reconciliation (revisited)</h2>
+    <div class="row">
+      <div>
+        <p>You met these in Lecture 1. Now that you know how React reaches the browser, here's the short version:</p>
+        <div class="card mint" style="margin:10px 0"><b>DOM</b> — the browser's tree of the page.</div>
+        <div class="card peach" style="margin:10px 0"><b>Virtual DOM</b> — React's own lightweight copy of the UI.</div>
+        <div class="card pink" style="margin:10px 0"><b>Reconciliation</b> — comparing the old and new copy to see what changed.</div>
+      </div>
+      <figure class="pic"><img data-img="robot2" alt=""><figcaption>Think of a helper robot who compares two drafts and marks only the differences</figcaption></figure>
+    </div>
+
+<pre data-lang="HTML"><code>&lt;html&gt;
+  &lt;body&gt;
+    &lt;h1&gt;My Website&lt;/h1&gt;
+    &lt;p&gt;Welcome to React!&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<pre data-lang="JavaScript"><code>// Changing the page by hand through the DOM:
+document.getElementById("title").innerText = "Hello!";</code></pre>
+
+    <div class="widget"><span class="wtag">🧪 Try it</span>
+      <div id="w-recon"><h3>Only the changed part updates</h3>
+        <p style="font-size:.9rem;margin-top:0">Change Alex's age. Watch React compare the old and new screen and update <b>only</b> what is different.</p>
+        <div class="grid2">
+          <div class="mock"><div class="mock-title">On the screen</div><div id="rc-screen"></div>
+            <label>Change age</label><div style="display:flex;gap:8px"><input id="rc-age" type="number" value="14" style="max-width:110px"><button class="btn mint" id="rc-go">Update</button></div></div>
+          <div class="mock"><div class="mock-title">What React figures out</div><div id="rc-log" class="log" style="min-height:130px">Press Update…</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="note"><b>Remember:</b> React works out <i>what</i> needs updating, so we don't rebuild the whole page by hand.</div>
+  </section>
+
+  <!-- ============ 8. State ============ -->
+  <section class="lesson" id="s8">
+    <span class="num">8</span>
+    <h2>Making React interactive: State</h2>
+    <div class="row">
+      <div>
+        <p>So far our pages never change. But real pages do: a counter goes up, a cart quantity changes, a theme switches between light and dark, a score changes when a player earns points.</p>
+        <p>To do that, a component must <b>remember</b> things. That memory is called <b>state</b>.</p>
+        <div class="analogy"><span class="em">🧑‍🏫</span><div><b>Analogy: the blackboard scoreboard</b>A teacher keeps the class score on the blackboard. When a team scores, she rubs out the old number and writes the new one so everyone sees it. State is the number on the board — it is remembered, and when it changes the screen is redrawn.</div></div>
+      </div>
+      <figure class="pic"><img data-img="classroom" alt=""><figcaption>The score on the board = state</figcaption></figure>
+    </div>
+
+    <h3>Why can't we just use a normal variable?</h3>
+    <p>Good question! Try it yourself 👇</p>
+    <div class="widget"><span class="wtag">🧪 Try it</span>
+      <div id="w-state"><h3>Normal variable vs state</h3>
+        <div class="grid2">
+          <div class="mock"><div class="mock-title">❌ A normal variable</div><pre data-nocopy style="margin:0 0 8px;font-size:.78rem"><code>let count = 0;
+count = count + 1;</code></pre>
+            <div class="count-big" id="sv-screen">0</div>
+            <p style="text-align:center;margin:0">Value inside the code: <b id="sv-inside">0</b></p>
+            <div style="text-align:center;margin-top:8px"><button class="btn ghost" id="sv-btn">+1 (variable)</button></div>
+            <div class="log" id="sv-log">The screen never finds out the variable changed.</div></div>
+          <div class="mock"><div class="mock-title">✅ State</div><pre data-nocopy style="margin:0 0 8px;font-size:.78rem"><code>const [count, setCount] = useState(0);
+setCount(count + 1);</code></pre>
+            <div class="count-big" id="st-screen">0</div>
+            <p style="text-align:center;margin:0">Value inside the code: <b id="st-inside">0</b></p>
+            <div style="text-align:center;margin-top:8px"><button class="btn mint" id="st-btn">+1 (state)</button></div>
+            <div class="log" id="st-log">setCount tells React → React redraws.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="note"><b>The rule:</b> changing a normal variable does <i>not</i> update the screen. Changing <b>state</b> does.</div>
+
+    <h3>8.1 What is state?</h3>
+    <p>State is information a component <b>remembers</b> and that can <b>change over time</b>. A counter shows <code>Count: 0</code>, then <code>Count: 1</code>, then <code>Count: 2</code>. That changing number is state.</p>
+
+    <h3>8.2 What is useState()?</h3>
+    <p><code>useState()</code> is a <b>Hook</b>: a special React function that lets functional components use React features (like memory).</p>
+<pre data-lang="React (JSX)"><code>import { useState } from 'react';
+
+function App() {
+  const [count, setCount] = useState(0);
+
+  return &lt;h1&gt;Count: {count}&lt;/h1&gt;;
+}
+
+export default App;</code></pre>
+
+    <div class="widget"><span class="wtag">🧪 Try it</span>
+      <div id="w-anatomy"><h3>Anatomy of useState — click the coloured parts</h3>
+        <div class="mock" style="font-family:'JetBrains Mono',monospace;font-size:1rem;overflow:auto;white-space:nowrap">
+          <span class="tok">const</span> [<button class="part" data-p="count">count</button>, <button class="part" data-p="setCount">setCount</button>] = <button class="part" data-p="useState">useState</button>(<button class="part" data-p="init">0</button>);
+        </div>
+        <div class="mock" style="margin-top:10px" id="an-info"></div>
+      </div>
+    </div>
+
+    <table>
+      <tr><th>Part</th><th>Meaning</th></tr>
+      <tr><td><code>useState(0)</code></td><td>Creates a state variable with starting value 0</td></tr>
+      <tr><td><code>count</code></td><td>Holds the <b>current</b> value</td></tr>
+      <tr><td><code>setCount</code></td><td>The function used to <b>change</b> the value</td></tr>
+    </table>
+    <p>The value in <code>useState(0)</code> is the <b>initial value</b>: when the component first renders, <code>count</code> is <code>0</code>.</p>
+
+    <h3>8.3 Updating state</h3>
+    <p>Never change the state variable directly. Always use its setter function.</p>
+<pre data-lang="React (JSX)"><code>setCount(count + 1);   // ✅ correct: tells React to update and re-render
+count = count + 1;     // ❌ wrong: React is never told</code></pre>
+    <p>If <code>count</code> is 0, <code>setCount(0 + 1)</code> makes it 1. Then React <b>re-renders</b> the component to show the new value.</p>
+  </section>
+
+  <!-- ============ 9. Events ============ -->
+  <section class="lesson" id="s9">
+    <span class="num">9</span>
+    <h2>Event handling: reacting to the user</h2>
+    <div class="row">
+      <div>
+        <p>An <b>event</b> is something the user does: clicking a button, typing in a box, choosing an option, submitting a form.</p>
+        <div class="analogy"><span class="em">📺</span><div><b>Analogy: a TV remote</b>Each button on a remote is wired to an action. Press 🔊 and the volume changes. In React you wire a button to a function: <i>"when clicked, run this"</i>.</div></div>
+      </div>
+      <figure class="pic"><img data-img="tv" alt=""><figcaption>Press a button → something happens</figcaption></figure>
+    </div>
+
+    <table>
+      <tr><th>Event</th><th>When it happens</th></tr>
+      <tr><td><code>onClick</code></td><td>An element is clicked</td></tr>
+      <tr><td><code>onChange</code></td><td>An input's value changes</td></tr>
+      <tr><td><code>onSubmit</code></td><td>A form is submitted</td></tr>
+    </table>
+
+<pre data-lang="React (JSX)"><code>function App() {
+
+  function sayHello() {
+    alert("Hello Student!");
+  }
+
+  return &lt;button onClick={sayHello}&gt;Click Me&lt;/button&gt;;
+}
+
+export default App;</code></pre>
+    <ol>
+      <li>React displays the button.</li>
+      <li>The user clicks it.</li>
+      <li>The <code>onClick</code> event happens.</li>
+      <li>The <code>sayHello()</code> function runs and the alert appears.</li>
+    </ol>
+
+    <h3>⚠️ The most common mistake: <code>sayHello</code> vs <code>sayHello()</code></h3>
+    <div class="analogy"><span class="em">⏰</span><div><b>Analogy: an alarm clock</b><code>onClick={sayHello}</code> is like <i>setting</i> an alarm: "ring when the time comes". <code>onClick={sayHello()}</code> is ringing the alarm <i>right now</i>, while you are still setting it up.</div></div>
+
+    <div class="widget"><span class="wtag">🧪 Try it</span>
+      <div id="w-event"><h3>Pass the function, don't call it</h3>
+        <div class="grid2">
+          <div class="mock"><div class="mock-title">✅ onClick={sayHello}</div><button class="btn mint" id="ev-ok">Click Me</button><div class="log" id="ev-ok-log"></div></div>
+          <div class="mock"><div class="mock-title">❌ onClick={sayHello()}</div><button class="btn pink" id="ev-bad">Click Me</button><div class="log" id="ev-bad-log"></div></div>
+        </div>
+        <button class="btn ghost" id="ev-render" style="margin-top:10px">🔄 Render the component (simulate page load)</button>
+      </div>
+    </div>
+    <p>With <code>sayHello</code> React gets the function and runs it <b>when the button is clicked</b>. With <code>sayHello()</code> the function runs <b>immediately while the component is rendering</b>, and the button gets the <i>result</i> instead of the function.</p>
+
+    <div class="assign">
+      <h3>🛠 Assignment — Click and remember</h3>
+      <p>In a new component in your Vite app:</p>
+      <ol>
+        <li>Make a button that shows <code>alert("Hello Student!")</code> using <code>onClick={sayHello}</code>.</li>
+        <li>Create a state variable <code>message</code> that starts as <code>"Hello"</code>. Add a button that toggles it between <code>"Hello"</code> and <code>"Goodbye"</code> and show the message in an <code>&lt;h2&gt;</code>.</li>
+        <li>Add a ❤️ Like button with a <code>likes</code> state starting at 0, and show "You have N likes".</li>
+      </ol>
+      <p class="meta"><b>✅ Done when:</b> all three buttons work and the screen updates without refreshing. <b>Hint:</b> to toggle, use <code>setMessage(message === "Hello" ? "Goodbye" : "Hello")</code>.</p>
+    </div>
+  </section>
+
+  <!-- ============ 10. Counter ============ -->
+  <section class="lesson" id="s10">
+    <span class="num">10</span>
+    <h2>Build your first interactive app: Counter</h2>
+    <div class="row">
+      <div>
+        <p>Let's put state and events together. We'll build a counter with <b>Decrease</b>, <b>Increase</b> and <b>Reset</b> buttons — one tiny step at a time.</p>
+        <p>You'll also watch React <b>re-render</b> each time the state changes.</p>
+      </div>
+      <figure class="pic"><img data-img="robot" alt=""><figcaption>Our counter will react to every click</figcaption></figure>
+    </div>
+
+    <div class="widget"><span class="wtag">🧪 Try it</span>
+      <div id="w-counter2"><h3>The finished app (and what happens inside)</h3>
+        <div class="grid2">
+          <div class="mock" style="text-align:center"><div class="mock-title">COUNTER APP</div>
+            <div class="count-big" id="c2-num">0</div>
+            <div><button class="btn ghost" id="c2-dec">Decrease</button> <button class="btn" id="c2-inc">Increase</button></div>
+            <div style="margin-top:8px"><button class="btn pink" id="c2-reset">Reset</button></div>
+            <p style="margin:12px 0 0">Re-renders so far: <span class="stat" id="c2-renders">1</span></p></div>
+          <div class="mock"><div class="mock-title">Which line just ran?</div>
+            <pre data-nocopy style="margin:0;font-size:.78rem"><code id="c2-code"></code></pre>
+            <div class="log" id="c2-log">Click a button…</div></div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Step by step</h3>
+    <div class="grid2">
+      <div class="card mint"><b>Step 1 · Import useState</b>
+<pre data-lang="React (JSX)"><code>import { useState } from 'react';</code></pre></div>
+      <div class="card peach"><b>Step 2 · Make the component and the state</b>
+<pre data-lang="React (JSX)"><code>function App() {
+  const [count, setCount] = useState(0);
+}</code></pre></div>
+      <div class="card pink"><b>Step 3 · Show the count</b>
+<pre data-lang="React (JSX)"><code>&lt;h2&gt;{count}&lt;/h2&gt;</code></pre><small>Curly braces let us use JavaScript inside JSX.</small></div>
+      <div class="card sky"><b>Step 4 · Add the buttons</b>
+<pre data-lang="React (JSX)"><code>&lt;button onClick={() =&gt; setCount(count + 1)}&gt;Increase&lt;/button&gt;
+&lt;button onClick={() =&gt; setCount(count - 1)}&gt;Decrease&lt;/button&gt;
+&lt;button onClick={() =&gt; setCount(0)}&gt;Reset&lt;/button&gt;</code></pre></div>
+    </div>
+    <p>We write <code>onClick={() =&gt; setCount(count + 1)}</code> (an arrow function) so that the update runs <b>on click</b>, not while rendering — the same idea as <code>sayHello</code> vs <code>sayHello()</code>.</p>
+
+    <h3>Complete code</h3>
+<pre data-lang="React (JSX)"><code>import { useState } from 'react';
+
+function App() {
+
+  const [count, setCount] = useState(0);
+
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Counter App&lt;/h1&gt;
+
+      &lt;h2&gt;{count}&lt;/h2&gt;
+
+      &lt;button onClick={() =&gt; setCount(count - 1)}&gt;Decrease&lt;/button&gt;
+      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;Increase&lt;/button&gt;
+      &lt;button onClick={() =&gt; setCount(0)}&gt;Reset&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default App;</code></pre>
+
+    <h3>What happens when you click Increase?</h3>
+    <ol>
+      <li>The state value is 0 and React shows 0.</li>
+      <li>The user clicks <b>Increase</b>.</li>
+      <li><code>setCount(count + 1)</code> runs.</li>
+      <li>React updates the state.</li>
+      <li>React <b>renders the component again</b>.</li>
+      <li>The page shows the new count.</li>
+    </ol>
+    <div class="note"><b>The big idea:</b> when state changes, React re-renders the component to show the updated UI. (State change → new render → reconciliation → only the needed DOM updates.)</div>
+
+    <h3>Common mistakes &amp; fixes</h3>
+    <table>
+      <tr><th>Mistake</th><th>What happens</th><th>Fix</th></tr>
+      <tr><td><code>count = count + 1</code></td><td>Screen doesn't change</td><td>Use <code>setCount(count + 1)</code></td></tr>
+      <tr><td><code>onClick={setCount(count + 1)}</code></td><td>Runs while rendering, can freeze the page with errors</td><td><code>onClick={() =&gt; setCount(count + 1)}</code></td></tr>
+      <tr><td>Forgot <code>import { useState }</code></td><td>"useState is not defined"</td><td>Add the import line at the top</td></tr>
+      <tr><td>Wrote <code>usestate</code> / <code>UseState</code></td><td>Not found</td><td>Exactly <code>useState</code></td></tr>
+    </table>
+  </section>
+
+  <!-- ============ 11. Revision ============ -->
+  <section class="lesson" id="s11">
+    <span class="num">11</span>
+    <h2>Revision &amp; quiz</h2>
+    <table>
+      <tr><th>Concept</th><th>In simple words</th></tr>
+      <tr><td>index.html</td><td>The page the browser loads (the empty stage)</td></tr>
+      <tr><td>main.jsx</td><td>Entry point that starts React (the stage manager)</td></tr>
+      <tr><td>App.jsx</td><td>The main component (the show)</td></tr>
+      <tr><td>React DOM</td><td>The browser renderer for React</td></tr>
+      <tr><td>createRoot()</td><td>Connects React to an HTML element</td></tr>
+      <tr><td>render()</td><td>Displays the component tree</td></tr>
+      <tr><td>DOM / Virtual DOM</td><td>Browser's page tree / React's internal copy</td></tr>
+      <tr><td>Reconciliation</td><td>Working out what changed</td></tr>
+      <tr><td>State</td><td>Information that can change over time</td></tr>
+      <tr><td>useState()</td><td>Hook that creates and updates state</td></tr>
+      <tr><td>Event handling</td><td>Responding to clicks, typing, etc.</td></tr>
+    </table>
+
+    <div class="widget"><span class="wtag">🧪 Quiz</span><h3>Check yourself</h3><div id="quiz"></div><p id="quiz-score" style="font-weight:700">Score: 0 / 8</p></div>
+
+    <div class="card peach"><h3>🧠 Think &amp; write (self-test)</h3>
+      <ol style="margin:0;padding-left:1.2em">
+        <li>What is the difference between <code>main.jsx</code> and <code>App.jsx</code>?</li>
+        <li>Why do we use <code>document.getElementById('root')</code>?</li>
+        <li>What is the difference between <code>count</code> and <code>setCount</code>?</li>
+        <li>What is an event handler?</li>
+        <li>Explain <code>onClick={sayHello}</code> vs <code>onClick={sayHello()}</code>.</li>
+      </ol></div>
+  </section>
+
+  <!-- ============ 12. Final assignment ============ -->
+  <section class="lesson" id="s12">
+    <span class="num">12</span>
+    <h2>Final assignment</h2>
+    <p>Build the Counter Application on your own, using everything from this lecture. Open the assignment page for the steps, expected output and challenges.</p>
+    <div data-assignments data-lecture="2" data-base="../"></div>
+    <div class="card mint" style="margin-top:30px"><b>Final takeaway:</b> Lecture 1 taught us to create components and pass information with props. Lecture 2 showed how a React app starts and how <b>state</b> makes pages interactive. <i>React helps us build reusable UI and updates the screen when the data changes.</i></div>
+  </section>
+</div>
+
+<footer>Lecture 2 complete 🎉 · <a href="../index.html">Back to all lectures</a></footer>
+
+<div class="dock">
+  <a class="round" href="../index.html" title="All lectures">🏠</a>
+  <button class="round" data-toggle-theme title="Dark / light">🌙</button>
+  <a class="round" href="#s1" title="Start of lesson">☰</a>
+  <a class="round" href="#" title="Back to top">↑</a>
+</div>
+
+<script>
+window.QUIZ = [
+ {q:"Which file is the page the browser loads first?", o:["main.jsx","App.jsx","index.html","package.json"], a:2, why:"The browser always starts with index.html."},
+ {q:"What does createRoot() do?", o:["Creates a new CSS file","Connects React to an HTML element","Installs React","Deletes the root div"], a:1, why:"createRoot() connects React to the HTML element (the root div) where the app will be shown."},
+ {q:"Where do we usually write the main component of the app?", o:["index.css","node_modules","App.jsx","index.html"], a:2, why:"App.jsx holds the main App component."},
+ {q:"Which line makes App available to other files?", o:["import App","export default App","render App","create App"], a:1, why:"export default shares it; import in another file uses it."},
+ {q:"In const [count, setCount] = useState(0), what is setCount?", o:["The current value","The starting value","The function that updates the value","A CSS class"], a:2, why:"count is the value; setCount is the function that changes it."},
+ {q:"What happens when state changes?", o:["Nothing","The browser closes","React re-renders the component","The file is deleted"], a:2, why:"A state change makes React render the component again and update the screen."},
+ {q:"Which button code is correct?", o:["<button onClick={sayHello()}>","<button onClick={sayHello}>","<button onclick=sayHello>","<button click={sayHello}>"], a:1, why:"Pass the function itself, without brackets, so it runs on click."},
+ {q:"Why doesn't a normal variable update the screen?", o:["React is slow","React is never told it changed","Variables can't hold numbers","Buttons don't work with variables"], a:1, why:"Only state changes (through the setter) tell React to redraw."}
+];
+</script>
+</body>
+</html>

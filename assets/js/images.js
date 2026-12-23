@@ -36,6 +36,12 @@ window.IMAGES = {
   counter:  {src: FS(10890),  alt:"Cartoon touchscreen phone", emoji:"📱"},
   draft:    {src: FS(105711), alt:"Cartoon pencil with an eraser", emoji:"✏️"},
   rocket:   {src: FS(27167),  alt:"Cartoon rocket", emoji:"🚀"},
+  stage:    {src: "https://freesvg.org/img/theatre-scene_1796214077_140f8923.png", alt:"Theatre stage with red curtains", emoji:"🎭"},
+  plug:     {src: "https://freesvg.org/img/liftarn-Electrical-outlet-and-plug.png", alt:"Electrical outlet and plug", emoji:"🔌"},
+  classroom:{src: "https://freesvg.org/img/classroom-blackboard_1768504250.png", alt:"Classroom with a blackboard", emoji:"🧑‍🏫"},
+  tv:       {src: "https://freesvg.org/img/Machovka_TV_set_5.png", alt:"TV set and remote control", emoji:"📺"},
+  robot:    {src: "https://api.dicebear.com/9.x/bottts/svg?seed=Counter&backgroundColor=b6e3f4", alt:"Cartoon robot", emoji:"🤖"},
+  robot2:   {src: "https://api.dicebear.com/9.x/bottts/svg?seed=Reconcile&backgroundColor=ffdfbf", alt:"Cartoon robot", emoji:"🤖"},
   // avatars (DiceBear)
   av1:{src: avatar("Alex"),  alt:"Avatar of Alex", emoji:"🧑"},
   av2:{src: avatar("John"),  alt:"Avatar of John", emoji:"🧑"},
