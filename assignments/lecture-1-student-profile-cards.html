@@ -3,102 +3,104 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Student Profile Cards – Lecture 1 Assignment</title>
-<link rel="stylesheet" href="../assets/css/theme.css?v=20261223e">
-<script src="../assets/js/common.js?v=20261223e"></script>
-<script src="../assets/js/images.js?v=20261223e"></script>
+<link rel="icon" href="../assets/img/logo.png">
+<link rel="stylesheet" href="../assets/css/theme.css?v=20261225b">
+<script src="../assets/js/common.js?v=20261225b"></script>
+<script src="../assets/js/images.js?v=20261225b"></script>
 </head>
 <body>
 <div id="progress"></div>
 <div class="wrap">
-  <div class="topbar">
-    <a class="round" href="../lectures/lecture-1.html" aria-label="Back to Lecture 1">←</a>
-    <button class="round" data-toggle-theme aria-label="Toggle dark mode">🌙</button>
-  </div>
+ <div class="topbar">
+ <a class="round" href="../lectures/lecture-1.html" aria-label="Back to Lecture 1">←</a>
+    <a class="brand" href="../index.html" aria-label="Code Craft Club"><img src="../assets/img/logo.png" alt="Code Craft Club"></a>
+ <button class="round" data-toggle-theme aria-label="Toggle dark mode"></button>
+ </div>
 
-  <header class="hero">
-    <span class="tag">Lecture 1 · Final assignment</span>
-    <h1>Student Profile <span class="hand" style="color:var(--mint-2)">Cards</span></h1>
-    <div class="row">
-      <div>
-        <p>Build a small <b>Student Management System</b> page. It shows a header, two student cards and a footer — all made from React components that receive their information through props.</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill mint">Components</span><span class="pill mint">JSX</span><span class="pill mint">Props</span><span class="pill">React + Vite</span></div>
-        <div class="card" style="margin-top:22px;padding:16px 20px"><b>Your progress</b>
-          <div class="pbar" style="margin-top:8px"><i id="pfill"></i></div>
-          <small id="ptext" style="color:var(--muted)">0 of 7 steps done</small></div>
-      </div>
-      <figure class="pic avatars"><img data-img="av1" alt=""><img data-img="av2" alt=""><img data-img="av3" alt=""></figure>
-    </div>
-  </header>
+ <header class="hero">
+ <span class="tag">Lecture 1 · Final assignment</span>
+ <h1>Student Profile <span class="hand" style="color:var(--mint-2)">Cards</span></h1>
+ <div class="row">
+ <div>
+ <p>Build a small <b>Student Management System</b> page. It shows a header, two student cards and a footer — all made from React components that receive their information through props.</p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill mint">Components</span><span class="pill mint">JSX</span><span class="pill mint">Props</span><span class="pill">React + Vite</span></div>
+ <div class="card" style="margin-top:22px;padding:16px 20px"><b>Your progress</b>
+ <div class="pbar" style="margin-top:8px"><i id="pfill"></i></div>
+ <small id="ptext" style="color:var(--muted)">0 of 7 steps done</small></div>
+ </div>
+ <figure class="pic avatars"><img data-img="av1" alt=""><img data-img="av2" alt=""><img data-img="av3" alt=""></figure>
+ </div>
+ </header>
 
-  <section class="lesson" style="padding-top:20px">
-    <h2>Expected output</h2>
-    <p>When you are finished, your page should look like this (your styling can be different!).</p>
-    <div class="browser">
-      <div class="bar"><i></i><i></i><i></i><span class="url">localhost:5173</span></div>
-      <div class="page">
-        <header>Student Management System</header>
-        <div class="body">
-          <div class="scard" style="background:#D9F0C8"><img data-img="av1" alt=""><div><h4>Alex Johnson</h4><div>Age: 14 · Grade: 9</div><div>❤️ Favourite subject: Computer Science</div></div></div>
-          <div class="scard" style="background:#FBD9F0"><img data-img="av2" alt=""><div><h4>John</h4><div>Age: 15 · Grade: 9</div><div>❤️ Favourite subject: Maths</div></div></div>
-        </div>
-        <footer>© 2026 Student Management System</footer>
-      </div>
-    </div>
-    <div class="note">Use Alex Johnson's details exactly as shown. For John, you can use your own details.</div>
-  </section>
+ <section class="lesson" style="padding-top:20px">
+ <h2>Expected output</h2>
+ <p>When you are finished, your page should look like this (your styling can be different!).</p>
+ <div class="browser">
+ <div class="bar"><i></i><i></i><i></i><span class="url">localhost:5173</span></div>
+ <div class="page">
+ <header>Student Management System</header>
+ <div class="body">
+ <div class="scard" style="background:#D9F0C8"><img data-img="av1" alt=""><div><h4>Alex Johnson</h4><div>Age: 14 · Grade: 9</div><div> Favourite subject: Computer Science</div></div></div>
+ <div class="scard" style="background:#FBD9F0"><img data-img="av2" alt=""><div><h4>John</h4><div>Age: 15 · Grade: 9</div><div> Favourite subject: Maths</div></div></div>
+ </div>
+ <footer>© 2026 Student Management System</footer>
+ </div>
+ </div>
+ <div class="note">Use Alex Johnson's details exactly as shown. For John, you can use your own details.</div>
+ </section>
 
-  <section class="lesson" style="padding-top:20px">
-    <h2>Component plan</h2>
+ <section class="lesson" style="padding-top:20px">
+ <h2>Component plan</h2>
 <pre data-lang="Component tree"><code>App
  ├── Header
  ├── StudentCard   ← name="Alex Johnson" age={14} ...
  ├── StudentCard   ← name="John" age={15} ...
  └── Footer</code></pre>
-  </section>
+ </section>
 
-  <section class="lesson" style="padding-top:20px">
-    <h2>Steps</h2>
-    <p>Tick each step when it works in the browser.</p>
+ <section class="lesson" style="padding-top:20px">
+ <h2>Steps</h2>
+ <p>Tick each step when it works in the browser.</p>
 
-    <div class="step"><div class="n">1</div><div>
-      <h3>Create the project</h3>
-      <p>Create a new React app with Vite and start it.</p>
+ <div class="step"><div class="n">1</div><div>
+ <h3>Create the project</h3>
+ <p>Create a new React app with Vite and start it.</p>
 <pre data-lang="Terminal"><code>npm create vite@latest student-app -- --template react
 cd student-app
 npm install
 npm run dev</code></pre>
-      <label class="chk"><input type="checkbox"> The default Vite page opens in my browser</label>
-    </div></div>
+ <label class="chk"><input type="checkbox"> The default Vite page opens in my browser</label>
+ </div></div>
 
-    <div class="step"><div class="n">2</div><div>
-      <h3>Create the <code>Header</code> component</h3>
-      <p>Make <code>src/components/Header.jsx</code>. It should show the heading <b>Student Management System</b>.</p>
-      <details><summary>💡 Hint</summary>
+ <div class="step"><div class="n">2</div><div>
+ <h3>Create the <code>Header</code> component</h3>
+ <p>Make <code>src/components/Header.jsx</code>. It should show the heading <b>Student Management System</b>.</p>
+ <details><summary>Hint</summary>
 <pre data-lang="React (JSX)"><code>function Header() {
   return &lt;h1&gt;Student Management System&lt;/h1&gt;;
 }
 
 export default Header;</code></pre></details>
-      <label class="chk"><input type="checkbox"> Header is created</label>
-    </div></div>
+ <label class="chk"><input type="checkbox"> Header is created</label>
+ </div></div>
 
-    <div class="step"><div class="n">3</div><div>
-      <h3>Create the <code>StudentCard</code> component</h3>
-      <p>It should display the student's <b>name, age, grade and favourite subject</b>. For now, type any text — we will use props in Step 5.</p>
-      <details><summary>💡 Hint</summary><p>Wrap everything in one <code>&lt;div&gt;</code> and use <code>&lt;h2&gt;</code> for the name and <code>&lt;p&gt;</code> for the rest.</p></details>
-      <label class="chk"><input type="checkbox"> StudentCard is created</label>
-    </div></div>
+ <div class="step"><div class="n">3</div><div>
+ <h3>Create the <code>StudentCard</code> component</h3>
+ <p>It should display the student's <b>name, age, grade and favourite subject</b>. For now, type any text — we will use props in Step 5.</p>
+ <details><summary>Hint</summary><p>Wrap everything in one <code>&lt;div&gt;</code> and use <code>&lt;h2&gt;</code> for the name and <code>&lt;p&gt;</code> for the rest.</p></details>
+ <label class="chk"><input type="checkbox"> StudentCard is created</label>
+ </div></div>
 
-    <div class="step"><div class="n">4</div><div>
-      <h3>Create the <code>Footer</code> component</h3>
-      <p>Show <b>© 2026 Student Management System</b>.</p>
-      <label class="chk"><input type="checkbox"> Footer is created</label>
-    </div></div>
+ <div class="step"><div class="n">4</div><div>
+ <h3>Create the <code>Footer</code> component</h3>
+ <p>Show <b>© 2026 Student Management System</b>.</p>
+ <label class="chk"><input type="checkbox"> Footer is created</label>
+ </div></div>
 
-    <div class="step"><div class="n">5</div><div>
-      <h3>Use props in <code>StudentCard</code></h3>
-      <p>Replace the typed text with values from <code>props</code>: <code>props.name</code>, <code>props.age</code>, <code>props.grade</code> and <code>props.subject</code>.</p>
-      <details><summary>💡 Hint</summary>
+ <div class="step"><div class="n">5</div><div>
+ <h3>Use props in <code>StudentCard</code></h3>
+ <p>Replace the typed text with values from <code>props</code>: <code>props.name</code>, <code>props.age</code>, <code>props.grade</code> and <code>props.subject</code>.</p>
+ <details><summary>Hint</summary>
 <pre data-lang="React (JSX)"><code>function StudentCard(props) {
   return (
     &lt;div&gt;
@@ -109,19 +111,19 @@ export default Header;</code></pre></details>
     &lt;/div&gt;
   );
 }</code></pre></details>
-      <label class="chk"><input type="checkbox"> StudentCard now uses props</label>
-    </div></div>
+ <label class="chk"><input type="checkbox"> StudentCard now uses props</label>
+ </div></div>
 
-    <div class="step"><div class="n">6</div><div>
-      <h3>Reuse <code>StudentCard</code> for two students</h3>
-      <p>Use the <b>same</b> component twice with different props — Alex Johnson (14, grade 9, Computer Science) and John.</p>
-      <label class="chk"><input type="checkbox"> Two different cards are visible</label>
-    </div></div>
+ <div class="step"><div class="n">6</div><div>
+ <h3>Reuse <code>StudentCard</code> for two students</h3>
+ <p>Use the <b>same</b> component twice with different props — Alex Johnson (14, grade 9, Computer Science) and John.</p>
+ <label class="chk"><input type="checkbox"> Two different cards are visible</label>
+ </div></div>
 
-    <div class="step"><div class="n">7</div><div>
-      <h3>Put it all together in <code>App</code></h3>
-      <p>Import <code>Header</code>, <code>StudentCard</code> and <code>Footer</code> into <code>src/App.jsx</code> and show them in order. Remember <code>export default</code> in every component file.</p>
-      <details><summary>💡 Hint</summary>
+ <div class="step"><div class="n">7</div><div>
+ <h3>Put it all together in <code>App</code></h3>
+ <p>Import <code>Header</code>, <code>StudentCard</code> and <code>Footer</code> into <code>src/App.jsx</code> and show them in order. Remember <code>export default</code> in every component file.</p>
+ <details><summary>Hint</summary>
 <pre data-lang="React (JSX)"><code>import Header from "./components/Header";
 // ...import the other two components the same way
 
@@ -136,45 +138,45 @@ function App() {
 }
 
 export default App;</code></pre></details>
-      <label class="chk"><input type="checkbox"> My page matches the expected output</label>
-    </div></div>
-  </section>
+ <label class="chk"><input type="checkbox"> My page matches the expected output</label>
+ </div></div>
+ </section>
 
-  <section class="lesson" style="padding-top:20px">
-    <h2>🏆 Challenge</h2>
-    <div class="card butter">
-      <p>Add a <b>third student</b> without creating another <code>StudentCard</code> component — change only the props you pass.</p>
-      <p style="margin:0"><b>Bonus:</b> add a <code>colour</code> prop that gives each card a different background.</p>
-    </div>
-  </section>
+ <section class="lesson" style="padding-top:20px">
+ <h2>Challenge</h2>
+ <div class="card butter">
+ <p>Add a <b>third student</b> without creating another <code>StudentCard</code> component — change only the props you pass.</p>
+ <p style="margin:0"><b>Bonus:</b> add a <code>colour</code> prop that gives each card a different background.</p>
+ </div>
+ </section>
 
-  <section class="lesson" style="padding-top:20px">
-    <h2>Before you finish</h2>
-    <ul>
-      <li>There are no red errors in the browser or the terminal.</li>
-      <li>Component names start with a capital letter.</li>
-      <li><code>StudentCard</code> is written once and used more than once.</li>
-      <li>The page still works after you save and reload.</li>
-    </ul>
-    <p>Need a refresher? Go back to <a href="../lectures/lecture-1.html#s4">Components</a>, <a href="../lectures/lecture-1.html#s6">JSX</a> or <a href="../lectures/lecture-1.html#s7">Props</a>.</p>
-  </section>
+ <section class="lesson" style="padding-top:20px">
+ <h2>Before you finish</h2>
+ <ul>
+ <li>There are no red errors in the browser or the terminal.</li>
+ <li>Component names start with a capital letter.</li>
+ <li><code>StudentCard</code> is written once and used more than once.</li>
+ <li>The page still works after you save and reload.</li>
+ </ul>
+ <p>Need a refresher? Go back to <a href="../lectures/lecture-1.html#s4">Components</a>, <a href="../lectures/lecture-1.html#s6">JSX</a> or <a href="../lectures/lecture-1.html#s7">Props</a>.</p>
+ </section>
 </div>
 <footer><a href="../lectures/lecture-1.html">← Back to Lecture 1</a> · <a href="../index.html">All lectures &amp; assignments</a></footer>
 
 <script>
 (function(){
-  var boxes=[].slice.call(document.querySelectorAll(".step input[type=checkbox]"));
-  var key="a-l1-student-cards", saved=[];
-  try{saved=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}
-  function paint(){
-    var done=boxes.filter(function(b){return b.checked}).length;
-    document.getElementById("pfill").style.width=(done/boxes.length*100)+"%";
-    document.getElementById("ptext").textContent=done+" of "+boxes.length+" steps done"+(done===boxes.length?" 🎉":"");
-    boxes.forEach(function(b){b.closest(".step").classList.toggle("done",b.checked)});
-    try{localStorage.setItem(key,JSON.stringify(boxes.map(function(b){return b.checked})))}catch(e){}
-  }
-  boxes.forEach(function(b,i){b.checked=!!saved[i];b.addEventListener("change",paint)});
-  paint();
+ var boxes=[].slice.call(document.querySelectorAll(".step input[type=checkbox]"));
+ var key="a-l1-student-cards", saved=[];
+ try{saved=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}
+ function paint(){
+ var done=boxes.filter(function(b){return b.checked}).length;
+ document.getElementById("pfill").style.width=(done/boxes.length*100)+"%";
+ document.getElementById("ptext").textContent=done+" of "+boxes.length+" steps done"+(done===boxes.length?" ":"");
+ boxes.forEach(function(b){b.closest(".step").classList.toggle("done",b.checked)});
+ try{localStorage.setItem(key,JSON.stringify(boxes.map(function(b){return b.checked})))}catch(e){}
+ }
+ boxes.forEach(function(b,i){b.checked=!!saved[i];b.addEventListener("change",paint)});
+ paint();
 })();
 </script>
 </body>

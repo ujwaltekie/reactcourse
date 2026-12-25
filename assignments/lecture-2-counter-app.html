@@ -3,176 +3,178 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Counter Application – Lecture 2 Assignment</title>
-<link rel="stylesheet" href="../assets/css/theme.css?v=20261223e">
-<script src="../assets/js/common.js?v=20261223e"></script>
-<script src="../assets/js/images.js?v=20261223e"></script>
+<link rel="icon" href="../assets/img/logo.png">
+<link rel="stylesheet" href="../assets/css/theme.css?v=20261225b">
+<script src="../assets/js/common.js?v=20261225b"></script>
+<script src="../assets/js/images.js?v=20261225b"></script>
 </head>
 <body>
 <div id="progress"></div>
 <div class="wrap">
-  <div class="topbar">
-    <a class="round" href="../lectures/lecture-2.html" aria-label="Back to Lecture 2">←</a>
-    <button class="round" data-toggle-theme aria-label="Toggle dark mode">🌙</button>
-  </div>
+ <div class="topbar">
+ <a class="round" href="../lectures/lecture-2.html" aria-label="Back to Lecture 2">←</a>
+    <a class="brand" href="../index.html" aria-label="Code Craft Club"><img src="../assets/img/logo.png" alt="Code Craft Club"></a>
+ <button class="round" data-toggle-theme aria-label="Toggle dark mode"></button>
+ </div>
 
-  <header class="hero">
-    <span class="tag">Lecture 2 · Final assignment</span>
-    <h1>Counter <span class="hand" style="color:var(--mint-2)">Application</span></h1>
-    <div class="row">
-      <div>
-        <p>Build an <b>interactive</b> counter. It shows a number, and three buttons change it: <b>Increase</b>, <b>Decrease</b> and <b>Reset</b>. The screen must update every time you click — without refreshing the page.</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill mint">Functional components</span><span class="pill mint">JSX</span><span class="pill mint">useState()</span><span class="pill mint">onClick</span><span class="pill">React + Vite</span></div>
-        <div class="card" style="margin-top:22px;padding:16px 20px"><b>Your progress</b>
-          <div class="pbar" style="margin-top:8px"><i id="pfill"></i></div>
-          <small id="ptext" style="color:var(--muted)">0 of 7 steps done</small></div>
-      </div>
-      <figure class="pic"><img data-img="robot" alt=""><figcaption>Your counter will react to every click</figcaption></figure>
-    </div>
-  </header>
+ <header class="hero">
+ <span class="tag">Lecture 2 · Final assignment</span>
+ <h1>Counter <span class="hand" style="color:var(--mint-2)">Application</span></h1>
+ <div class="row">
+ <div>
+ <p>Build an <b>interactive</b> counter. It shows a number, and three buttons change it: <b>Increase</b>, <b>Decrease</b> and <b>Reset</b>. The screen must update every time you click — without refreshing the page.</p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill mint">Functional components</span><span class="pill mint">JSX</span><span class="pill mint">useState()</span><span class="pill mint">onClick</span><span class="pill">React + Vite</span></div>
+ <div class="card" style="margin-top:22px;padding:16px 20px"><b>Your progress</b>
+ <div class="pbar" style="margin-top:8px"><i id="pfill"></i></div>
+ <small id="ptext" style="color:var(--muted)">0 of 7 steps done</small></div>
+ </div>
+ <figure class="pic"><img data-img="robot" alt=""><figcaption>Your counter will react to every click</figcaption></figure>
+ </div>
+ </header>
 
-  <section class="lesson" style="padding-top:20px">
-    <h2>Expected output</h2>
-    <p>This is a working copy of what you are building. <b>Click the buttons</b> to see how yours should behave (your styling can be different!).</p>
-    <div class="browser">
-      <div class="bar"><i></i><i></i><i></i><span class="url">localhost:5173</span></div>
-      <div class="page" style="padding:26px;text-align:center">
-        <h2 style="margin:0 0 6px;color:#15181B">Counter App</h2>
-        <div id="demo-num" style="font-size:4rem;font-weight:800;line-height:1.1;color:#15181B">0</div>
-        <p id="demo-msg" style="min-height:1.5em;margin:4px 0 14px;color:#444"></p>
-        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-          <button class="btn ghost" id="demo-dec" style="color:#15181B;border-color:#bbb">Decrease</button>
-          <button class="btn" id="demo-inc" style="background:#15181B;color:#fff">Increase</button>
-          <button class="btn pink" id="demo-reset">Reset</button>
-        </div>
-      </div>
-    </div>
-  </section>
+ <section class="lesson" style="padding-top:20px">
+ <h2>Expected output</h2>
+ <p>This is a working copy of what you are building. <b>Click the buttons</b> to see how yours should behave (your styling can be different!).</p>
+ <div class="browser">
+ <div class="bar"><i></i><i></i><i></i><span class="url">localhost:5173</span></div>
+ <div class="page" style="padding:26px;text-align:center">
+ <h2 style="margin:0 0 6px;color:#15181B">Counter App</h2>
+ <div id="demo-num" style="font-size:4rem;font-weight:800;line-height:1.1;color:#15181B">0</div>
+ <p id="demo-msg" style="min-height:1.5em;margin:4px 0 14px;color:#444"></p>
+ <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+ <button class="btn ghost" id="demo-dec" style="color:#15181B;border-color:#bbb">Decrease</button>
+ <button class="btn" id="demo-inc" style="background:#15181B;color:#fff">Increase</button>
+ <button class="btn pink" id="demo-reset">Reset</button>
+ </div>
+ </div>
+ </div>
+ </section>
 
-  <section class="lesson" style="padding-top:20px">
-    <h2>Requirements</h2>
-    <ol>
-      <li>Show a heading: <b>Counter App</b>.</li>
-      <li>Show an initial count of <b>0</b>.</li>
-      <li>An <b>Increase</b> button adds 1.</li>
-      <li>A <b>Decrease</b> button subtracts 1.</li>
-      <li>A <b>Reset</b> button sets the count back to 0.</li>
-      <li>The screen shows the new count after every click.</li>
-    </ol>
-    <div class="card sky"><b>Concepts to use:</b> functional components · JSX · <code>useState()</code> · event handling · <code>onClick</code> · state updates</div>
-  </section>
+ <section class="lesson" style="padding-top:20px">
+ <h2>Requirements</h2>
+ <ol>
+ <li>Show a heading: <b>Counter App</b>.</li>
+ <li>Show an initial count of <b>0</b>.</li>
+ <li>An <b>Increase</b> button adds 1.</li>
+ <li>A <b>Decrease</b> button subtracts 1.</li>
+ <li>A <b>Reset</b> button sets the count back to 0.</li>
+ <li>The screen shows the new count after every click.</li>
+ </ol>
+ <div class="card sky"><b>Concepts to use:</b> functional components · JSX · <code>useState()</code> · event handling · <code>onClick</code> · state updates</div>
+ </section>
 
-  <section class="lesson" style="padding-top:20px">
-    <h2>Steps</h2>
-    <p>Tick each step when it works in the browser.</p>
+ <section class="lesson" style="padding-top:20px">
+ <h2>Steps</h2>
+ <p>Tick each step when it works in the browser.</p>
 
-    <div class="step"><div class="n">1</div><div>
-      <h3>Create the project</h3>
-      <p>Create a new Vite React app (or reuse your earlier one) and start it.</p>
+ <div class="step"><div class="n">1</div><div>
+ <h3>Create the project</h3>
+ <p>Create a new Vite React app (or reuse your earlier one) and start it.</p>
 <pre data-lang="Terminal"><code>npm create vite@latest counter-app -- --template react
 cd counter-app
 npm install
 npm run dev</code></pre>
-      <label class="chk"><input type="checkbox"> The app opens in my browser</label>
-    </div></div>
+ <label class="chk"><input type="checkbox"> The app opens in my browser</label>
+ </div></div>
 
-    <div class="step"><div class="n">2</div><div>
-      <h3>Clear <code>App.jsx</code> and import <code>useState</code></h3>
-      <p>Delete the starter code in <code>src/App.jsx</code> and add the import at the top.</p>
-      <details><summary>💡 Hint</summary>
+ <div class="step"><div class="n">2</div><div>
+ <h3>Clear <code>App.jsx</code> and import <code>useState</code></h3>
+ <p>Delete the starter code in <code>src/App.jsx</code> and add the import at the top.</p>
+ <details><summary>Hint</summary>
 <pre data-lang="React (JSX)"><code>import { useState } from 'react';</code></pre></details>
-      <label class="chk"><input type="checkbox"> The import line is added</label>
-    </div></div>
+ <label class="chk"><input type="checkbox"> The import line is added</label>
+ </div></div>
 
-    <div class="step"><div class="n">3</div><div>
-      <h3>Create the <code>App</code> component and the state</h3>
-      <p>Write <code>function App()</code> and create a state variable <code>count</code> starting at 0.</p>
-      <details><summary>💡 Hint</summary>
+ <div class="step"><div class="n">3</div><div>
+ <h3>Create the <code>App</code> component and the state</h3>
+ <p>Write <code>function App()</code> and create a state variable <code>count</code> starting at 0.</p>
+ <details><summary>Hint</summary>
 <pre data-lang="React (JSX)"><code>function App() {
   const [count, setCount] = useState(0);
 }</code></pre></details>
-      <label class="chk"><input type="checkbox"> The state variable is created</label>
-    </div></div>
+ <label class="chk"><input type="checkbox"> The state variable is created</label>
+ </div></div>
 
-    <div class="step"><div class="n">4</div><div>
-      <h3>Show the heading and the count</h3>
-      <p>Return JSX with an <code>&lt;h1&gt;</code> for the title and an <code>&lt;h2&gt;</code> that shows <code>{count}</code>. Wrap everything in one parent <code>&lt;div&gt;</code>.</p>
-      <label class="chk"><input type="checkbox"> I can see "Counter App" and 0</label>
-    </div></div>
+ <div class="step"><div class="n">4</div><div>
+ <h3>Show the heading and the count</h3>
+ <p>Return JSX with an <code>&lt;h1&gt;</code> for the title and an <code>&lt;h2&gt;</code> that shows <code>{count}</code>. Wrap everything in one parent <code>&lt;div&gt;</code>.</p>
+ <label class="chk"><input type="checkbox"> I can see "Counter App" and 0</label>
+ </div></div>
 
-    <div class="step"><div class="n">5</div><div>
-      <h3>Add the Increase button</h3>
-      <p>Use an arrow function so the update runs <b>on click</b>, not while rendering.</p>
-      <details><summary>💡 Hint</summary>
+ <div class="step"><div class="n">5</div><div>
+ <h3>Add the Increase button</h3>
+ <p>Use an arrow function so the update runs <b>on click</b>, not while rendering.</p>
+ <details><summary>Hint</summary>
 <pre data-lang="React (JSX)"><code>&lt;button onClick={() =&gt; setCount(count + 1)}&gt;Increase&lt;/button&gt;</code></pre></details>
-      <label class="chk"><input type="checkbox"> Increase works</label>
-    </div></div>
+ <label class="chk"><input type="checkbox"> Increase works</label>
+ </div></div>
 
-    <div class="step"><div class="n">6</div><div>
-      <h3>Add the Decrease and Reset buttons</h3>
-      <p>Decrease subtracts 1. Reset sets the count to <code>0</code>.</p>
-      <label class="chk"><input type="checkbox"> Decrease and Reset work</label>
-    </div></div>
+ <div class="step"><div class="n">6</div><div>
+ <h3>Add the Decrease and Reset buttons</h3>
+ <p>Decrease subtracts 1. Reset sets the count to <code>0</code>.</p>
+ <label class="chk"><input type="checkbox"> Decrease and Reset work</label>
+ </div></div>
 
-    <div class="step"><div class="n">7</div><div>
-      <h3>Test and tidy up</h3>
-      <p>Click every button several times. Check the browser console for errors and make sure <code>export default App;</code> is at the bottom.</p>
-      <details><summary>💡 Hint</summary>
-        <p>If a button does nothing, check three things: the arrow function <code>() =&gt;</code> is there, you used <code>setCount</code> (not <code>count = …</code>), and every tag is closed. Compare your code with the examples in the <a href="../lectures/lecture-2.html#s10">Counter lesson</a> if you get stuck.</p></details>
-      <label class="chk"><input type="checkbox"> My counter matches the expected output</label>
-    </div></div>
-  </section>
+ <div class="step"><div class="n">7</div><div>
+ <h3>Test and tidy up</h3>
+ <p>Click every button several times. Check the browser console for errors and make sure <code>export default App;</code> is at the bottom.</p>
+ <details><summary>Hint</summary>
+ <p>If a button does nothing, check three things: the arrow function <code>() =&gt;</code> is there, you used <code>setCount</code> (not <code>count = …</code>), and every tag is closed. Compare your code with the examples in the <a href="../lectures/lecture-2.html#s10">Counter lesson</a> if you get stuck.</p></details>
+ <label class="chk"><input type="checkbox"> My counter matches the expected output</label>
+ </div></div>
+ </section>
 
-  <section class="lesson" style="padding-top:20px">
-    <h2>🏆 Challenge tasks</h2>
-    <p>Finished early? Try these extras. The expected output above already does challenges 2, 3 and 4 — click it and see!</p>
-    <div class="grid2">
-      <div class="card butter"><b>1. Jump by 5</b><br>Add a button that increases the count by 5.</div>
-      <div class="card butter"><b>2. No negatives</b><br>Do not allow the count to go below 0.</div>
-      <div class="card butter"><b>3. Message at 10</b><br>Show a message when the count reaches 10.</div>
-      <div class="card butter"><b>4. Colour change</b><br>Make the count text a different colour when it is greater than 5.</div>
-    </div>
-    <details class="card" style="margin-top:12px"><summary><b>💡 Hints for the challenges</b></summary>
-      <ul>
-        <li>No negatives: <code>setCount(count &gt; 0 ? count - 1 : 0)</code></li>
-        <li>Message: <code>{count === 10 &amp;&amp; &lt;p&gt;You reached 10!&lt;/p&gt;}</code></li>
-        <li>Colour: <code>&lt;h2 style={{ color: count &gt; 5 ? "green" : "black" }}&gt;{count}&lt;/h2&gt;</code></li>
-      </ul></details>
-  </section>
+ <section class="lesson" style="padding-top:20px">
+ <h2>Challenge tasks</h2>
+ <p>Finished early? Try these extras. The expected output above already does challenges 2, 3 and 4 — click it and see!</p>
+ <div class="grid2">
+ <div class="card butter"><b>1. Jump by 5</b><br>Add a button that increases the count by 5.</div>
+ <div class="card butter"><b>2. No negatives</b><br>Do not allow the count to go below 0.</div>
+ <div class="card butter"><b>3. Message at 10</b><br>Show a message when the count reaches 10.</div>
+ <div class="card butter"><b>4. Colour change</b><br>Make the count text a different colour when it is greater than 5.</div>
+ </div>
+ <details class="card" style="margin-top:12px"><summary><b> Hints for the challenges</b></summary>
+ <ul>
+ <li>No negatives: <code>setCount(count &gt; 0 ? count - 1 : 0)</code></li>
+ <li>Message: <code>{count === 10 &amp;&amp; &lt;p&gt;You reached 10!&lt;/p&gt;}</code></li>
+ <li>Colour: <code>&lt;h2 style={{ color: count &gt; 5 ? "green" : "black" }}&gt;{count}&lt;/h2&gt;</code></li>
+ </ul></details>
+ </section>
 
-  <section class="lesson" style="padding-top:20px">
-    <h2>Before you finish</h2>
-    <ul>
-      <li>There are no red errors in the browser console or terminal.</li>
-      <li>You changed the number using <code>setCount</code>, never <code>count = count + 1</code>.</li>
-      <li>Every <code>onClick</code> passes a function: <code>() =&gt; setCount(...)</code>.</li>
-      <li>The page updates without a refresh.</li>
-    </ul>
-    <p>Need a refresher? Revisit <a href="../lectures/lecture-2.html#s8">State</a>, <a href="../lectures/lecture-2.html#s9">Events</a> or <a href="../lectures/lecture-2.html#s10">the Counter lesson</a>.</p>
-  </section>
+ <section class="lesson" style="padding-top:20px">
+ <h2>Before you finish</h2>
+ <ul>
+ <li>There are no red errors in the browser console or terminal.</li>
+ <li>You changed the number using <code>setCount</code>, never <code>count = count + 1</code>.</li>
+ <li>Every <code>onClick</code> passes a function: <code>() =&gt; setCount(...)</code>.</li>
+ <li>The page updates without a refresh.</li>
+ </ul>
+ <p>Need a refresher? Revisit <a href="../lectures/lecture-2.html#s8">State</a>, <a href="../lectures/lecture-2.html#s9">Events</a> or <a href="../lectures/lecture-2.html#s10">the Counter lesson</a>.</p>
+ </section>
 </div>
 <footer><a href="../lectures/lecture-2.html">← Back to Lecture 2</a> · <a href="../index.html">All lectures &amp; assignments</a></footer>
 
 <script>
 (function(){
-  var c=0, num=document.getElementById("demo-num"), msg=document.getElementById("demo-msg");
-  function paint(){ num.textContent=c; num.style.color = c>5 ? "#2e9e4f" : "#15181B"; msg.textContent = c===10 ? "🎉 You reached 10!" : ""; }
-  document.getElementById("demo-inc").onclick=function(){c++;paint()};
-  document.getElementById("demo-dec").onclick=function(){c=Math.max(0,c-1);paint()};
-  document.getElementById("demo-reset").onclick=function(){c=0;paint()};
+ var c=0, num=document.getElementById("demo-num"), msg=document.getElementById("demo-msg");
+ function paint(){ num.textContent=c; num.style.color = c>5 ? "#2e9e4f" : "#15181B"; msg.textContent = c===10 ? " You reached 10!" : ""; }
+ document.getElementById("demo-inc").onclick=function(){c++;paint()};
+ document.getElementById("demo-dec").onclick=function(){c=Math.max(0,c-1);paint()};
+ document.getElementById("demo-reset").onclick=function(){c=0;paint()};
 })();
 (function(){
-  var boxes=[].slice.call(document.querySelectorAll(".step input[type=checkbox]"));
-  var key="a-l2-counter-app", saved=[];
-  try{saved=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}
-  function paint(){
-    var done=boxes.filter(function(b){return b.checked}).length;
-    document.getElementById("pfill").style.width=(done/boxes.length*100)+"%";
-    document.getElementById("ptext").textContent=done+" of "+boxes.length+" steps done"+(done===boxes.length?" 🎉":"");
-    boxes.forEach(function(b){b.closest(".step").classList.toggle("done",b.checked)});
-    try{localStorage.setItem(key,JSON.stringify(boxes.map(function(b){return b.checked})))}catch(e){}
-  }
-  boxes.forEach(function(b,i){b.checked=!!saved[i];b.addEventListener("change",paint)});
-  paint();
+ var boxes=[].slice.call(document.querySelectorAll(".step input[type=checkbox]"));
+ var key="a-l2-counter-app", saved=[];
+ try{saved=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}
+ function paint(){
+ var done=boxes.filter(function(b){return b.checked}).length;
+ document.getElementById("pfill").style.width=(done/boxes.length*100)+"%";
+ document.getElementById("ptext").textContent=done+" of "+boxes.length+" steps done"+(done===boxes.length?" ":"");
+ boxes.forEach(function(b){b.closest(".step").classList.toggle("done",b.checked)});
+ try{localStorage.setItem(key,JSON.stringify(boxes.map(function(b){return b.checked})))}catch(e){}
+ }
+ boxes.forEach(function(b,i){b.checked=!!saved[i];b.addEventListener("change",paint)});
+ paint();
 })();
 </script>
 </body>
