@@ -19,7 +19,7 @@ window.ASSIGNMENTS = [
  href: "assignments/lecture-2-counter-app.html",
  level: "Project",
  topics: ["useState", "Events", "Re-rendering"],
- img: "robot"
+ img: "clock"
  }
  // Next ones go here, e.g. { lecture: 1, title: "...", href: "assignments/lecture-1-....html", ... }
 ];

@@ -40,7 +40,7 @@ window.IMAGES = {
   plug:     {src: "https://freesvg.org/img/liftarn-Electrical-outlet-and-plug.png", alt:"Electrical outlet and plug", emoji:"🔌"},
   classroom:{src: "https://freesvg.org/img/classroom-blackboard_1768504250.png", alt:"Classroom with a blackboard", emoji:"🧑‍🏫"},
   tv:       {src: "https://freesvg.org/img/Machovka_TV_set_5.png", alt:"TV set and remote control", emoji:"📺"},
-  robot:    {src: "https://api.dicebear.com/9.x/bottts/svg?seed=Counter&backgroundColor=b6e3f4", alt:"Cartoon robot", emoji:"🤖"},
+  clock:    {src: "https://freesvg.org/img/sveglia.png", alt:"Retro alarm clock", emoji:"⏰"},
   robot2:   {src: "https://api.dicebear.com/9.x/bottts/svg?seed=Reconcile&backgroundColor=ffdfbf", alt:"Cartoon robot", emoji:"🤖"},
   // avatars (DiceBear)
   av1:{src: avatar("Alex"),  alt:"Avatar of Alex", emoji:"🧑"},
