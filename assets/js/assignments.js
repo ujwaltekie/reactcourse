@@ -29,6 +29,24 @@ window.ASSIGNMENTS = [
  level: "Final assignment 2",
  topics: ["Two states", "Events", "Messages from state"],
  img: "soccer"
+ },
+ {
+ lecture: 3,
+ title: "Simple Calculator",
+ summary: "Build a calculator with two number inputs and Add, Subtract, Multiply and Divide buttons.",
+ href: "assignments/lecture-3-simple-calculator.html",
+ level: "Final assignment 1",
+ topics: ["Controlled inputs", "Number()", "Events"],
+ img: "calc"
+ },
+ {
+ lecture: 3,
+ title: "Student Marks Calculator",
+ summary: "Collect marks for three subjects, then show the total and average after clicking Calculate.",
+ href: "assignments/lecture-3-student-marks-calculator.html",
+ level: "Final assignment 2",
+ topics: ["Several states", "Number()", "Show on click"],
+ img: "classroom"
  }
  // Next ones go here, e.g. { lecture: 1, title: "...", href: "assignments/lecture-1-....html", ... }
 ];

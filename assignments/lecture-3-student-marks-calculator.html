@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student Marks Calculator – Lecture 3 Assignment</title>
+<link rel="icon" href="../assets/img/logo.png">
+<link rel="stylesheet" href="../assets/css/theme.css?v=20261226c">
+<script src="../assets/js/common.js?v=20261226c"></script>
+<script src="../assets/js/images.js?v=20261226c"></script>
+</head>
+<body>
+<div id="progress"></div>
+<div class="wrap">
+  <div class="topbar">
+    <a class="round" href="../lectures/lecture-3.html" aria-label="Back to Lecture 3">←</a>
+    <a class="brand" href="../index.html" aria-label="Code Craft Club"><img src="../assets/img/logo.png" alt="Code Craft Club"></a>
+    <button class="round" data-toggle-theme aria-label="Toggle dark mode"></button>
+  </div>
+
+  <header class="hero">
+    <span class="tag">Lecture 3 · Final assignment 2 of 2</span>
+    <h1>Student <span class="hand" style="color:var(--mint-2)">Marks</span> Calculator</h1>
+    <div class="row">
+      <div>
+        <p>Build a report-card helper. The user types marks for <b>Maths, Science and English</b> and clicks <b>Calculate</b>. The page then shows the <b>total</b> and the <b>average</b>. You will combine several inputs, number conversion and showing a result only after a click.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill mint">useState() x 4</span><span class="pill mint">Controlled inputs</span><span class="pill mint">Number()</span><span class="pill mint">Conditional rendering</span><span class="pill">React + Vite</span></div>
+        <div class="card" style="margin-top:22px;padding:16px 20px"><b>Your progress</b>
+          <div class="pbar" style="margin-top:8px"><i id="pfill"></i></div>
+          <small id="ptext" style="color:var(--muted)">0 of 7 steps done</small></div>
+      </div>
+      <figure class="pic"><img data-img="classroom" alt=""><figcaption>Three subjects in, total and average out</figcaption></figure>
+    </div>
+  </header>
+
+  <section class="lesson" style="padding-top:20px">
+    <h2>Expected output</h2>
+    <p>This is a working copy of what you are building. <b>Try it</b> to see how yours should behave. Your colours and layout can be different.</p>
+    <div class="browser">
+      <div class="bar"><i></i><i></i><i></i><span class="url">localhost:5173</span></div>
+      <div class="page"><div style="padding:26px;text-align:center;color:#15181B">
+        <h2 style="margin:0 0 14px">Student Marks Calculator</h2>
+        <div style="display:grid;gap:8px;max-width:260px;margin:0 auto;text-align:left">
+          <label style="color:#15181B">Maths <input id="md-a" type="number" style="color:#15181B;background:#fff"></label>
+          <label style="color:#15181B">Science <input id="md-b" type="number" style="color:#15181B;background:#fff"></label>
+          <label style="color:#15181B">English <input id="md-c" type="number" style="color:#15181B;background:#fff"></label>
+        </div>
+        <button class="btn" id="md-go" style="background:#15181B;color:#fff;margin:12px 0">Calculate</button>
+        <div id="md-out"></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="lesson" style="padding-top:20px">
+    <h2>Requirements</h2>
+    <ol><li>Show a heading: <b>Student Marks Calculator</b>.</li><li>Three labelled number inputs: <b>Maths</b>, <b>Science</b> and <b>English</b>.</li><li>Store the marks using state.</li><li>A <b>Calculate</b> button.</li><li>When clicked, work out the <b>total</b> and the <b>average</b>.</li><li>Show both below the button, and only after Calculate is clicked.</li></ol>
+    <div class="card sky"><b>Concepts to use:</b> several <code>useState()</code> variables · controlled inputs · <code>Number()</code> · an object in state · <code>&amp;&amp;</code> to show or hide</div>
+    <div class="card butter"><h3>Two small tools you will need</h3>
+      <p><b>Rounding</b> a number to 2 decimal places:</p><pre data-lang="JavaScript"><code>const average = 78.3333333;
+average.toFixed(2)   // "78.33"</code></pre><p><b>Showing something only when it exists</b> (you used this in the lecture):</p><pre data-lang="React (JSX)"><code>{result &amp;&amp; (
+  &lt;p&gt;Total: {result.total}&lt;/p&gt;
+)}</code></pre>
+    </div>
+  </section>
+
+  <section class="lesson" style="padding-top:20px">
+    <h2>Steps</h2>
+    <p>Tick each step when it works in the browser.</p>
+    <div class="step"><div class="n">1</div><div>
+      <h3>Create the project</h3>
+      <p>Create a new Vite React app (or reuse an earlier one) and start it.<pre data-lang="Terminal"><code>npm create vite@latest marks-app -- --template react
+cd marks-app
+npm install
+npm run dev</code></pre></p>
+      
+      <label class="chk"><input type="checkbox"> The app opens in my browser</label>
+    </div></div>
+
+    <div class="step"><div class="n">2</div><div>
+      <h3>Clear <code>App.jsx</code> and import <code>useState</code></h3>
+      <p>Delete the starter code in <code>src/App.jsx</code> and import <code>useState</code> at the top.</p>
+      
+      <label class="chk"><input type="checkbox"> The file is clean and the import is added</label>
+    </div></div>
+
+    <div class="step"><div class="n">3</div><div>
+      <h3>Create the state</h3>
+      <p>Make one state for each subject mark (Maths, Science and English). Make one more state to hold the <b>result</b>, which should be empty until the user clicks Calculate.</p>
+      <details><summary>Hint</summary><p>The result state can start as <code>null</code>. Later it can hold an object with the total and the average, like the <code>student</code> state in the lecture.</p></details>
+      <label class="chk"><input type="checkbox"> Four state variables are created</label>
+    </div></div>
+
+    <div class="step"><div class="n">4</div><div>
+      <h3>Add three controlled number inputs</h3>
+      <p>Add one number input for each subject, each with a label. Connect each to its own state with <code>value</code> and <code>onChange</code>.</p>
+      <details><summary>Hint</summary><p>Type in all three boxes and check that the text stays in the boxes. If one does not move, check its <code>value</code> and <code>onChange</code>.</p></details>
+      <label class="chk"><input type="checkbox"> I can type in all three boxes</label>
+    </div></div>
+
+    <div class="step"><div class="n">5</div><div>
+      <h3>Add the Calculate button</h3>
+      <p>Add a <b>Calculate</b> button that runs a function named <code>handleCalculate</code>. For now, just put a <code>console.log</code> inside it and check that it runs.</p>
+      
+      <label class="chk"><input type="checkbox"> Clicking the button prints to the console</label>
+    </div></div>
+
+    <div class="step"><div class="n">6</div><div>
+      <h3>Work out the total and average</h3>
+      <p>Inside <code>handleCalculate</code>, convert the three marks to numbers, add them up for the total and divide by 3 for the average. Store both in the result state.</p>
+      <details><summary>Hint</summary><p>Use <code>Number()</code> on each mark first. Store them together: <code>{ total: ..., average: ... }</code>.</p></details>
+      <label class="chk"><input type="checkbox"> The total and average are worked out correctly</label>
+    </div></div>
+
+    <div class="step"><div class="n">7</div><div>
+      <h3>Show the result only after clicking</h3>
+      <p>Show the total and the average below the button, only when the result state has a value. Round the average to <b>2 decimal places</b>.</p>
+      <details><summary>Hint</summary><p>Use <code>result &amp;&amp; (...)</code> just like in the Student Information Form. Rounding tip is in the box above.</p></details>
+      <label class="chk"><input type="checkbox"> The result appears after Calculate, and not before</label>
+    </div></div>
+
+  </section>
+
+  <section class="lesson" style="padding-top:20px">
+    <h2>Challenge tasks</h2>
+    <p>Finished early? Try these extras.</p>
+    <div class="grid2"><div class="card butter"><b>1. Grade</b><br>Show a grade: A for 90 and above, B for 75 and above, C for 60 and above, otherwise D.</div><div class="card butter"><b>2. Pass or fail</b><br>Show "Pass" if the average is 40 or more, otherwise "Fail". Hint: <code>? :</code></div><div class="card butter"><b>3. Best subject</b><br>Show which subject has the highest mark.</div><div class="card butter"><b>4. Clear button</b><br>Add a Clear button that empties every box and hides the result.</div></div>
+  </section>
+
+  <section class="lesson" style="padding-top:20px">
+    <h2>Before you finish</h2>
+    <ul><li>There are no red errors in the browser console or terminal.</li><li>All three inputs are controlled: each has <code>value</code> and <code>onChange</code>.</li><li>You used <code>Number()</code>, so 80 + 70 + 60 gives <code>210</code>, not <code>807060</code>.</li><li>Nothing is shown below the button until Calculate is clicked.</li></ul>
+    <p>Need a refresher? Revisit <a href="../lectures/lecture-3.html#s7">Input and state</a>, <a href="../lectures/lecture-3.html#s8">Controlled components</a> or <a href="../lectures/lecture-3.html#s9">Input types</a> in Lecture 3.</p>
+  </section>
+</div>
+<footer><a href="../lectures/lecture-3.html">← Back to Lecture 3</a> · <a href="../index.html">All lectures &amp; assignments</a></footer>
+
+<script>
+(function(){
+  var ids=["md-a","md-b","md-c"].map(function(i){return document.getElementById(i)}),o=document.getElementById("md-out");
+  document.getElementById("md-go").onclick=function(){
+    var t=ids.reduce(function(s,e){return s+Number(e.value)},0);
+    o.innerHTML='<h3 style="margin:0">Total: '+t+'</h3><h3 style="margin:4px 0 0">Average: '+(t/3).toFixed(2)+'</h3>';};
+})();
+(function(){
+  var boxes=[].slice.call(document.querySelectorAll(".step input[type=checkbox]"));
+  var key="a-l3-student-marks-calculator", saved=[];
+  try{saved=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}
+  function paint(){
+    var done=boxes.filter(function(b){return b.checked}).length;
+    document.getElementById("pfill").style.width=(done/boxes.length*100)+"%";
+    document.getElementById("ptext").textContent=done+" of "+boxes.length+" steps done"+(done===boxes.length?" - well done!":"");
+    boxes.forEach(function(b){b.closest(".step").classList.toggle("done",b.checked)});
+    try{localStorage.setItem(key,JSON.stringify(boxes.map(function(b){return b.checked})))}catch(e){}
+  }
+  boxes.forEach(function(b,i){b.checked=!!saved[i];b.addEventListener("change",paint)});
+  paint();
+})();
+</script>
+</body>
+</html>

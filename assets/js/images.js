@@ -44,6 +44,9 @@ window.IMAGES = {
   robot2:   {src: "https://api.dicebear.com/9.x/bottts/svg?seed=Reconcile&backgroundColor=ffdfbf", alt:"Cartoon robot", emoji:"🤖"},
   bulb:     {src: "https://freesvg.org/img/Lightbulb-Bright.png", alt:"A glowing light bulb", emoji:"💡"},
   soccer:   {src: "https://freesvg.org/img/kobo_Soccer_toon_2.png", alt:"Cartoon football player", emoji:"⚽"},
+  clipboard:{src: "https://freesvg.org/img/revans2_Clipboard_Background.png", alt:"A clipboard with a form", emoji:"📋"},
+  calc:     {src: "https://freesvg.org/img/simple-calculator-01.png", alt:"A simple calculator", emoji:"🧮"},
+  calc2:    {src: "https://freesvg.org/img/calculator.png", alt:"An old calculator", emoji:"🧮"},
   // avatars (DiceBear)
   av1:{src: avatar("Alex"),  alt:"Avatar of Alex", emoji:"🧑"},
   av2:{src: avatar("John"),  alt:"Avatar of John", emoji:"🧑"},

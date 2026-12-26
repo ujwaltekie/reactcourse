@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simple Calculator – Lecture 3 Assignment</title>
+<link rel="icon" href="../assets/img/logo.png">
+<link rel="stylesheet" href="../assets/css/theme.css?v=20261226c">
+<script src="../assets/js/common.js?v=20261226c"></script>
+<script src="../assets/js/images.js?v=20261226c"></script>
+</head>
+<body>
+<div id="progress"></div>
+<div class="wrap">
+  <div class="topbar">
+    <a class="round" href="../lectures/lecture-3.html" aria-label="Back to Lecture 3">←</a>
+    <a class="brand" href="../index.html" aria-label="Code Craft Club"><img src="../assets/img/logo.png" alt="Code Craft Club"></a>
+    <button class="round" data-toggle-theme aria-label="Toggle dark mode"></button>
+  </div>
+
+  <header class="hero">
+    <span class="tag">Lecture 3 · Final assignment 1 of 2</span>
+    <h1>Simple <span class="hand" style="color:var(--mint-2)">Calculator</span></h1>
+    <div class="row">
+      <div>
+        <p>Build a calculator with two number boxes and four buttons: <b>Add</b>, <b>Subtract</b>, <b>Multiply</b> and <b>Divide</b>. Click a button and the answer appears below. The hard part is a small surprise: input boxes give you <b>text</b>, and you must turn it into numbers.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill mint">useState()</span><span class="pill mint">Controlled inputs</span><span class="pill mint">onClick</span><span class="pill mint">Number()</span><span class="pill">React + Vite</span></div>
+        <div class="card" style="margin-top:22px;padding:16px 20px"><b>Your progress</b>
+          <div class="pbar" style="margin-top:8px"><i id="pfill"></i></div>
+          <small id="ptext" style="color:var(--muted)">0 of 7 steps done</small></div>
+      </div>
+      <figure class="pic"><img data-img="calc" alt=""><figcaption>Two numbers in, one answer out</figcaption></figure>
+    </div>
+  </header>
+
+  <section class="lesson" style="padding-top:20px">
+    <h2>Expected output</h2>
+    <p>This is a working copy of what you are building. <b>Try it</b> to see how yours should behave. Your colours and layout can be different.</p>
+    <div class="browser">
+      <div class="bar"><i></i><i></i><i></i><span class="url">localhost:5173</span></div>
+      <div class="page"><div style="padding:26px;text-align:center;color:#15181B">
+        <h2 style="margin:0 0 14px">Simple Calculator</h2>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:340px;margin:0 auto">
+          <input id="cd-a" type="number" placeholder="First number" style="color:#15181B;background:#fff">
+          <input id="cd-b" type="number" placeholder="Second number" style="color:#15181B;background:#fff">
+        </div>
+        <div style="margin:12px 0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <button class="btn" data-op="+" style="background:#15181B;color:#fff">Add</button>
+          <button class="btn" data-op="-" style="background:#15181B;color:#fff">Subtract</button>
+          <button class="btn" data-op="*" style="background:#15181B;color:#fff">Multiply</button>
+          <button class="btn" data-op="/" style="background:#15181B;color:#fff">Divide</button>
+        </div>
+        <h3 id="cd-out" style="margin:0">Result: </h3>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="lesson" style="padding-top:20px">
+    <h2>Requirements</h2>
+    <ol><li>Show a heading: <b>Simple Calculator</b>.</li><li>Two number inputs for the first and second number.</li><li>Four buttons: <b>Add</b>, <b>Subtract</b>, <b>Multiply</b> and <b>Divide</b>.</li><li>Clicking a button performs that calculation on the two numbers.</li><li>The result is shown below the buttons.</li><li>Dividing by <b>0</b> shows a friendly message, not <code>Infinity</code>.</li></ol>
+    <div class="card sky"><b>Concepts to use:</b> several <code>useState()</code> variables · controlled inputs (<code>value</code> + <code>onChange</code>) · <code>Number()</code> · <code>onClick</code></div>
+    <div class="card butter"><h3>One small tool you will need</h3>
+      <p>Text from an input must become a number before you calculate. <code>Number()</code> does that:</p><pre data-lang="JavaScript"><code>Number("5") + Number("3")   // 8
+"5" + "3"                   // "53"  (just text glued together)</code></pre>
+    </div>
+  </section>
+
+  <section class="lesson" style="padding-top:20px">
+    <h2>Steps</h2>
+    <p>Tick each step when it works in the browser.</p>
+    <div class="step"><div class="n">1</div><div>
+      <h3>Create the project</h3>
+      <p>Create a new Vite React app (or reuse an earlier one) and start it.<pre data-lang="Terminal"><code>npm create vite@latest calculator-app -- --template react
+cd calculator-app
+npm install
+npm run dev</code></pre></p>
+      
+      <label class="chk"><input type="checkbox"> The app opens in my browser</label>
+    </div></div>
+
+    <div class="step"><div class="n">2</div><div>
+      <h3>Clear <code>App.jsx</code> and import <code>useState</code></h3>
+      <p>Delete the starter code in <code>src/App.jsx</code> and import <code>useState</code> at the top.</p>
+      
+      <label class="chk"><input type="checkbox"> The file is clean and the import is added</label>
+    </div></div>
+
+    <div class="step"><div class="n">3</div><div>
+      <h3>Create the state</h3>
+      <p>You need to remember three things: the first number, the second number and the result. Create a state variable for each.</p>
+      <details><summary>Hint</summary><p>Start both numbers as an empty string <code>""</code>, because that is what an empty input holds. The result can start as an empty string too.</p></details>
+      <label class="chk"><input type="checkbox"> Three state variables are created</label>
+    </div></div>
+
+    <div class="step"><div class="n">4</div><div>
+      <h3>Add two controlled number inputs</h3>
+      <p>Add two <code>&lt;input type="number"&gt;</code> boxes. Connect each one to its own state with <code>value</code> and <code>onChange</code>.</p>
+      <details><summary>Hint</summary><p>Each input needs both <code>value</code> and <code>onChange</code>. Type in the boxes: if the text does not appear, one of them is missing.</p></details>
+      <label class="chk"><input type="checkbox"> I can type in both boxes</label>
+    </div></div>
+
+    <div class="step"><div class="n">5</div><div>
+      <h3>Add and Subtract</h3>
+      <p>Add two buttons, <b>Add</b> and <b>Subtract</b>. Each one runs a function that calculates and stores the answer in the result state.</p>
+      <details><summary>Hint</summary><p>Remember that <code>event.target.value</code> is text. Where will you turn the text into numbers? Try <code>Number(num1)</code>.</p></details>
+      <label class="chk"><input type="checkbox"> Add and Subtract give correct answers</label>
+    </div></div>
+
+    <div class="step"><div class="n">6</div><div>
+      <h3>Multiply and Divide</h3>
+      <p>Add <b>Multiply</b> and <b>Divide</b> in the same way. For division, if the second number is <code>0</code>, show a friendly message instead of a number.</p>
+      <details><summary>Hint</summary><p>Check the second number before dividing, using an <code>if</code> inside your function.</p></details>
+      <label class="chk"><input type="checkbox"> All four buttons work, and dividing by 0 does not break anything</label>
+    </div></div>
+
+    <div class="step"><div class="n">7</div><div>
+      <h3>Show the result and test</h3>
+      <p>Display the result below the buttons, for example <b>Result: 8</b>. Test with whole numbers, decimals and negative numbers.</p>
+      <details><summary>Hint</summary><p>Try <code>5</code> and <code>3</code> with Add. If you see <code>53</code>, you forgot <code>Number()</code>.</p></details>
+      <label class="chk"><input type="checkbox"> The result shows correctly for every button</label>
+    </div></div>
+
+  </section>
+
+  <section class="lesson" style="padding-top:20px">
+    <h2>Challenge tasks</h2>
+    <p>Finished early? Try these extras.</p>
+    <div class="grid2"><div class="card butter"><b>1. Show the whole sum</b><br>Show "5 + 3 = 8" instead of only the answer.</div><div class="card butter"><b>2. Clear button</b><br>Add a Clear button that empties both boxes and the result.</div><div class="card butter"><b>3. Empty box guard</b><br>If a box is empty, show "Please enter both numbers" instead of calculating.</div><div class="card butter"><b>4. Remainder</b><br>Add a fifth button that shows the remainder. Hint: the <code>%</code> operator.</div></div>
+  </section>
+
+  <section class="lesson" style="padding-top:20px">
+    <h2>Before you finish</h2>
+    <ul><li>There are no red errors in the browser console or terminal.</li><li>You used <code>setNum1</code>, <code>setNum2</code> and <code>setResult</code>, never <code>result = ...</code>.</li><li>Both inputs are controlled: each has <code>value</code> and <code>onChange</code>.</li><li><code>5</code> and <code>3</code> with Add gives <code>8</code>, not <code>53</code>.</li></ul>
+    <p>Need a refresher? Revisit <a href="../lectures/lecture-3.html#s7">Input and state</a>, <a href="../lectures/lecture-3.html#s8">Controlled components</a> or <a href="../lectures/lecture-3.html#s9">Input types</a> in Lecture 3.</p>
+  </section>
+</div>
+<footer><a href="../lectures/lecture-3.html">← Back to Lecture 3</a> · <a href="../index.html">All lectures &amp; assignments</a></footer>
+
+<script>
+(function(){
+  var a=document.getElementById("cd-a"),b=document.getElementById("cd-b"),o=document.getElementById("cd-out");
+  [].slice.call(document.querySelectorAll("[data-op]")).forEach(function(btn){btn.onclick=function(){
+    var x=Number(a.value),y=Number(b.value),op=btn.dataset.op,r;
+    if(op==="+")r=x+y;else if(op==="-")r=x-y;else if(op==="*")r=x*y;else r=y===0?"Cannot divide by zero":x/y;
+    o.textContent="Result: "+r;};});
+})();
+(function(){
+  var boxes=[].slice.call(document.querySelectorAll(".step input[type=checkbox]"));
+  var key="a-l3-simple-calculator", saved=[];
+  try{saved=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}
+  function paint(){
+    var done=boxes.filter(function(b){return b.checked}).length;
+    document.getElementById("pfill").style.width=(done/boxes.length*100)+"%";
+    document.getElementById("ptext").textContent=done+" of "+boxes.length+" steps done"+(done===boxes.length?" - well done!":"");
+    boxes.forEach(function(b){b.closest(".step").classList.toggle("done",b.checked)});
+    try{localStorage.setItem(key,JSON.stringify(boxes.map(function(b){return b.checked})))}catch(e){}
+  }
+  boxes.forEach(function(b,i){b.checked=!!saved[i];b.addEventListener("change",paint)});
+  paint();
+})();
+</script>
+</body>
+</html>

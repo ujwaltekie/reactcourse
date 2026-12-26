@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lecture 3 – State, Multiple State Variables &amp; Input Handling</title>
+<link rel="icon" href="../assets/img/logo.png">
+<link rel="stylesheet" href="../assets/css/theme.css?v=20261226c">
+<script src="../assets/js/common.js?v=20261226c"></script>
+<script src="../assets/js/images.js?v=20261226c"></script>
+<script src="../assets/js/widgets.js?v=20261226c"></script>
+<script src="../assets/js/widgets3.js?v=20261226c"></script>
+<script src="../assets/js/assignments.js?v=20261226c"></script>
+</head>
+<body>
+<div id="progress"></div>
+<div class="wrap">
+ <div class="topbar">
+ <a class="round" href="../index.html" aria-label="Back to all lectures">←</a>
+    <a class="brand" href="../index.html" aria-label="Code Craft Club"><img src="../assets/img/logo.png" alt="Code Craft Club"></a>
+ <button class="round" data-toggle-theme aria-label="Toggle dark mode"></button>
+ </div>
+
+ <header class="hero">
+ <span class="tag">Lecture 3 · Prerequisite: Lecture 2</span>
+ <h1>State &amp; <span class="hand" style="color:var(--mint-2)">Input</span> Handling</h1>
+ <div class="row">
+ <div>
+ <p>Last time a button changed a number on the screen. Now your pages will <b>listen to the user</b>: they will read what is typed in a box, remember several things at once and show them back.</p>
+ <p>By the end you will build a real <b>Student Information Form</b>.</p>
+ </div>
+ <figure class="pic"><img data-img="clipboard" alt=""><figcaption>Forms are everywhere: sign-ups, searches, logins</figcaption></figure>
+ </div>
+ <div class="objectives">
+ <h3>By the end you can…</h3>
+ <ol>
+ <li>Explain state in detail and how React updates the screen when it changes</li>
+ <li>Create and manage several state variables in one component</li>
+ <li>Update state using its previous value</li>
+ <li>Read what the user types with <code>onChange</code> and <code>event.target.value</code></li>
+ <li>Explain what a controlled component is</li>
+ <li>Handle text, number and dropdown inputs</li>
+ <li>Build an interactive form using state and user input</li>
+ </ol>
+ </div>
+ </header>
+
+ <nav class="chips" aria-label="Sections">
+ <a class="pill" href="#s1">1 Revision</a><a class="pill" href="#s2">2 State in detail</a><a class="pill" href="#s3">3 Many states</a>
+ <a class="pill" href="#s4">4 Previous state</a><a class="pill" href="#s5">5 Why inputs?</a><a class="pill" href="#s6">6 onChange</a>
+ <a class="pill" href="#s7">7 Input + state</a><a class="pill" href="#s8">8 Controlled</a><a class="pill" href="#s9">9 Input types</a>
+ <a class="pill" href="#s10">10 Submit</a><a class="pill" href="#s11">11 Project</a><a class="pill" href="#s12">12 Revision &amp; Quiz</a><a class="pill" href="#s13">13 Assignments</a>
+ </nav>
+
+ <!-- ============ 1. Revision ============ -->
+ <section class="lesson" id="s1">
+ <span class="num">1</span>
+ <h2>Quick revision: state and useState()</h2>
+ <div class="row">
+ <div>
+ <p>In Lecture 2 we learned that <b>state</b> is information a component remembers and that can change over time. We created it with the <code>useState()</code> Hook.</p>
+ <div class="grid2">
+ <div class="card mint" style="margin:8px 0"><b>count</b><br>The current value.</div>
+ <div class="card peach" style="margin:8px 0"><b>setCount</b><br>The function that changes it.</div>
+ </div>
+ <div class="card sky" style="margin:8px 0"><b>useState(0)</b><br>Sets the starting value to 0.</div>
+ </div>
+ <figure class="pic"><img data-img="classroom" alt=""><figcaption>The number on the board is the state</figcaption></figure>
+ </div>
+
+<pre data-lang="React (JSX)"><code>import { useState } from 'react';
+
+function App() {
+  const [count, setCount] = useState(0);
+
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;{count}&lt;/h1&gt;
+
+      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;
+        Increase
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default App;</code></pre>
+
+ <h3>What happens when state changes?</h3>
+ <ol>
+ <li>The user performs an action (a click).</li>
+ <li>The state update function is called.</li>
+ <li>React updates the state.</li>
+ <li>React renders the component again.</li>
+ <li>The new value appears on the webpage.</li>
+ </ol>
+ <div class="note warn"><b>Remember:</b> never change a state variable directly. Always use its setter function.</div>
+ </section>
+
+ <!-- ============ 2. State in detail ============ -->
+ <section class="lesson" id="s2">
+ <span class="num">2</span>
+ <h2>Understanding state in detail</h2>
+ <div class="row">
+ <div>
+ <p>Imagine a <b>student dashboard</b> that shows a student's name, age, marks and grade. Any of these can change when the user updates the information, so each one is a good candidate for <b>state</b>.</p>
+ <div class="analogy"><div><b>Analogy: a name tag</b>A name tag shows who you are. If you cross out "Alex" and write "John", everyone who looks at you sees the new name. State is the name written on the tag; <code>setName</code> is the pen.</div></div>
+ </div>
+ <figure class="pic"><img data-img="classroom" alt=""><figcaption>A dashboard shows information that can change</figcaption></figure>
+ </div>
+
+ <h3>Example 1: managing a student's name</h3>
+<pre data-lang="React (JSX)"><code>import { useState } from 'react';
+
+function App() {
+
+  const [name, setName] = useState("Alex");
+
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Student Name: {name}&lt;/h1&gt;
+
+      &lt;button onClick={() =&gt; setName("John")}&gt;
+        Change Name
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default App;</code></pre>
+ <div class="grid2">
+ <div class="card mint"><b>At the start</b><br><code>Student Name: Alex</code></div>
+ <div class="card peach"><b>After clicking the button</b><br><code>Student Name: John</code></div>
+ </div>
+ <p><code>setName()</code> updates the state, and React displays the new name.</p>
+
+ <h3>State is not an ordinary variable</h3>
+ <p>You saw this in Lecture 2. Here is the same idea once more, because it is the <b>most important idea</b> in React:</p>
+<pre data-lang="React (JSX)"><code>function App() {
+
+  let count = 0;
+
+  function increase() {
+    count = count + 1;
+    console.log(count);
+  }
+
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;{count}&lt;/h1&gt;
+      &lt;button onClick={increase}&gt;Increase&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+ <p>When you click, the variable changes (the console shows it), but the screen still says <code>0</code>. A normal variable <b>does not tell React</b> that its value changed. With state, calling <code>setCount()</code> informs React, and React <b>schedules a re-render</b>.</p>
+
+ <table>
+ <tr><th>Normal variable</th><th>State variable</th></tr>
+ <tr><td>Stores information.</td><td>Stores information.</td></tr>
+ <tr><td>Changing it does <b>not</b> trigger a re-render.</td><td>Updating it schedules a re-render.</td></tr>
+ <tr><td>Does not automatically persist between renders.</td><td>React preserves its value between renders.</td></tr>
+ </table>
+ <div class="note"><b>Why "persist between renders"?</b> Each render runs your component function again from the top. A normal <code>let count = 0</code> would be set back to 0 every time. State lives <i>inside React</i>, so it survives.</div>
+ </section>
+
+ <!-- ============ 3. Multiple state ============ -->
+ <section class="lesson" id="s3">
+ <span class="num">3</span>
+ <h2>Many pieces of state in one component</h2>
+ <div class="row">
+ <div>
+ <p>Real apps remember more than one thing. A registration form needs a name, an age, an email, a class…</p>
+ <p>Can one component have several state variables? <b>Yes!</b> Just call <code>useState()</code> once for each.</p>
+ <div class="analogy"><div><b>Analogy: lockers</b>Each state variable is its own locker with its own key. Opening the <i>age</i> locker doesn't disturb the <i>name</i> locker.</div></div>
+ </div>
+ <figure class="pic"><img data-img="furniture" alt=""><figcaption>Many separate lockers, one component</figcaption></figure>
+ </div>
+
+ <h3>Example 2: three state variables</h3>
+<pre data-lang="React (JSX)"><code>import { useState } from 'react';
+
+function App() {
+
+  const [name, setName] = useState("Alex");
+  const [age, setAge] = useState(14);
+  const [city, setCity] = useState("Dubai");
+
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Student Details&lt;/h1&gt;
+
+      &lt;p&gt;Name: {name}&lt;/p&gt;
+      &lt;p&gt;Age: {age}&lt;/p&gt;
+      &lt;p&gt;City: {city}&lt;/p&gt;
+
+      &lt;button onClick={() =&gt; setName("John")}&gt;
+        Change Name
+      &lt;/button&gt;
+
+      &lt;button onClick={() =&gt; setAge(15)}&gt;
+        Change Age
+      &lt;/button&gt;
+
+      &lt;button onClick={() =&gt; setCity("London")}&gt;
+        Change City
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default App;</code></pre>
+
+ <div class="widget"><span class="wtag">Try it</span>
+ <div id="w-multi"><h3>Three boxes, three setters</h3>
+ <p style="font-size:.9rem;margin-top:0">Click the buttons. Watch which box changes in React's memory.</p>
+ <div class="grid2">
+ <div class="mock"><div class="mock-title">On the screen</div><div id="mu-screen"></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn mint" id="mu-name">Change Name</button><button class="btn peach" id="mu-age">Change Age</button><button class="btn pink" id="mu-city">Change City</button></div></div>
+ <div class="mock"><div class="mock-title">React's memory</div><div id="mu-mem"></div>
+ <p style="margin:10px 0 0">Re-renders so far: <span class="stat" id="mu-renders">1</span></p>
+ <div class="log" id="mu-log">Click a button…</div></div>
+ </div>
+ </div>
+ </div>
+
+ <table>
+ <tr><th>State variable</th><th>Initial value</th><th>Update function</th></tr>
+ <tr><td><code>name</code></td><td>Alex</td><td><code>setName()</code></td></tr>
+ <tr><td><code>age</code></td><td>14</td><td><code>setAge()</code></td></tr>
+ <tr><td><code>city</code></td><td>Dubai</td><td><code>setCity()</code></td></tr>
+ </table>
+ <p>When you click <b>Change Age</b>, only <code>age</code> changes. The other values stay as they were.</p>
+
+ <h3>Rules of useState()</h3>
+ <div class="grid2">
+ <div class="card mint"><b>Do</b>
+ <ul style="margin:6px 0 0">
+ <li>Create as many state variables as you need.</li>
+ <li>Give each one its own setter.</li>
+ <li>Call Hooks at the <b>top level</b> of the component.</li>
+ <li>Always change state with the setter.</li>
+ </ul></div>
+ <div class="card pink"><b>Don't</b>
+ <ul style="margin:6px 0 0">
+ <li>Call Hooks inside loops.</li>
+ <li>Call Hooks inside <code>if</code> conditions.</li>
+ <li>Call Hooks inside nested functions.</li>
+ <li>Write <code>age = 15</code> to change state.</li>
+ </ul></div>
+ </div>
+ <div class="note"><b>Why top level only?</b> React remembers state by the <i>order</i> of the <code>useState()</code> calls. Keeping them in the same place every render keeps the lockers in the right order.</div>
+ </section>
+
+ <!-- ============ 4. Previous state ============ -->
+ <section class="lesson" id="s4">
+ <span class="num">4</span>
+ <h2>Updating state from its previous value</h2>
+ <div class="row">
+ <div>
+ <p>Sometimes the new value depends on the old one: a counter goes <i>up by one</i>, a quantity goes <i>down by one</i>. You already know this way:</p>
+<pre data-lang="React (JSX)"><code>setCount(count + 1);</code></pre>
+ <p>React also gives you a <b>safer</b> way:</p>
+<pre data-lang="React (JSX)"><code>setCount(previousCount =&gt; previousCount + 1);</code></pre>
+ </div>
+ <figure class="pic"><img data-img="clock" alt=""><figcaption>Each tick builds on the one before</figcaption></figure>
+ </div>
+
+ <ul>
+ <li><code>previousCount</code> is the <b>latest</b> state value, handed to you by React.</li>
+ <li>You add 1 to it.</li>
+ <li>React uses what you return as the <b>new state</b>.</li>
+ </ul>
+ <p>Both forms work in simple cases. Prefer the second when the next state depends on the previous state, <b>especially when several updates are queued together</b>.</p>
+
+ <div class="analogy"><div><b>Analogy: a group chat order</b>Three friends each say "add one more pizza to the order". If each only looks at the number they saw when they opened the chat (2), all three write "3". If each adds to <i>the latest total</i>, you get 5.</div></div>
+
+ <div class="widget"><span class="wtag">Try it</span>
+ <div id="w-prev"><h3>Three updates in one click</h3>
+ <p style="font-size:.9rem;margin-top:0">Each button runs the update <b>three times</b>. Which one really adds 3?</p>
+ <div class="grid2">
+ <div class="mock" style="text-align:center"><div class="mock-title">Using the current value</div>
+ <pre data-nocopy style="margin:0 0 8px;font-size:.74rem;text-align:left"><code>setCount(count + 1);
+setCount(count + 1);
+setCount(count + 1);</code></pre>
+ <div class="count-big" id="pv-a">0</div><button class="btn pink" id="pv-ba">Run it</button><div class="log" id="pv-la"></div></div>
+ <div class="mock" style="text-align:center"><div class="mock-title">Using the previous value</div>
+ <pre data-nocopy style="margin:0 0 8px;font-size:.74rem;text-align:left"><code>setCount(prev => prev + 1);
+setCount(prev => prev + 1);
+setCount(prev => prev + 1);</code></pre>
+ <div class="count-big" id="pv-b">0</div><button class="btn mint" id="pv-bb">Run it</button><div class="log" id="pv-lb"></div></div>
+ </div>
+ <button class="btn ghost" id="pv-reset" style="margin-top:10px">Reset both</button>
+ </div>
+ </div>
+ <p>In the first version all three lines see the <b>same</b> <code>count</code> from this render, so they all ask for the same new value. In the second version each line receives the result of the one before it.</p>
+
+ <h3>Example 3: counter with a functional update</h3>
+<pre data-lang="React (JSX)"><code>import { useState } from 'react';
+
+function App() {
+
+  const [count, setCount] = useState(0);
+
+  function increase() {
+    setCount(previousCount =&gt; previousCount + 1);
+  }
+
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Count: {count}&lt;/h1&gt;
+
+      &lt;button onClick={increase}&gt;
+        Increase
+      &lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default App;</code></pre>
+ <div class="note"><b>Remember:</b> an <code>onClick</code> can take a function that is written elsewhere (<code>onClick={increase}</code>), or one written on the spot (<code>onClick={() =&gt; ...}</code>). Never <code>onClick={increase()}</code>.</div>
+ </section>
+
+ <!-- ============ 5. Why inputs ============ -->
+ <section class="lesson" id="s5">
+ <span class="num">5</span>
+ <h2>Collecting information from users</h2>
+ <div class="row">
+ <div>
+ <p>Most apps need to <b>ask the user for something</b>:</p>
+ <ul>
+ <li>Login and registration forms</li>
+ <li>Search boxes</li>
+ <li>Feedback forms</li>
+ <li>Calculators</li>
+ <li>Student information forms</li>
+ </ul>
+ <p>In HTML we collect information with an input element:</p>
+<pre data-lang="HTML"><code>&lt;input type="text" placeholder="Enter your name"&gt;</code></pre>
+ <p>But how does React get the text out of that box? With <b>state and event handling</b>, which you already know.</p>
+ </div>
+ <figure class="pic"><img data-img="ecommerce" alt=""><figcaption>Search, sign up, check out: all forms</figcaption></figure>
+ </div>
+
+ <h3>Example 4: an input that is not connected yet</h3>
+ <p>Let's start a small app: the user types their name and we show a welcome message.</p>
+<pre data-lang="React (JSX)"><code>import { useState } from 'react';
+
+function App() {
+
+  const [name, setName] = useState("");
+
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Welcome App&lt;/h1&gt;
+
+      &lt;input
+        type="text"
+        placeholder="Enter your name"
+      /&gt;
+
+      &lt;button&gt;
+        Submit
+      &lt;/button&gt;
+
+      &lt;h2&gt;Hello, {name}&lt;/h2&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default App;</code></pre>
+ <div class="note warn"><b>Problem:</b> the input is <i>not connected</i> to the <code>name</code> state. You can type, but React doesn't know. The heading will always say <code>Hello, </code>. We need to tell React whenever the user types.</div>
+ </section>
+
+ <!-- ============ 6. onChange ============ -->
+ <section class="lesson" id="s6">
+ <span class="num">6</span>
+ <h2>The onChange event</h2>
+ <div class="row">
+ <div>
+ <p>React gives us <code>onChange</code>. It runs <b>every time the value of an input changes</b>: every letter typed or deleted.</p>
+ <div class="analogy"><div><b>Analogy: a reporter</b>The input box is a person speaking. <code>onChange</code> is a reporter who writes down every word and rushes it to React's newsroom. The report it hands in is called the <code>event</code>.</div></div>
+ </div>
+ <figure class="pic"><img data-img="tv" alt=""><figcaption>Every change is reported straight away</figcaption></figure>
+ </div>
+
+<pre data-lang="React (JSX)"><code>&lt;input
+  type="text"
+  onChange={(event) =&gt; console.log(event.target.value)}
+/&gt;</code></pre>
+
+ <div class="grid3">
+ <div class="card mint"><b><code>event</code></b><br>An object that holds information about what just happened.</div>
+ <div class="card peach"><b><code>event.target</code></b><br>The element where it happened. Here: the input box.</div>
+ <div class="card pink"><b><code>event.target.value</code></b><br>The text that is in the input <i>right now</i>.</div>
+ </div>
+
+ <div class="widget"><span class="wtag">Try it</span>
+ <div id="w-inspect"><h3>Look inside the event</h3>
+ <label>Type something</label>
+ <input id="in-box" placeholder="Type here…" autocomplete="off">
+ <div class="grid2" style="margin-top:12px">
+ <div class="mock"><div class="mock-title">What React receives</div><div id="in-info"></div></div>
+ <div class="mock"><div class="mock-title">What happened</div><div class="log" id="in-log" style="margin-top:0">Waiting for you to type…</div></div>
+ </div>
+ </div>
+ </div>
+
+ <h3>The full flow</h3>
+ <ol>
+ <li>The user types something in the input.</li>
+ <li>The <code>onChange</code> event happens.</li>
+ <li>The event handler runs.</li>
+ <li><code>event.target.value</code> reads the text.</li>
+ <li>We can store that text in React state.</li>
+ </ol>
+ </section>
+
+ <!-- ============ 7. Input + state ============ -->
+ <section class="lesson" id="s7">
+ <span class="num">7</span>
+ <h2>Connecting an input to state</h2>
+ <p>Now we put it together: use <code>onChange</code> to store what the user types in the <code>name</code> state.</p>
+
+ <h3>Example 5: live name display</h3>
+<pre data-lang="React (JSX)"><code>import { useState } from 'react';
+
+function App() {
+
+  const [name, setName] = useState("");
+
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Welcome App&lt;/h1&gt;
+
+      &lt;input
+        type="text"
+        placeholder="Enter your name"
+        onChange={(event) =&gt; setName(event.target.value)}
+      /&gt;
+
+      &lt;h2&gt;Hello, {name}&lt;/h2&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default App;</code></pre>
+
+ <div class="widget"><span class="wtag">Try it</span>
+ <div id="w-live"><h3>The finished Welcome App</h3>
+ <div class="grid2">
+ <div class="mock"><div class="mock-title">Welcome App</div>
+ <input id="lv-in" placeholder="Enter your name" autocomplete="off">
+ <h2 id="lv-out" style="margin:14px 0 0"></h2></div>
+ <div class="mock"><div class="mock-title">React's memory</div><div id="lv-state"></div>
+ <p style="margin:10px 0 0">Re-renders so far: <span class="stat" id="lv-renders">1</span></p>
+ <div class="log" id="lv-log">Start typing…</div></div>
+ </div>
+ </div>
+ </div>
+
+ <h3>How does it work?</h3>
+ <ol>
+ <li>At the start <code>name</code> is an empty string <code>""</code>.</li>
+ <li>You type <code>Alex</code>. With every letter, <code>setName(event.target.value)</code> runs.</li>
+ <li>The state changes, so React <b>re-renders</b> the component.</li>
+ <li>The heading now says <code>Hello, Alex</code>.</li>
+ </ol>
+ <p>The message changes by itself as the user types. This is called <b>live input handling</b>.</p>
+ </section>
+
+ <!-- ============ 8. Controlled ============ -->
+ <section class="lesson" id="s8">
+ <span class="num">8</span>
+ <h2>Controlled components</h2>
+ <div class="row">
+ <div>
+ <p>A <b>controlled component</b> is an input whose value is <b>controlled by React state</b>. React, not the browser, decides what the box shows.</p>
+ <div class="analogy"><div><b>Analogy: a puppet</b>The state holds the strings. The input box is the puppet: it only shows what the puppeteer (state) tells it to show. When the user types, <code>onChange</code> sends the new words to the puppeteer, who then moves the puppet.</div></div>
+ </div>
+ <figure class="pic"><img data-img="plug" alt=""><figcaption>The input is wired to state in both directions</figcaption></figure>
+ </div>
+
+ <p>We use two properties to make this connection: <code>value</code> and <code>onChange</code>.</p>
+
+<pre data-lang="React (JSX)"><code>import { useState } from 'react';
+
+function App() {
+
+  const [name, setName] = useState("");
+
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Student Form&lt;/h1&gt;
+
+      &lt;input
+        type="text"
+        value={name}
+        onChange={(event) =&gt; setName(event.target.value)}
+        placeholder="Enter your name"
+      /&gt;
+
+      &lt;h2&gt;Your Name: {name}&lt;/h2&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default App;</code></pre>
+
+ <div class="grid2">
+ <div class="card mint"><b><code>value={name}</code></b><br>The input shows whatever is in the <code>name</code> state.</div>
+ <div class="card peach"><b><code>onChange={...}</code></b><br>Whenever the user types, update the <code>name</code> state.</div>
+ </div>
+
+ <div class="widget"><span class="wtag">Try it</span>
+ <div id="w-ctrl"><h3>What if one half is missing?</h3>
+ <label>Choose how the input is written</label>
+ <select id="ct-mode"><option value="both">value + onChange (a controlled input)</option><option value="value">value only (no onChange)</option></select>
+ <div class="grid2" style="margin-top:12px">
+ <div class="mock"><div class="mock-title">The input</div><input id="ct-in" autocomplete="off">
+ <p style="margin:10px 0 0">State <code>name</code> is <b id="ct-state"></b></p>
+ <pre data-nocopy style="margin:10px 0 0;font-size:.74rem"><code id="ct-code"></code></pre></div>
+ <div class="mock"><div class="mock-title">What is going on</div><p id="ct-msg" style="margin:0;font-size:.93rem"></p><div class="log" id="ct-log"></div></div>
+ </div>
+ </div>
+ </div>
+
+ <h3>The loop, step by step</h3>
+ <ol>
+ <li>The input displays the current state value.</li>
+ <li>The user types something.</li>
+ <li><code>onChange</code> runs.</li>
+ <li>The state is updated.</li>
+ <li>React renders the component again.</li>
+ <li>The input displays the updated value.</li>
+ </ol>
+ <div class="note"><b>Remember:</b> <code>value</code> connects <b>state → input</b>. <code>onChange</code> connects <b>input → state</b>. Together they make a controlled input.</div>
+ </section>
+
+ <!-- ============ 9. Input types ============ -->
+ <section class="lesson" id="s9">
+ <span class="num">9</span>
+ <h2>Different types of inputs</h2>
+ <p>The pattern is always the same: <code>value</code> from state, <code>onChange</code> to the setter. Only the <code>type</code> changes.</p>
+
+ <div class="grid2">
+ <div class="card mint"><b>Text</b>: names, addresses, any words
+<pre data-lang="React (JSX)"><code>&lt;input
+  type="text"
+  value={name}
+  onChange={(event) =&gt; setName(event.target.value)}
+/&gt;</code></pre></div>
+ <div class="card peach"><b>Number</b>: ages, marks, prices
+<pre data-lang="React (JSX)"><code>&lt;input
+  type="number"
+  value={age}
+  onChange={(event) =&gt; setAge(event.target.value)}
+/&gt;</code></pre></div>
+ <div class="card pink"><b>Email</b>: email addresses
+<pre data-lang="React (JSX)"><code>&lt;input
+  type="email"
+  value={email}
+  onChange={(event) =&gt; setEmail(event.target.value)}
+/&gt;</code></pre></div>
+ <div class="card sky"><b>Password</b>: hides the letters
+<pre data-lang="React (JSX)"><code>&lt;input
+  type="password"
+  value={password}
+  onChange={(event) =&gt; setPassword(event.target.value)}
+/&gt;</code></pre></div>
+ </div>
+
+ <h3>The number trap</h3>
+ <div class="row">
+ <div>
+ <p>Here is something that surprises almost everyone. Even when the input has <code>type="number"</code>, <code>event.target.value</code> gives you <b>text (a string)</b>, not a number.</p>
+ <div class="analogy"><div><b>Analogy: a label on a jar</b>The jar contains the number 5, but the label says <i>"5"</i> in writing. Adding two labels glues the words together: <i>"5"</i> + <i>"3"</i> = <i>"53"</i>. To add numbers, first turn the words back into numbers.</div></div>
+ </div>
+ <figure class="pic"><img data-img="calc" alt=""><figcaption>Calculators need numbers, not text</figcaption></figure>
+ </div>
+
+ <div class="widget"><span class="wtag">Try it</span>
+ <div id="w-num"><h3>"5" + "3" is not 8</h3>
+ <div class="grid2">
+ <div><label>Number A</label><input id="nm-a" type="number" value="5"></div>
+ <div><label>Number B</label><input id="nm-b" type="number" value="3"></div>
+ </div>
+ <div class="mock" style="margin-top:12px"><div class="mock-title">What JavaScript sees</div><div id="nm-types" style="font-size:.93rem"></div></div>
+ <div class="grid2">
+ <div class="mock"><div class="mock-title">Without Number()</div><code>a + b</code> gives <span class="stat" id="nm-bad"></span></div>
+ <div class="mock"><div class="mock-title">With Number()</div><code>Number(a) + Number(b)</code> gives <span class="stat" id="nm-good"></span></div>
+ </div>
+ <p style="font-size:.9rem;margin:10px 0 0">Fun fact: <code>Number("")</code> (an empty box) is <b id="nm-empty"></b>, not "nothing". Clear a box above and see what happens.</p>
+ </div>
+ </div>
+
+<pre data-lang="React (JSX)"><code>setAge(Number(event.target.value));</code></pre>
+ <p>Use <code>Number()</code> when you will do <b>calculations</b>. If you only display the value, text is fine.</p>
+
+ <h3>Dropdown (select)</h3>
+ <p>A dropdown works the same way. The <code>value</code> and <code>onChange</code> go on the <code>&lt;select&gt;</code> tag, and each <code>&lt;option&gt;</code> has its own <code>value</code>.</p>
+<pre data-lang="React (JSX)"><code>&lt;select
+  value={city}
+  onChange={(event) =&gt; setCity(event.target.value)}
+&gt;
+  &lt;option value=""&gt;Select City&lt;/option&gt;
+  &lt;option value="Dubai"&gt;Dubai&lt;/option&gt;
+  &lt;option value="London"&gt;London&lt;/option&gt;
+  &lt;option value="Singapore"&gt;Singapore&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+ <p>The option the user picks is stored in the <code>city</code> state. The first option has an empty value, so the dropdown starts on "Select City" when <code>city</code> is <code>""</code>.</p>
+
+ <div class="assign">
+ <h3>Assignment: Live name tag</h3>
+ <p>In a new component in your Vite app, build a tiny page with <b>two controlled inputs</b>:</p>
+ <ol>
+ <li>A text input for the user's <b>name</b>.</li>
+ <li>A dropdown for their <b>favourite subject</b> (give it at least three options).</li>
+ <li>Below them, show a sentence that updates <b>live</b>, such as "Maya loves Science".</li>
+ </ol>
+ <p class="meta"><b>Done when:</b> the sentence changes as you type and as you pick a subject, and no console warnings appear. <b>Hint:</b> you need two state variables, and each input needs both <code>value</code> and <code>onChange</code>.</p>
+ </div>
+ </section>
+
+ <!-- ============ 10. Submit ============ -->
+ <section class="lesson" id="s10">
+ <span class="num">10</span>
+ <h2>Buttons and input data together</h2>
+ <div class="row">
+ <div>
+ <p>In Example 5 the heading changed with every letter. Often we want it to change <b>only when the user clicks Submit</b>, like sending a letter after you finish writing it.</p>
+ <p>For that we keep <b>two</b> state variables:</p>
+ <div class="grid2">
+ <div class="card mint" style="margin:8px 0"><b><code>name</code></b><br>What the user is typing now.</div>
+ <div class="card peach" style="margin:8px 0"><b><code>submittedName</code></b><br>The name after Submit.</div>
+ </div>
+ </div>
+ <figure class="pic"><img data-img="clipboard" alt=""><figcaption>Fill in the form first, hand it in later</figcaption></figure>
+ </div>
+
+ <h3>Example 6: Submit Name app</h3>
+<pre data-lang="React (JSX)"><code>import { useState } from 'react';
+
+function App() {
+
+  const [name, setName] = useState("");
+  const [submittedName, setSubmittedName] = useState("");
+
+  function handleSubmit() {
+    setSubmittedName(name);
+  }
+
+  return (
+    &lt;div&gt;
+      &lt;h1&gt;Welcome App&lt;/h1&gt;
+
+      &lt;input
+        type="text"
+        value={name}
+        onChange={(event) =&gt; setName(event.target.value)}
+        placeholder="Enter your name"
+      /&gt;
+
+      &lt;button onClick={handleSubmit}&gt;
+        Submit
+      &lt;/button&gt;
+
+      &lt;h2&gt;Welcome, {submittedName}&lt;/h2&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default App;</code></pre>
+
+ <div class="widget"><span class="wtag">Try it</span>
+ <div id="w-submit"><h3>Typing vs submitting</h3>
+ <div class="grid2">
+ <div class="mock"><div class="mock-title">Welcome App</div>
+ <div style="display:flex;gap:8px"><input id="su-in" placeholder="Enter your name" autocomplete="off"><button class="btn mint" id="su-btn">Submit</button></div>
+ <h2 id="su-out" style="margin:14px 0 0"></h2></div>
+ <div class="mock"><div class="mock-title">React's memory</div><div id="su-state"></div><div class="log" id="su-log">Type a name, then click Submit…</div></div>
+ </div>
+ </div>
+ </div>
+
+ <h3>The flow</h3>
+ <ol>
+ <li>The user types a name. <code>name</code> updates with each letter.</li>
+ <li>The user clicks <b>Submit</b>.</li>
+ <li><code>handleSubmit()</code> runs.</li>
+ <li><code>setSubmittedName(name)</code> copies the typed name into the second state.</li>
+ <li>React updates the webpage and the heading shows it.</li>
+ </ol>
+ <p>This technique appears in many forms and search pages.</p>
+ </section>
+
+ <!-- ============ 11. Project ============ -->
+ <section class="lesson" id="s11">
+ <span class="num">11</span>
+ <h2>Project: Student Information Form</h2>
+ <p>Let's combine everything. The form collects a <b>name</b>, an <b>age</b> and a <b>city</b>. When the user clicks Submit, we display what they entered.</p>
+
+ <div class="widget"><span class="wtag">Try it</span>
+ <div id="w-form"><h3>The finished app, with React's memory beside it</h3>
+ <div class="grid2">
+ <div class="mock"><div class="mock-title">Student Information Form</div>
+ <input id="fm-name" type="text" placeholder="Enter your name" autocomplete="off">
+ <input id="fm-age" type="number" placeholder="Enter your age" style="margin-top:8px">
+ <select id="fm-city" style="margin-top:8px"><option value="">Select City</option><option>Dubai</option><option>London</option><option>Singapore</option></select>
+ <div style="margin-top:10px;display:flex;gap:8px"><button class="btn mint" id="fm-go">Submit</button><button class="btn ghost" id="fm-reset">Clear</button></div>
+ <div id="fm-out" style="margin-top:12px"></div></div>
+ <div class="mock"><div class="mock-title">What the state holds</div>
+ <p style="font-size:.9rem;margin:0 0 8px" id="fm-live"></p>
+ <pre data-nocopy style="margin:0;font-size:.74rem;white-space:pre-wrap"><code id="fm-state"></code></pre></div>
+ </div>
+ </div>
+ </div>
+
+ <h3>Build it in small steps</h3>
+ <div class="grid2">
+ <div class="card mint"><b>Step 1 · Import useState</b>
+<pre data-lang="React (JSX)"><code>import { useState } from 'react';</code></pre></div>
+ <div class="card peach"><b>Step 2 · One state for each input</b>
+<pre data-lang="React (JSX)"><code>const [name, setName] = useState("");
+const [age, setAge] = useState("");
+const [city, setCity] = useState("");</code></pre></div>
+ <div class="card pink"><b>Step 3 · Text and number inputs</b>
+<pre data-lang="React (JSX)"><code>&lt;input
+  type="text"
+  placeholder="Enter your name"
+  value={name}
+  onChange={(event) =&gt; setName(event.target.value)}
+/&gt;
+
+&lt;input
+  type="number"
+  placeholder="Enter your age"
+  value={age}
+  onChange={(event) =&gt; setAge(event.target.value)}
+/&gt;</code></pre></div>
+ <div class="card sky"><b>Step 4 · The dropdown</b>
+<pre data-lang="React (JSX)"><code>&lt;select
+  value={city}
+  onChange={(event) =&gt; setCity(event.target.value)}
+&gt;
+  &lt;option value=""&gt;Select City&lt;/option&gt;
+  &lt;option value="Dubai"&gt;Dubai&lt;/option&gt;
+  &lt;option value="London"&gt;London&lt;/option&gt;
+  &lt;option value="Singapore"&gt;Singapore&lt;/option&gt;
+&lt;/select&gt;</code></pre></div>
+ </div>
+ <div class="card butter"><b>Step 5 · The Submit button</b>
+<pre data-lang="React (JSX)"><code>&lt;button onClick={handleSubmit}&gt;
+  Submit
+&lt;/button&gt;</code></pre></div>
+
+ <h3>Step 6: showing the submitted details</h3>
+ <p>We add one more state that holds <b>all the submitted details together in an object</b>. It starts as <code>null</code>, which means "nothing submitted yet".</p>
+<pre data-lang="React (JSX)"><code>const [student, setStudent] = useState(null);</code></pre>
+ <p>When the user submits, we fill it with the current values:</p>
+<pre data-lang="React (JSX)"><code>function handleSubmit() {
+  setStudent({
+    name: name,
+    age: age,
+    city: city
+  });
+}</code></pre>
+ <p>And we display them like this:</p>
+<pre data-lang="React (JSX)"><code>{student &amp;&amp; (
+  &lt;div&gt;
+    &lt;h2&gt;Student Details&lt;/h2&gt;
+    &lt;p&gt;Name: {student.name}&lt;/p&gt;
+    &lt;p&gt;Age: {student.age}&lt;/p&gt;
+    &lt;p&gt;City: {student.city}&lt;/p&gt;
+  &lt;/div&gt;
+)}</code></pre>
+
+ <div class="analogy"><div><b>Analogy: the "Open" sign</b><code>student &amp;&amp; (...)</code> reads: <i>"if there is a student, show this box"</i>. While <code>student</code> is <code>null</code>, the shop is closed and nothing is shown. This is called <b>conditional rendering</b>.</div></div>
+
+ <h3>The complete code</h3>
+<pre data-lang="React (JSX)"><code>import { useState } from 'react';
+
+function App() {
+
+  const [name, setName] = useState("");
+  const [age, setAge] = useState("");
+  const [city, setCity] = useState("");
+
+  const [student, setStudent] = useState(null);
+
+  function handleSubmit() {
+
+    setStudent({
+      name: name,
+      age: age,
+      city: city
+    });
+
+  }
+
+  return (
+    &lt;div&gt;
+
+      &lt;h1&gt;Student Information Form&lt;/h1&gt;
+
+      &lt;input
+        type="text"
+        placeholder="Enter your name"
+        value={name}
+        onChange={(event) =&gt; setName(event.target.value)}
+      /&gt;
+
+      &lt;br /&gt;&lt;br /&gt;
+
+      &lt;input
+        type="number"
+        placeholder="Enter your age"
+        value={age}
+        onChange={(event) =&gt; setAge(event.target.value)}
+      /&gt;
+
+      &lt;br /&gt;&lt;br /&gt;
+
+      &lt;select
+        value={city}
+        onChange={(event) =&gt; setCity(event.target.value)}
+      &gt;
+        &lt;option value=""&gt;Select City&lt;/option&gt;
+        &lt;option value="Dubai"&gt;Dubai&lt;/option&gt;
+        &lt;option value="London"&gt;London&lt;/option&gt;
+        &lt;option value="Singapore"&gt;Singapore&lt;/option&gt;
+      &lt;/select&gt;
+
+      &lt;br /&gt;&lt;br /&gt;
+
+      &lt;button onClick={handleSubmit}&gt;
+        Submit
+      &lt;/button&gt;
+
+      {student &amp;&amp; (
+        &lt;div&gt;
+          &lt;h2&gt;Student Details&lt;/h2&gt;
+
+          &lt;p&gt;Name: {student.name}&lt;/p&gt;
+          &lt;p&gt;Age: {student.age}&lt;/p&gt;
+          &lt;p&gt;City: {student.city}&lt;/p&gt;
+        &lt;/div&gt;
+      )}
+
+    &lt;/div&gt;
+  );
+}
+
+export default App;</code></pre>
+
+ <h3>What did we learn?</h3>
+ <ul>
+ <li>Created several state variables.</li>
+ <li>Collected information with input fields.</li>
+ <li>Used <code>onChange</code> to update state.</li>
+ <li>Used <code>value</code> to control the inputs.</li>
+ <li>Used <code>onClick</code> to handle submission.</li>
+ <li>Stored several values together in an <b>object</b>.</li>
+ <li>Used conditional rendering to show the submitted information.</li>
+ </ul>
+
+ <div class="assign">
+ <h3>Assignment: Personal Profile Form</h3>
+ <p>Build a form of your own, using the same pattern as the Student Information Form, but for <b>you</b>:</p>
+ <ol>
+ <li>Add input fields for <b>Name</b>, <b>Age</b> and <b>Email</b>, and a dropdown to select a <b>City</b>.</li>
+ <li>Add a <b>Submit</b> button.</li>
+ <li>When the user clicks Submit, show all the entered details <b>below the form</b>.</li>
+ <li>The details must appear <b>only after</b> Submit is clicked, not while typing.</li>
+ </ol>
+ <p class="meta"><b>Done when:</b> every field is a controlled input, nothing shows until Submit, and the details match what you typed. <b>Hint:</b> write the code from memory first, then compare with the lecture. Which state do you need for the submitted details?</p>
+ </div>
+ </section>
+
+ <!-- ============ 12. Revision ============ -->
+ <section class="lesson" id="s12">
+ <span class="num">12</span>
+ <h2>Revision &amp; quiz</h2>
+ <table>
+ <tr><th>Concept</th><th>In simple words</th></tr>
+ <tr><td>State</td><td>Information a component remembers and that can change</td></tr>
+ <tr><td>useState()</td><td>Creates a state variable and its setter</td></tr>
+ <tr><td>Setter (setName…)</td><td>The only correct way to change state</td></tr>
+ <tr><td>Many states</td><td>Call <code>useState()</code> once for each value, at the top level</td></tr>
+ <tr><td>Previous state</td><td><code>setCount(prev =&gt; prev + 1)</code> uses the latest value</td></tr>
+ <tr><td>onChange</td><td>Runs whenever an input changes</td></tr>
+ <tr><td>event.target.value</td><td>The text currently in the input</td></tr>
+ <tr><td>value</td><td>Makes the input show the state</td></tr>
+ <tr><td>Controlled component</td><td>An input controlled by state (<code>value</code> + <code>onChange</code>)</td></tr>
+ <tr><td>Number()</td><td>Turns input text into a number</td></tr>
+ <tr><td>Conditional rendering</td><td>Show something only when a condition is true</td></tr>
+ </table>
+
+ <div class="widget"><span class="wtag">Quiz</span><h3>Check yourself</h3><div id="quiz"></div><p id="quiz-score" style="font-weight:700">Score: 0 / 10</p></div>
+
+ <div class="card peach"><h3>Think &amp; write (self-test)</h3>
+ <ol style="margin:0;padding-left:1.2em">
+ <li>What is the difference between a normal variable and a state variable?</li>
+ <li>Why shouldn't we change a state variable directly?</li>
+ <li>What do <code>value</code> and <code>onChange</code> each do in a controlled input?</li>
+ <li>Why do we use <code>Number()</code> with a number input?</li>
+ <li>Why might we need two state variables for an input and its submitted value?</li>
+ <li>What is conditional rendering good for?</li>
+ </ol></div>
+ </section>
+
+ <!-- ============ 13. Final assignments ============ -->
+ <section class="lesson" id="s13">
+ <span class="num">13</span>
+ <h2>Final assignments</h2>
+ <p>Two projects to practise everything from this lecture. Each has its own page with the steps, the expected output and challenge tasks. Try both!</p>
+ <div data-assignments data-lecture="3" data-base="../"></div>
+ <div class="card mint" style="margin-top:30px"><b>Final takeaway:</b> In Lecture 2 we saw how state makes a page interactive. In Lecture 3 we learned to manage <b>many changing values</b> and to <b>collect information from users</b>. <i>State stores changing information, and input handling lets users update that information through the webpage.</i></div>
+ </section>
+</div>
+
+<footer>Lecture 3 complete · <a href="../index.html">Back to all lectures</a></footer>
+
+<div class="dock">
+  <a class="round" href="../index.html" title="All lectures" aria-label="All lectures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
+  <button class="round" data-toggle-theme title="Dark / light" aria-label="Toggle dark mode"></button>
+  <a class="round" href="#s1" title="Start of lesson" aria-label="Start of lesson"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></a>
+  <a class="round" href="#" title="Back to top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+</div>
+
+<script>
+window.QUIZ = [
+ {q:"What happens when you call a state setter function?", o:["Nothing happens","React updates the state and re-renders the component","The page is deleted","The file is saved"], a:1, why:"Calling the setter tells React the state changed, so React renders the component again."},
+ {q:"Why does changing a normal variable not update the screen?", o:["Variables are read-only","React is never told that it changed","Buttons can't change variables","JSX can't show variables"], a:1, why:"Only state updates (through the setter) tell React to re-render."},
+ {q:"Can one component have several state variables?", o:["No, only one","Yes, call useState() once for each","Only if they are numbers","Only inside a loop"], a:1, why:"Use useState() as many times as you need, each with its own setter."},
+ {q:"Where should Hooks like useState() be called?", o:["Inside loops","Inside if conditions","At the top level of the component","Inside nested functions"], a:2, why:"Hooks must be called at the top level so React can keep them in the same order every render."},
+ {q:"Which update is safest when the new value depends on the old one?", o:["count = count + 1","setCount(previousCount => previousCount + 1)","setCount()","count++"], a:1, why:"The function form always receives the latest state value."},
+ {q:"When does onChange run on an input?", o:["Only when the page loads","Whenever the input's value changes","Only when Enter is pressed","Only when the input is deleted"], a:1, why:"onChange runs for every change, such as each letter typed or deleted."},
+ {q:"What does event.target.value give you?", o:["The input's CSS style","The element's tag name","The text currently in the input","The name of the component"], a:2, why:"event.target is the input, and its value is whatever is in it right now."},
+ {q:"What makes an input a controlled component?", o:["It has a placeholder","Its value comes from state and onChange updates that state","It is inside a div","It uses type=\"text\""], a:1, why:"value connects state to the input, and onChange connects the input back to state."},
+ {q:"Why do we use Number() on a number input's value?", o:["The value is text, even for type=\"number\"","Number inputs cannot hold digits","It makes the input faster","It hides the input"], a:0, why:"event.target.value is always a string. Number() converts it so calculations work."},
+ {q:"What does {student && (...)} do?", o:["Always shows the details","Shows the details only when student has a value","Deletes the student","Adds two students together"], a:1, why:"If student is null nothing is shown. Once it has a value, the details appear. This is conditional rendering."}
+];
+</script>
+</body>
+</html>
