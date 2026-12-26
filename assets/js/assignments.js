@@ -14,12 +14,21 @@ window.ASSIGNMENTS = [
  },
  {
  lecture: 2,
- title: "Counter Application",
- summary: "Build an interactive counter with Increase, Decrease and Reset buttons using useState and onClick.",
- href: "assignments/lecture-2-counter-app.html",
- level: "Project",
- topics: ["useState", "Events", "Re-rendering"],
- img: "clock"
+ title: "Theme Switcher",
+ summary: "Build a page with one button that switches between light and dark mode using true/false state.",
+ href: "assignments/lecture-2-theme-switcher.html",
+ level: "Final assignment 1",
+ topics: ["useState", "onClick", "Conditional styles"],
+ img: "bulb"
+ },
+ {
+ lecture: 2,
+ title: "Football Scoreboard",
+ summary: "Track a football match with two teams, goal and undo buttons, a winner message and a reset.",
+ href: "assignments/lecture-2-football-scoreboard.html",
+ level: "Final assignment 2",
+ topics: ["Two states", "Events", "Messages from state"],
+ img: "soccer"
  }
  // Next ones go here, e.g. { lecture: 1, title: "...", href: "assignments/lecture-1-....html", ... }
 ];

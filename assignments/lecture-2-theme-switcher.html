@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Theme Switcher – Lecture 2 Assignment</title>
+<link rel="icon" href="../assets/img/logo.png">
+<link rel="stylesheet" href="../assets/css/theme.css?v=20261226b">
+<script src="../assets/js/common.js?v=20261226b"></script>
+<script src="../assets/js/images.js?v=20261226b"></script>
+</head>
+<body>
+<div id="progress"></div>
+<div class="wrap">
+  <div class="topbar">
+    <a class="round" href="../lectures/lecture-2.html" aria-label="Back to Lecture 2">←</a>
+    <a class="brand" href="../index.html" aria-label="Code Craft Club"><img src="../assets/img/logo.png" alt="Code Craft Club"></a>
+    <button class="round" data-toggle-theme aria-label="Toggle dark mode"></button>
+  </div>
+
+  <header class="hero">
+    <span class="tag">Lecture 2 · Final assignment 1 of 2</span>
+    <h1>Theme <span class="hand" style="color:var(--mint-2)">Switcher</span></h1>
+    <div class="row">
+      <div>
+        <p>Build a page with a single button that switches it between <b>light</b> and <b>dark</b> mode. The whole page changes colour every time you click, and the button label changes too. You only need <b>one</b> piece of state: is dark mode on or off?</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill mint">useState()</span><span class="pill mint">onClick</span><span class="pill mint">JSX</span><span class="pill mint">Conditional styles</span><span class="pill">React + Vite</span></div>
+        <div class="card" style="margin-top:22px;padding:16px 20px"><b>Your progress</b>
+          <div class="pbar" style="margin-top:8px"><i id="pfill"></i></div>
+          <small id="ptext" style="color:var(--muted)">0 of 7 steps done</small></div>
+      </div>
+      <figure class="pic"><img data-img="bulb" alt=""><figcaption>Lights on, lights off: one true/false state</figcaption></figure>
+    </div>
+  </header>
+
+  <section class="lesson" style="padding-top:20px">
+    <h2>Expected output</h2>
+    <p>This is a working copy of what you are building. <b>Click the buttons</b> to see how yours should behave. Your colours and layout can be different.</p>
+    <div class="browser">
+      <div class="bar"><i></i><i></i><i></i><span class="url">localhost:5173</span></div>
+      <div class="page"><div id="th-page" style="padding:34px 26px;text-align:center;background:#fff;color:#15181B;transition:background .2s,color .2s">
+        <h2 style="margin:0 0 6px">Theme Switcher</h2>
+        <p id="th-msg" style="margin:0 0 16px">Current theme: Light</p>
+        <button class="btn" id="th-btn" style="background:#15181B;color:#fff">Switch to dark mode</button>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="lesson" style="padding-top:20px">
+    <h2>Requirements</h2>
+    <ol><li>Show a heading: <b>Theme Switcher</b>.</li><li>Show a short paragraph of text.</li><li>The page starts in <b>light</b> mode: light background, dark text.</li><li>A button switches between light and dark mode every time it is clicked.</li><li>The button label changes: "Switch to dark mode" / "Switch to light mode".</li><li>The whole page (background and text) changes, not just one small box.</li></ol>
+    <div class="card sky"><b>Concepts to use:</b> <code>useState()</code> with a true/false value · <code>onClick</code> · JSX · changing styles from state</div>
+    <div class="card butter"><h3>Two small tools you will need</h3>
+      <p><b>1. A choice with <code>? :</code></b> (the "ternary"). It picks one of two values:</p>
+      <pre data-lang="React (JSX)"><code>const word = isOn ? "ON" : "OFF";   // if isOn is true -&gt; "ON", otherwise "OFF"</code></pre>
+      <p><b>2. The <code>style</code> prop.</b> It takes an object inside double curly braces, as you saw in Lecture 1:</p>
+      <pre data-lang="React (JSX)"><code>&lt;div style={{ background: "black", color: "white" }}&gt;Hello&lt;/div&gt;</code></pre>
+    </div>
+  </section>
+
+  <section class="lesson" style="padding-top:20px">
+    <h2>Steps</h2>
+    <p>Tick each step when it works in the browser.</p>
+
+    <div class="step"><div class="n">1</div><div>
+      <h3>Create the project</h3>
+      <p>Create a new Vite React app (or reuse an earlier one) and start it.</p><pre data-lang="Terminal"><code>npm create vite@latest theme-app -- --template react
+cd theme-app
+npm install
+npm run dev</code></pre>
+      
+      <label class="chk"><input type="checkbox"> The app opens in my browser</label>
+    </div></div>
+
+    <div class="step"><div class="n">2</div><div>
+      <h3>Clear <code>App.jsx</code> and import <code>useState</code></h3>
+      <p>Delete the starter code in <code>src/App.jsx</code> and import <code>useState</code> at the top. Clear <code>App.css</code> too, so old styles do not interfere.</p>
+      
+      <label class="chk"><input type="checkbox"> The file is clean and the import is added</label>
+    </div></div>
+
+    <div class="step"><div class="n">3</div><div>
+      <h3>Create the state</h3>
+      <p>Make a state variable called <code>isDark</code> that starts as <code>false</code> (light mode), with its setter <code>setIsDark</code>.</p>
+      <details><summary>Hint</summary><p>It follows the same pattern as <code>const [count, setCount] = useState(0)</code>. Only the starting value is different.</p></details>
+      <label class="chk"><input type="checkbox"> The state variable is created</label>
+    </div></div>
+
+    <div class="step"><div class="n">4</div><div>
+      <h3>Build the page</h3>
+      <p>Return a <code>&lt;div&gt;</code> that contains an <code>&lt;h1&gt;</code>, a <code>&lt;p&gt;</code> and a <code>&lt;button&gt;</code>. Give the outer div <code>style={{ minHeight: "100vh" }}</code> so it fills the whole screen.</p>
+      
+      <label class="chk"><input type="checkbox"> I can see the heading, paragraph and button</label>
+    </div></div>
+
+    <div class="step"><div class="n">5</div><div>
+      <h3>Make the button flip the state</h3>
+      <p>When the button is clicked, <code>isDark</code> should become the opposite of what it is now.</p>
+      <details><summary>Hint</summary><p>Use an arrow function: <code>onClick={() =&gt; setIsDark(...)}</code>. In JavaScript, <code>!</code> means "not", so <code>!isDark</code> is the opposite of <code>isDark</code>.</p></details>
+      <label class="chk"><input type="checkbox"> Clicking changes the state (try showing <code>{String(isDark)}</code> on the page to check)</label>
+    </div></div>
+
+    <div class="step"><div class="n">6</div><div>
+      <h3>Change the colours from the state</h3>
+      <p>Give the outer div a <code>style</code> whose <code>background</code> and <code>color</code> depend on <code>isDark</code>.</p>
+      <details><summary>Hint</summary><p>Use the <code>? :</code> tool: <code>background: isDark ? "...dark colour..." : "...light colour..."</code>. Do the same for <code>color</code>.</p></details>
+      <label class="chk"><input type="checkbox"> The whole page changes colour when I click</label>
+    </div></div>
+
+    <div class="step"><div class="n">7</div><div>
+      <h3>Change the button label and test</h3>
+      <p>Make the button text say "Switch to light mode" when dark mode is on, and "Switch to dark mode" when it is off. Click several times and check the browser console for errors.</p>
+      <details><summary>Hint</summary><p>Use the <code>? :</code> tool inside the button: <code>{isDark ? "..." : "..."}</code>.</p></details>
+      <label class="chk"><input type="checkbox"> Label and colours always match</label>
+    </div></div>
+  </section>
+
+  <section class="lesson" style="padding-top:20px">
+    <h2>Challenge tasks</h2>
+    <p>Finished early? Try these extras.</p>
+    <div class="grid2"><div class="card butter"><b>1. Show the current theme</b><br>Display "Current theme: Light" or "Current theme: Dark" on the page.</div><div class="card butter"><b>2. Style the button too</b><br>Make the button colours change with the theme so it is always easy to see.</div><div class="card butter"><b>3. Add a third theme</b><br>Add a "Sepia" theme. Hint: a true/false state is not enough any more. What could you store instead?</div><div class="card butter"><b>4. Reset button</b><br>Add a second button that always returns the page to light mode.</div></div>
+  </section>
+
+  <section class="lesson" style="padding-top:20px">
+    <h2>Before you finish</h2>
+    <ul><li>There are no red errors in the browser console or terminal.</li><li>You changed the theme only with <code>setIsDark</code>, never <code>isDark = ...</code>.</li><li><code>onClick</code> receives a function: <code>() =&gt; setIsDark(...)</code>.</li><li>The page changes without a refresh.</li></ul>
+    <p>Need a refresher? Revisit <a href="../lectures/lecture-2.html#s8">State</a> or <a href="../lectures/lecture-2.html#s9">Events</a> in Lecture 2.</p>
+  </section>
+</div>
+<footer><a href="../lectures/lecture-2.html">← Back to Lecture 2</a> · <a href="../index.html">All lectures &amp; assignments</a></footer>
+
+<script>
+(function(){
+  var dark=false,pg=document.getElementById("th-page"),btn=document.getElementById("th-btn"),msg=document.getElementById("th-msg");
+  btn.onclick=function(){dark=!dark;
+    pg.style.background=dark?"#15181B":"#fff";pg.style.color=dark?"#fff":"#15181B";
+    btn.style.background=dark?"#fff":"#15181B";btn.style.color=dark?"#15181B":"#fff";
+    btn.textContent=dark?"Switch to light mode":"Switch to dark mode";msg.textContent="Current theme: "+(dark?"Dark":"Light");};
+})();
+(function(){
+  var boxes=[].slice.call(document.querySelectorAll(".step input[type=checkbox]"));
+  var key="a-l2-theme-switcher", saved=[];
+  try{saved=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}
+  function paint(){
+    var done=boxes.filter(function(b){return b.checked}).length;
+    document.getElementById("pfill").style.width=(done/boxes.length*100)+"%";
+    document.getElementById("ptext").textContent=done+" of "+boxes.length+" steps done"+(done===boxes.length?" - well done!":"");
+    boxes.forEach(function(b){b.closest(".step").classList.toggle("done",b.checked)});
+    try{localStorage.setItem(key,JSON.stringify(boxes.map(function(b){return b.checked})))}catch(e){}
+  }
+  boxes.forEach(function(b,i){b.checked=!!saved[i];b.addEventListener("change",paint)});
+  paint();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Football Scoreboard – Lecture 2 Assignment</title>
+<link rel="icon" href="../assets/img/logo.png">
+<link rel="stylesheet" href="../assets/css/theme.css?v=20261226b">
+<script src="../assets/js/common.js?v=20261226b"></script>
+<script src="../assets/js/images.js?v=20261226b"></script>
+</head>
+<body>
+<div id="progress"></div>
+<div class="wrap">
+  <div class="topbar">
+    <a class="round" href="../lectures/lecture-2.html" aria-label="Back to Lecture 2">←</a>
+    <a class="brand" href="../index.html" aria-label="Code Craft Club"><img src="../assets/img/logo.png" alt="Code Craft Club"></a>
+    <button class="round" data-toggle-theme aria-label="Toggle dark mode"></button>
+  </div>
+
+  <header class="hero">
+    <span class="tag">Lecture 2 · Final assignment 2 of 2</span>
+    <h1>Football <span class="hand" style="color:var(--mint-2)">Scoreboard</span></h1>
+    <div class="row">
+      <div>
+        <p>Build a scoreboard for a football match between two teams, <b>Home</b> and <b>Away</b>. Each team has a <b>Goal</b> button. The score updates on screen, a message tells you who is winning, and a <b>Reset</b> button starts a new match. This time you will manage <b>two</b> pieces of state at once.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill mint">useState() x 2</span><span class="pill mint">onClick</span><span class="pill mint">JSX</span><span class="pill mint">Showing a message from state</span><span class="pill">React + Vite</span></div>
+        <div class="card" style="margin-top:22px;padding:16px 20px"><b>Your progress</b>
+          <div class="pbar" style="margin-top:8px"><i id="pfill"></i></div>
+          <small id="ptext" style="color:var(--muted)">0 of 7 steps done</small></div>
+      </div>
+      <figure class="pic"><img data-img="soccer" alt=""><figcaption>Two teams, two scores, two pieces of state</figcaption></figure>
+    </div>
+  </header>
+
+  <section class="lesson" style="padding-top:20px">
+    <h2>Expected output</h2>
+    <p>This is a working copy of what you are building. <b>Click the buttons</b> to see how yours should behave. Your colours and layout can be different.</p>
+    <div class="browser">
+      <div class="bar"><i></i><i></i><i></i><span class="url">localhost:5173</span></div>
+      <div class="page"><div style="padding:26px;text-align:center;color:#15181B">
+        <h2 style="margin:0 0 14px">Football Scoreboard</h2>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:420px;margin:0 auto">
+          <div style="background:#D9F0C8;border-radius:14px;padding:14px"><b>Home</b><div id="fb-h" style="font-size:3rem;font-weight:800;line-height:1.1">0</div><button class="btn" id="fb-hg" style="background:#15181B;color:#fff">Goal</button> <button class="btn ghost" id="fb-hv" style="color:#15181B;border-color:#999;margin-top:6px">Undo</button></div>
+          <div style="background:#FBD9F0;border-radius:14px;padding:14px"><b>Away</b><div id="fb-a" style="font-size:3rem;font-weight:800;line-height:1.1">0</div><button class="btn" id="fb-ag" style="background:#15181B;color:#fff">Goal</button> <button class="btn ghost" id="fb-av" style="color:#15181B;border-color:#999;margin-top:6px">Undo</button></div>
+        </div>
+        <p id="fb-msg" style="margin:14px 0 8px;font-weight:600">It's a draw</p>
+        <button class="btn pink" id="fb-reset">Reset match</button>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="lesson" style="padding-top:20px">
+    <h2>Requirements</h2>
+    <ol><li>Show a heading: <b>Football Scoreboard</b>.</li><li>Show two teams, <b>Home</b> and <b>Away</b>, each with a score that starts at <b>0</b>.</li><li>Each team has a <b>Goal</b> button that adds 1 to that team's score only.</li><li>Each team has an <b>Undo</b> button that removes 1 (for a goal cancelled by VAR), but never goes below 0.</li><li>A message shows <b>Home is winning</b>, <b>Away is winning</b> or <b>It's a draw</b>.</li><li>A <b>Reset match</b> button sets both scores back to 0.</li></ol>
+    <div class="card sky"><b>Concepts to use:</b> <code>useState()</code> used twice · <code>onClick</code> · JSX · a message that depends on state</div>
+    <div class="card butter"><h3>One small tool you will need</h3>
+      <p>To show a different message depending on the scores, you can pick text with <code>? :</code>. It also works one after another:</p>
+      <pre data-lang="React (JSX)"><code>const message = homeScore === awayScore ? "It's a draw" : (homeScore &gt; awayScore ? "Home is winning" : "Away is winning");</code></pre>
+    </div>
+  </section>
+
+  <section class="lesson" style="padding-top:20px">
+    <h2>Steps</h2>
+    <p>Tick each step when it works in the browser.</p>
+
+    <div class="step"><div class="n">1</div><div>
+      <h3>Create the project</h3>
+      <p>Create a new Vite React app (or reuse an earlier one) and start it.</p><pre data-lang="Terminal"><code>npm create vite@latest scoreboard-app -- --template react
+cd scoreboard-app
+npm install
+npm run dev</code></pre>
+      
+      <label class="chk"><input type="checkbox"> The app opens in my browser</label>
+    </div></div>
+
+    <div class="step"><div class="n">2</div><div>
+      <h3>Clear <code>App.jsx</code> and import <code>useState</code></h3>
+      <p>Delete the starter code in <code>src/App.jsx</code> and import <code>useState</code> at the top.</p>
+      
+      <label class="chk"><input type="checkbox"> The file is clean and the import is added</label>
+    </div></div>
+
+    <div class="step"><div class="n">3</div><div>
+      <h3>Create two pieces of state</h3>
+      <p>Make <code>homeScore</code> and <code>awayScore</code>, both starting at 0, each with its own setter.</p>
+      <details><summary>Hint</summary><p>You call <code>useState</code> two times, once for each score, one line each.</p></details>
+      <label class="chk"><input type="checkbox"> Both state variables are created</label>
+    </div></div>
+
+    <div class="step"><div class="n">4</div><div>
+      <h3>Show the heading and both scores</h3>
+      <p>Return a <code>&lt;div&gt;</code> with the heading and two sections, one for each team. Show the team name and its score with <code>{ }</code>.</p>
+      
+      <label class="chk"><input type="checkbox"> I can see both teams and 0 - 0</label>
+    </div></div>
+
+    <div class="step"><div class="n">5</div><div>
+      <h3>Add the Goal buttons</h3>
+      <p>Each team gets a <b>Goal</b> button that adds 1 to <b>its own</b> score.</p>
+      <details><summary>Hint</summary><p>Home button: <code>onClick={() =&gt; setHomeScore(homeScore + 1)}</code>. Think about what the Away button should call.</p></details>
+      <label class="chk"><input type="checkbox"> Each Goal button only changes its own team</label>
+    </div></div>
+
+    <div class="step"><div class="n">6</div><div>
+      <h3>Add the Undo buttons</h3>
+      <p>Each team gets an <b>Undo</b> button that removes 1 from its score, but the score must never go below 0.</p>
+      <details><summary>Hint</summary><p>You can use <code>score &gt; 0 ? score - 1 : 0</code> to stay at 0 at the lowest.</p></details>
+      <label class="chk"><input type="checkbox"> Undo works and the score never goes below 0</label>
+    </div></div>
+
+    <div class="step"><div class="n">7</div><div>
+      <h3>Show who is winning and add Reset</h3>
+      <p>Show the winning message under the scores. Then add a <b>Reset match</b> button that sets both scores to 0. Test every button several times.</p>
+      <details><summary>Hint</summary><p>Create a variable for the message just before <code>return</code> (see the tool above). It runs again every time the state changes, so the message always matches the scores.</p></details>
+      <label class="chk"><input type="checkbox"> Message, Undo and Reset all work</label>
+    </div></div>
+  </section>
+
+  <section class="lesson" style="padding-top:20px">
+    <h2>Challenge tasks</h2>
+    <p>Finished early? Try these extras.</p>
+    <div class="grid2"><div class="card butter"><b>1. Total goals</b><br>Show "Total goals: N" below the message. N is worked out from the two scores.</div><div class="card butter"><b>2. Highlight the leader</b><br>Make the leading team's score a different colour.</div><div class="card butter"><b>3. Full time</b><br>Add a "Full time" button that shows a final result message. Hint: you need a third, true/false piece of state.</div><div class="card butter"><b>4. Goal alert</b><br>Show a message like "Home scored!" for the most recent goal. Hint: store the last scorer in state.</div></div>
+  </section>
+
+  <section class="lesson" style="padding-top:20px">
+    <h2>Before you finish</h2>
+    <ul><li>There are no red errors in the browser console or terminal.</li><li>You used <code>setHomeScore</code> and <code>setAwayScore</code>, never <code>homeScore = ...</code>.</li><li>Every <code>onClick</code> receives a function: <code>() =&gt; setHomeScore(...)</code>.</li><li>Pressing a Goal button changes only that team.</li></ul>
+    <p>Need a refresher? Revisit <a href="../lectures/lecture-2.html#s8">State</a> or <a href="../lectures/lecture-2.html#s9">Events</a> in Lecture 2.</p>
+  </section>
+</div>
+<footer><a href="../lectures/lecture-2.html">← Back to Lecture 2</a> · <a href="../index.html">All lectures &amp; assignments</a></footer>
+
+<script>
+(function(){
+  var h=0,a=0;
+  function paint(){document.getElementById("fb-h").textContent=h;document.getElementById("fb-a").textContent=a;
+    document.getElementById("fb-msg").textContent=h===a?"It's a draw":(h>a?"Home is winning":"Away is winning");}
+  document.getElementById("fb-hg").onclick=function(){h++;paint()};
+  document.getElementById("fb-ag").onclick=function(){a++;paint()};
+  document.getElementById("fb-hv").onclick=function(){h=Math.max(0,h-1);paint()};
+  document.getElementById("fb-av").onclick=function(){a=Math.max(0,a-1);paint()};
+  document.getElementById("fb-reset").onclick=function(){h=0;a=0;paint()};
+})();
+(function(){
+  var boxes=[].slice.call(document.querySelectorAll(".step input[type=checkbox]"));
+  var key="a-l2-football-scoreboard", saved=[];
+  try{saved=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}
+  function paint(){
+    var done=boxes.filter(function(b){return b.checked}).length;
+    document.getElementById("pfill").style.width=(done/boxes.length*100)+"%";
+    document.getElementById("ptext").textContent=done+" of "+boxes.length+" steps done"+(done===boxes.length?" - well done!":"");
+    boxes.forEach(function(b){b.closest(".step").classList.toggle("done",b.checked)});
+    try{localStorage.setItem(key,JSON.stringify(boxes.map(function(b){return b.checked})))}catch(e){}
+  }
+  boxes.forEach(function(b,i){b.checked=!!saved[i];b.addEventListener("change",paint)});
+  paint();
+})();
+</script>
+</body>
+</html>

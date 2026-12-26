@@ -42,6 +42,8 @@ window.IMAGES = {
   tv:       {src: "https://freesvg.org/img/Machovka_TV_set_5.png", alt:"TV set and remote control", emoji:"📺"},
   clock:    {src: "https://freesvg.org/img/sveglia.png", alt:"Retro alarm clock", emoji:"⏰"},
   robot2:   {src: "https://api.dicebear.com/9.x/bottts/svg?seed=Reconcile&backgroundColor=ffdfbf", alt:"Cartoon robot", emoji:"🤖"},
+  bulb:     {src: "https://freesvg.org/img/Lightbulb-Bright.png", alt:"A glowing light bulb", emoji:"💡"},
+  soccer:   {src: "https://freesvg.org/img/kobo_Soccer_toon_2.png", alt:"Cartoon football player", emoji:"⚽"},
   // avatars (DiceBear)
   av1:{src: avatar("Alex"),  alt:"Avatar of Alex", emoji:"🧑"},
   av2:{src: avatar("John"),  alt:"Avatar of John", emoji:"🧑"},

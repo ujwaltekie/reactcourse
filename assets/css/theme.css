@@ -318,3 +318,4 @@ table{border-radius:12px;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--ink) 14%
 .widget>.wtag{font-family:'Caveat',cursive;font-size:1.25rem;background:#FFE27A;color:#15181B;border-radius:6px;padding:0 16px;transform:rotate(-2.5deg);top:-17px}
 .widget{border-radius:16px}
 .brand img{width:66px;height:66px;border:1.5px solid rgba(143,209,138,.4)}
+.browser h2::after,.mock h2::after,.widget h2::after{display:none}
